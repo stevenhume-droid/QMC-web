@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SQA National 5 Applications of Mathematics — Study & Revision App</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono for crisp math/numbers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+        rel="stylesheet" />
+    <!-- KaTeX for clean mathematical typography -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        sqa: {
+                            navy: '#0f2537',
+                            blue: '#1e40af',
+                            slate: '#334155',
+                            accent: '#0284c7',
+                            light: '#f8fafc',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .math-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .tab-active {
+            background-color: #ffffff;
+            color: #0f2537;
+            box-shadow: 0 1px 3px rgba(15, 37, 55, 0.12);
+        }
+
+        .tab-inactive {
+            color: #cbd5e1;
+        }
+
+        .tab-inactive:hover {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Custom subtle scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .formula-blur {
+            filter: blur(7px);
+            user-select: none;
+            transition: filter 0.25s ease;
+        }
+
+        .formula-revealed {
+            filter: blur(0px);
+            transition: filter 0.25s ease;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-100 selection:text-sky-900">
+
+    <!-- Top Academic Navigation Header -->
+    <header class="bg-[#0f2537] text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 gap-4">
+                <!-- Brand & Syllabus Badge -->
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-300 font-bold text-lg shrink-0">
+                        N5
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">
+                                SQA National 5 Applications of Mathematics
+                            </h1>
+                            <span
+                                class="px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-400/30 rounded-full">
+                                Study & Revision Hub
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-0.5">
+                            Paper 1 (Non-Calc, 45m) &bull; Paper 2 (Calculator, 65m) &bull; Full Syllabus Interactive
+                            Workbench
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Primary 3-Tab Switcher -->
+                <nav class="flex p-1 bg-slate-900/70 rounded-xl border border-slate-700/80 overflow-x-auto"
+                    aria-label="Main Sections">
+                    <button id="nav-tab-formulas" onclick="switchMainTab('formulas')"
+                        class="tab-active flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                        <span>1. Formula & Rules</span>
+                    </button>
+                    <button id="nav-tab-calculators" onclick="switchMainTab('calculators')"
+                        class="tab-inactive flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                        </svg>
+                        <span>2. Applied Visualizers</span>
+                    </button>
+                    <button id="nav-tab-quiz" onclick="switchMainTab('quiz')"
+                        class="tab-inactive flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>3. Practice Quiz</span>
+                        <span id="header-quiz-badge"
+                            class="ml-1 px-1.5 py-0.5 text-[11px] rounded-md bg-sky-600 text-white font-mono">0/32</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ===================================================================== -->
+        <!-- VIEW 1: FORMULA & RULES EXPLORER                                      -->
+        <!-- ===================================================================== -->
+        <section id="view-formulas" class="space-y-6">
+            <!-- Top Control Banner -->
+            <div
+                class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">SQA Formula Sheet vs. Must-Memorize Rules</h2>
+                    <p class="text-sm text-slate-600 mt-1">
+                        Know what is printed on page 2 of your SQA exam paper and what you must recall independently.
+                    </p>
+                </div>
+
+                <!-- Flashcard Recall Mode Controls -->
+                <div class="flex flex-wrap items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Recall Mode:</span>
+                        <button id="btn-flashcard-toggle" onclick="toggleFlashcardMode()"
+                            class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#0f2537] text-white hover:bg-slate-800 transition flex items-center gap-2 shadow-sm">
+                            <svg id="flashcard-icon" class="w-4 h-4" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                            </svg>
+                            <span id="flashcard-btn-text">Hide Formulas (Test Recall)</span>
+                        </button>
+                    </div>
+                    <button id="btn-reveal-all" onclick="revealAllCards()"
+                        class="hidden px-3 py-2 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
+                        Reveal All
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="filterFormulaCategory('all')" id="f-filter-all"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0f2537] text-white transition">All
+                    Rules (15)</button>
+                <button onclick="filterFormulaCategory('sheet')" id="f-filter-sheet"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">Provided
+                    on SQA Sheet (7)</button>
+                <button onclick="filterFormulaCategory('memorize')" id="f-filter-memorize"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">Must
+                    Memorize (8)</button>
+            </div>
+
+            <!-- Two-Column Split Grid -->
+            <div id="formulas-grid-wrapper" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Column 1: Provided on SQA Formula Sheet -->
+                <div id="col-sheet" class="space-y-4">
+                    <div
+                        class="flex items-center justify-between bg-emerald-900/5 border border-emerald-200 rounded-xl px-4 py-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                            <h3 class="font-bold text-emerald-950 text-sm sm:text-base">Provided on SQA Formula Sheet
+                            </h3>
+                        </div>
+                        <span
+                            class="text-xs font-semibold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">Exam
+                            Reference</span>
+                    </div>
+                    <div id="sheet-cards-container" class="space-y-3"></div>
+                </div>
+
+                <!-- Column 2: Must Memorize (Not on Sheet) -->
+                <div id="col-memorize" class="space-y-4">
+                    <div
+                        class="flex items-center justify-between bg-amber-900/5 border border-amber-200 rounded-xl px-4 py-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
+                            <h3 class="font-bold text-amber-950 text-sm sm:text-base">Must Memorize (Not on Sheet)</h3>
+                        </div>
+                        <span
+                            class="text-xs font-semibold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">Essential
+                            Recall</span>
+                    </div>
+                    <div id="memorize-cards-container" class="space-y-3"></div>
+                </div>
+            </div>
+
+            <!-- Exam Golden Rules Footer Strip -->
+            <div class="bg-[#0f2537] text-white rounded-2xl p-5 sm:p-6 shadow-sm">
+                <h3 class="text-sm font-bold uppercase tracking-wider text-sky-300 mb-3">SQA National 5 Applications
+                    Exam Golden Rules</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-200">
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+                        <p class="font-semibold text-white mb-1">1. Two-Sentence Stat Comparisons</p>
+                        <p class="text-slate-300 leading-relaxed">Always compare the <span
+                                class="text-sky-300 font-medium">average</span> (Mean or Median) in context, then
+                            compare the <span class="text-sky-300 font-medium">spread/consistency</span> (SD or SIQR) in
+                            context with numerical values.</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+                        <p class="font-semibold text-white mb-1">2. Decision Conclusions</p>
+                        <p class="text-slate-300 leading-relaxed">When asked <em>"Is the ramp safe?"</em> or <em>"Can
+                                she afford it?"</em>, write an explicit <strong>Yes/No</strong> backed by a direct
+                            numerical inequality (e.g., <span class="font-mono text-sky-300">0.078 &lt; 0.083</span>).
+                        </p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+                        <p class="font-semibold text-white mb-1">3. Money & Time Formatting</p>
+                        <p class="text-slate-300 leading-relaxed">Write all currency to <strong>2 decimal
+                                places</strong> (e.g., <span class="font-mono text-sky-300">£14.50</span>, never <span
+                                class="font-mono text-rose-300">£14.5</span>). Never write 2h 30m as <span
+                                class="font-mono text-rose-300">2.3 hours</span> — use <span
+                                class="font-mono text-sky-300">2.5 hours</span>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- VIEW 2: INTERACTIVE APPLIED CALCULATORS & VISUALIZERS                 -->
+        <!-- ===================================================================== -->
+        <section id="view-calculators" class="hidden space-y-6">
+            <!-- Sub-navigation for the 3 Tools -->
+            <div
+                class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">Interactive Applied Mathematics Visualizers</h2>
+                    <p class="text-xs sm:text-sm text-slate-600">Explore step-by-step SQA workings with live sliders and
+                        geometry diagrams.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="switchCalcTool('tax')" id="tool-btn-tax"
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0f2537] text-white transition shadow-sm">
+                        Scottish Income Tax & NI
+                    </button>
+                    <button onclick="switchCalcTool('packing')" id="tool-btn-packing"
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Container Box Packing
+                    </button>
+                    <button onclick="switchCalcTool('ramp')" id="tool-btn-ramp"
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Gradient & Ramp Checker
+                    </button>
+                </div>
+            </div>
+
+            <!-- TOOL 1: SCOTTISH INCOME TAX & NET PAY CALCULATOR -->
+            <div id="calc-tool-tax" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left Input & Tax Table -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+                        <div>
+                            <span
+                                class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-800 uppercase tracking-wider">Unit
+                                1: Managing Finance</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-2">Scottish Income Tax & Net Pay</h3>
+                            <p class="text-xs text-slate-600 mt-1">Adjust gross annual salary and pension contribution
+                                to trace every tax slice.</p>
+                        </div>
+
+                        <!-- Salary Input -->
+                        <div>
+                            <label for="tax-salary-input"
+                                class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                                Annual Gross Salary (£)
+                            </label>
+                            <div class="relative">
+                                <span
+                                    class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500 font-mono font-bold">£</span>
+                                <input type="number" id="tax-salary-input" value="36500" min="0" max="250000" step="500"
+                                    oninput="calculateScottishTax()"
+                                    class="w-full pl-8 pr-4 py-2.5 rounded-xl border border-slate-300 font-mono font-bold text-slate-900 text-base focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none" />
+                            </div>
+                            <input type="range" id="tax-salary-slider" value="36500" min="10000" max="90000" step="500"
+                                oninput="syncSalaryFromSlider(this.value)"
+                                class="w-full mt-2.5 accent-[#0f2537] cursor-pointer" />
+                            <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-0.5">
+                                <span>£10,000</span>
+                                <span>£50,000</span>
+                                <span>£90,000</span>
+                            </div>
+                        </div>
+
+                        <!-- Optional Pension % -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label for="tax-pension-input"
+                                    class="text-xs font-semibold uppercase tracking-wider text-slate-600">Employee
+                                    Pension (%)</label>
+                                <span id="tax-pension-label" class="font-mono text-xs font-bold text-sky-700">5%</span>
+                            </div>
+                            <input type="range" id="tax-pension-input" value="5" min="0" max="15" step="1"
+                                oninput="calculateScottishTax()" class="w-full accent-sky-600 cursor-pointer" />
+                        </div>
+
+                        <!-- Quick Exam Presets -->
+                        <div class="pt-2 border-t border-slate-100">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Load SQA
+                                Style Presets:</p>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="setTaxPreset(24000, 0)"
+                                    class="px-2.5 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-700 transition">£24,000
+                                    (Basic Band)</button>
+                                <button onclick="setTaxPreset(38000, 5)"
+                                    class="px-2.5 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-700 transition">£38,000
+                                    + 5% Pension</button>
+                                <button onclick="setTaxPreset(52000, 6)"
+                                    class="px-2.5 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 rounded-lg text-slate-700 transition">£52,000
+                                    (Higher Band)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scottish Tax Rates Reference Card -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Scottish Income Tax &
+                            NI Rates Used</h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs text-left">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-slate-500">
+                                        <th class="py-1.5 font-semibold">Band</th>
+                                        <th class="py-1.5 font-semibold">Taxable Income Slice</th>
+                                        <th class="py-1.5 font-semibold text-right">Rate</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 font-mono text-[11px]">
+                                    <tr>
+                                        <td class="py-1.5 font-sans font-medium text-slate-700">Personal Allowance</td>
+                                        <td>First £12,570 of Gross</td>
+                                        <td class="text-right font-bold text-emerald-700">0%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-1.5 font-sans font-medium text-slate-700">Starter Rate</td>
+                                        <td>£1 to £2,306</td>
+                                        <td class="text-right font-bold">19%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-1.5 font-sans font-medium text-slate-700">Basic Rate</td>
+                                        <td>£2,307 to £13,991</td>
+                                        <td class="text-right font-bold">20%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-1.5 font-sans font-medium text-slate-700">Intermediate Rate</td>
+                                        <td>£13,992 to £31,092</td>
+                                        <td class="text-right font-bold">21%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-1.5 font-sans font-medium text-slate-700">Higher Rate</td>
+                                        <td>Above £31,092 (up to £125,140)</td>
+                                        <td class="text-right font-bold">42%</td>
+                                    </tr>
+                                    <tr class="bg-slate-50">
+                                        <td class="py-1.5 font-sans font-medium text-slate-700">National Insurance</td>
+                                        <td>£12,570 to £50,270 / Over £50,270</td>
+                                        <td class="text-right font-bold">8% / 2%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Step-by-Step SQA Working & Take-Home Summary -->
+                <div class="lg:col-span-7 space-y-5">
+                    <!-- Headline Summary Cards -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Taxable Pay</p>
+                            <p id="res-taxable-pay" class="text-lg sm:text-xl font-bold font-mono text-slate-900 mt-1">
+                                £23,930.00</p>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Income Tax</p>
+                            <p id="res-total-tax" class="text-lg sm:text-xl font-bold font-mono text-rose-600 mt-1">
+                                £4,862.36</p>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">NI + Pension
+                            </p>
+                            <p id="res-ni-pension" class="text-lg sm:text-xl font-bold font-mono text-amber-600 mt-1">
+                                £3,739.40</p>
+                        </div>
+                        <div class="bg-[#0f2537] text-white rounded-2xl p-4 shadow-sm">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-sky-300">Net Monthly Pay
+                            </p>
+                            <p id="res-monthly-net" class="text-lg sm:text-xl font-bold font-mono text-white mt-1">
+                                £2,324.85</p>
+                        </div>
+                    </div>
+
+                    <!-- Visual Breakdown Bar -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                        <div class="flex justify-between items-center">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Gross Pay Allocation
+                            </h4>
+                            <span id="res-annual-net"
+                                class="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">Annual
+                                Net: £27,898.24</span>
+                        </div>
+                        <div class="w-full h-5 bg-slate-100 rounded-full overflow-hidden flex">
+                            <div id="bar-net" class="bg-emerald-500 h-full transition-all duration-300"
+                                style="width: 76%" title="Net Take-Home"></div>
+                            <div id="bar-tax" class="bg-rose-500 h-full transition-all duration-300" style="width: 13%"
+                                title="Income Tax"></div>
+                            <div id="bar-ni" class="bg-amber-500 h-full transition-all duration-300" style="width: 6%"
+                                title="National Insurance"></div>
+                            <div id="bar-pension" class="bg-sky-500 h-full transition-all duration-300"
+                                style="width: 5%" title="Pension"></div>
+                        </div>
+                        <div class="flex flex-wrap gap-4 text-xs text-slate-600">
+                            <span class="flex items-center gap-1.5"><span
+                                    class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Net Take-Home</span>
+                            <span class="flex items-center gap-1.5"><span
+                                    class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Income Tax</span>
+                            <span class="flex items-center gap-1.5"><span
+                                    class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>National Insurance</span>
+                            <span class="flex items-center gap-1.5"><span
+                                    class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>Pension</span>
+                        </div>
+                    </div>
+
+                    <!-- SQA Step-by-Step Solution Box -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                        <h4 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
+                            <span class="px-2 py-0.5 text-[11px] bg-slate-100 text-slate-700 rounded font-mono">SQA
+                                Method</span>
+                            Step-by-Step Exam Working
+                        </h4>
+                        <div id="tax-steps-output"
+                            class="space-y-2.5 text-xs sm:text-sm font-mono bg-slate-50 p-4 rounded-xl border border-slate-200 text-slate-800">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TOOL 2: CONTAINER BOX PACKING VISUALIZER -->
+            <div id="calc-tool-packing" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left Controls -->
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+                    <div>
+                        <span
+                            class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 uppercase tracking-wider">Unit
+                            2: Geometry & Measure</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-2">Container Box Packing Optimizer</h3>
+                        <p class="text-xs text-slate-600 mt-1">
+                            SQA Rule: Always round <strong>down</strong> whole items along each individual edge (Length,
+                            Breadth, Height). Never divide total volumes!
+                        </p>
+                    </div>
+
+                    <!-- Outer Carton Dimensions -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Outer Shipping Carton (cm)
+                        </h4>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Length (L)</label>
+                                <input type="number" id="pack-L" value="60" min="1" max="500"
+                                    oninput="calculateBoxPacking()"
+                                    class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-sm font-bold bg-white" />
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Breadth (B)</label>
+                                <input type="number" id="pack-B" value="40" min="1" max="500"
+                                    oninput="calculateBoxPacking()"
+                                    class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-sm font-bold bg-white" />
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-500 mb-1">Height (H)</label>
+                                <input type="number" id="pack-H" value="30" min="1" max="500"
+                                    oninput="calculateBoxPacking()"
+                                    class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-sm font-bold bg-white" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inner Product Box Dimensions -->
+                    <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-3">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-sky-900">Small Product Box (cm)</h4>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-sky-700 mb-1">Length (l)</label>
+                                <input type="number" id="pack-l" value="14" min="1" max="500"
+                                    oninput="calculateBoxPacking()"
+                                    class="w-full px-3 py-2 rounded-lg border border-sky-300 font-mono text-sm font-bold bg-white" />
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-sky-700 mb-1">Breadth (b)</label>
+                                <input type="number" id="pack-b" value="10" min="1" max="500"
+                                    oninput="calculateBoxPacking()"
+                                    class="w-full px-3 py-2 rounded-lg border border-sky-300 font-mono text-sm font-bold bg-white" />
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-sky-700 mb-1">Height (h)</label>
+                                <input type="number" id="pack-h" value="8" min="1" max="500"
+                                    oninput="calculateBoxPacking()"
+                                    class="w-full px-3 py-2 rounded-lg border border-sky-300 font-mono text-sm font-bold bg-white" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orientation Selector -->
+                    <div>
+                        <label for="pack-orientation-select"
+                            class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                            Inspect Packing Orientation
+                        </label>
+                        <select id="pack-orientation-select" onchange="calculateBoxPacking()"
+                            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium bg-white">
+                            <option value="best">Optimal Orientation (Maximum Boxes)</option>
+                            <option value="0">Orientation 1: l &rarr; L, b &rarr; B, h &rarr; H</option>
+                            <option value="1">Orientation 2: l &rarr; L, h &rarr; B, b &rarr; H</option>
+                            <option value="2">Orientation 3: b &rarr; L, l &rarr; B, h &rarr; H</option>
+                            <option value="3">Orientation 4: b &rarr; L, h &rarr; B, l &rarr; H</option>
+                            <option value="4">Orientation 5: h &rarr; L, l &rarr; B, b &rarr; H</option>
+                            <option value="5">Orientation 6: h &rarr; L, b &rarr; B, l &rarr; H</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Right Visual Isometric Diagram & All 6 Orientations Comparison -->
+                <div class="lg:col-span-7 space-y-5">
+                    <!-- Metrics Strip -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <div class="bg-[#0f2537] text-white rounded-2xl p-4 shadow-sm">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-sky-300">Max Whole Boxes
+                            </p>
+                            <p id="pack-max-boxes" class="text-2xl font-bold font-mono mt-1">48 boxes</p>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Edge Breakdown
+                            </p>
+                            <p id="pack-edge-counts" class="text-lg font-bold font-mono text-slate-900 mt-1">4 &times; 4
+                                &times; 3</p>
+                        </div>
+                        <div
+                            class="col-span-2 sm:col-span-1 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Wasted Space
+                            </p>
+                            <p id="pack-wasted-vol" class="text-lg font-bold font-mono text-rose-600 mt-1">18,240
+                                cm&sup3;</p>
+                        </div>
+                    </div>
+
+                    <!-- Interactive SVG Isometric Carton Visualizer -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">3D Isometric Carton
+                                Grid & Unused Gap Preview</h4>
+                            <span id="pack-efficiency-badge"
+                                class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">74.7%
+                                Filled</span>
+                        </div>
+                        <div
+                            class="w-full bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-center p-2 overflow-hidden">
+                            <svg id="packing-svg" viewBox="0 0 540 300" class="w-full max-h-[290px]"></svg>
+                        </div>
+                    </div>
+
+                    <!-- All 6 Orientations Table -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">All 6 Possible Box
+                            Orientations (SQA Comparison)</h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs text-left">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-slate-500">
+                                        <th class="py-2 font-semibold">Alignment (L &times; B &times; H)</th>
+                                        <th class="py-2 font-semibold">Items per Edge</th>
+                                        <th class="py-2 font-semibold text-right">Total Boxes</th>
+                                        <th class="py-2 font-semibold text-right">Wasted Volume</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pack-orientations-tbody"
+                                    class="divide-y divide-slate-100 font-mono text-[11px]">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TOOL 3: GRADIENT & RAMP SAFETY CHECKER -->
+            <div id="calc-tool-ramp" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left Sliders & Regulation Target -->
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+                    <div>
+                        <span
+                            class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 uppercase tracking-wider">Unit
+                            2: Geometry & Measure</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-2">Gradient & Ramp Safety Checker</h3>
+                        <p class="text-xs text-slate-600 mt-1">
+                            Test vertical rise and horizontal run against UK building regulations for wheelchair ramps
+                            (<span class="font-mono font-semibold">max gradient 1:12 &approx; 0.0833</span>).
+                        </p>
+                    </div>
+
+                    <!-- Vertical Rise Slider -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <label for="ramp-rise"
+                                class="text-xs font-bold uppercase tracking-wider text-slate-700">Vertical Rise
+                                (cm)</label>
+                            <span id="ramp-rise-val" class="font-mono font-bold text-sm text-sky-700">45 cm</span>
+                        </div>
+                        <input type="range" id="ramp-rise" min="5" max="150" value="45" step="1"
+                            oninput="updateRampVisualizer()" class="w-full accent-[#0f2537] cursor-pointer" />
+                    </div>
+
+                    <!-- Horizontal Run Slider -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <label for="ramp-run"
+                                class="text-xs font-bold uppercase tracking-wider text-slate-700">Horizontal Distance
+                                (cm)</label>
+                            <span id="ramp-run-val" class="font-mono font-bold text-sm text-sky-700">600 cm (6.00
+                                m)</span>
+                        </div>
+                        <input type="range" id="ramp-run" min="100" max="1500" value="600" step="10"
+                            oninput="updateRampVisualizer()" class="w-full accent-[#0f2537] cursor-pointer" />
+                    </div>
+
+                    <!-- Safety Standard Selector -->
+                    <div>
+                        <label for="ramp-standard"
+                            class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Safety
+                            Regulation Limit</label>
+                        <select id="ramp-standard" onchange="updateRampVisualizer()"
+                            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium bg-white">
+                            <option value="12">Standard Wheelchair Ramp (Max 1 : 12 &approx; 0.0833)</option>
+                            <option value="15">Long Public Access Ramp (Max 1 : 15 &approx; 0.0667)</option>
+                            <option value="10">Assisted Short Threshold Ramp (Max 1 : 10 = 0.1000)</option>
+                        </select>
+                    </div>
+
+                    <!-- SQA Exam Conclusion Box -->
+                    <div id="ramp-conclusion-box"
+                        class="p-4 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-950">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Right Interactive Ramp SVG & Conversions -->
+                <div class="lg:col-span-7 space-y-5">
+                    <!-- 4 Gradient Representations -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Decimal
+                                Gradient</p>
+                            <p id="ramp-out-dec" class="text-xl font-bold font-mono text-slate-900 mt-1">0.075</p>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">1 : x Ratio</p>
+                            <p id="ramp-out-ratio" class="text-xl font-bold font-mono text-sky-700 mt-1">1 : 13.3</p>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Percentage</p>
+                            <p id="ramp-out-pct" class="text-xl font-bold font-mono text-slate-900 mt-1">7.5%</p>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Slope Length
+                            </p>
+                            <p id="ramp-out-hyp" class="text-xl font-bold font-mono text-slate-900 mt-1">601.7 cm</p>
+                        </div>
+                    </div>
+
+                    <!-- SVG Ramp Diagram -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">Live Scale Elevation
+                            & Pythagoras Slope Diagram</h4>
+                        <div
+                            class="w-full bg-slate-50 rounded-xl border border-slate-200 p-3 flex items-center justify-center">
+                            <svg id="ramp-svg" viewBox="0 0 560 260" class="w-full max-h-[260px]"></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- VIEW 3: SELF-MARKING N5 APPLICATIONS PRACTICE QUIZ                    -->
+        <!-- ===================================================================== -->
+        <section id="view-quiz" class="hidden space-y-6">
+            <!-- Quiz Header & Live Scoreboard -->
+            <div
+                class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-xl font-bold text-slate-900">SQA National 5 Applications Practice Quiz</h2>
+                        <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-sky-100 text-sky-800">12 Exam
+                            Questions</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mt-1">
+                        Attempt each question, check your answer immediately, and inspect the official bullet-by-bullet
+                        SQA marking scheme.
+                    </p>
+                </div>
+
+                <!-- Score & Reset Controls -->
+                <div class="flex flex-wrap items-center gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Current Score</p>
+                        <p class="text-lg font-bold font-mono text-[#0f2537]">
+                            <span id="quiz-earned-marks">0</span> / <span id="quiz-total-marks">32</span> marks
+                            <span id="quiz-percentage" class="text-xs font-semibold text-sky-700 ml-1">(0%)</span>
+                        </p>
+                    </div>
+                    <div class="h-8 w-px bg-slate-200 mx-1"></div>
+                    <button onclick="resetQuiz()"
+                        class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
+                        Reset Progress
+                    </button>
+                </div>
+            </div>
+
+            <!-- Paper & Topic Filter Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterQuizPaper('all')" id="q-filter-all"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#0f2537] text-white transition shadow-sm">
+                        All Questions (12)
+                    </button>
+                    <button onclick="filterQuizPaper('P1')" id="q-filter-P1"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                        Paper 1: Non-Calculator (5)
+                    </button>
+                    <button onclick="filterQuizPaper('P2')" id="q-filter-P2"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+                        Paper 2: Calculator (7)
+                    </button>
+                </div>
+                <p class="text-xs text-slate-500 font-medium">Tip: Include answers to standard SQA rounding (e.g., 2
+                    d.p. for money).</p>
+            </div>
+
+            <!-- Questions List Container -->
+            <div id="quiz-questions-container" class="space-y-5">
+                <!-- Populated by JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Subtle Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>SQA National 5 Applications of Mathematics &bull; Interactive Revision & Assessment Workbench</p>
+            <p>Covers Managing Finance &amp; Statistics, Geometry &amp; Measure, and Numeracy</p>
+        </div>
+    </footer>
+
+    <!-- ======================================================================= -->
+    <!-- APPLICATION LOGIC & DATA                                                -->
+    <!-- ======================================================================= -->
+    <script>
+        // -------------------------------------------------------------------------
+        // 1. FORMULA & RULES DATA
+        // -------------------------------------------------------------------------
+        const formulaData = [
+            // Provided on SQA Formula Sheet
+            {
+                id: 'f1',
+                category: 'sheet',
+                unit: 'Geometry & Measure',
+                title: 'Circumference of a Circle',
+                latex: 'C = \\pi d',
+                note: 'Use diameter d (where d = 2r). Remember a semicircle arc is ½πd + d for full perimeter.'
+            },
+            {
+                id: 'f2',
+                category: 'sheet',
+                unit: 'Geometry & Measure',
+                title: 'Area of a Circle',
+                latex: 'A = \\pi r^2',
+                note: 'Always halve the diameter first if given d. For a semicircle, divide by 2.'
+            },
+            {
+                id: 'f3',
+                category: 'sheet',
+                unit: 'Geometry & Measure',
+                title: 'Volume of a Cylinder',
+                latex: 'V = \\pi r^2 h',
+                note: 'Area of circular base (πr²) multiplied by vertical height h.'
+            },
+            {
+                id: 'f4',
+                category: 'sheet',
+                unit: 'Geometry & Measure',
+                title: 'Volume of a Prism',
+                latex: 'V = A h',
+                note: 'Find the cross-sectional face area A first (e.g. triangle or trapezium), then multiply by length h.'
+            },
+            {
+                id: 'f5',
+                category: 'sheet',
+                unit: 'Geometry & Measure',
+                title: 'Volume of a Cone',
+                latex: 'V = \\frac{1}{3} \\pi r^2 h',
+                note: 'Exactly one-third of a cylinder with the same radius and height.'
+            },
+            {
+                id: 'f6',
+                category: 'sheet',
+                unit: 'Geometry & Measure',
+                title: 'Volume of a Sphere',
+                latex: 'V = \\frac{4}{3} \\pi r^3',
+                note: 'Notice r is cubed! For a hemisphere, halve this value.'
+            },
+            {
+                id: 'f7',
+                category: 'sheet',
+                unit: 'Managing Finance & Statistics',
+                title: 'Standard Deviation',
+                latex: 's = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n - 1}}',
+                note: 'Measures spread around the mean x̄. Smaller s = more consistent data.'
+            },
+
+            // Must Memorize (Not on Sheet)
+            {
+                id: 'm1',
+                category: 'memorize',
+                unit: 'Geometry & Measure',
+                title: 'Gradient of a Slope / Ramp',
+                latex: 'm = \\frac{\\text{Vertical Distance}}{\\text{Horizontal Distance}}',
+                note: 'Must use identical units for vertical and horizontal distances! Often written as 1:x or a percentage.'
+            },
+            {
+                id: 'm2',
+                category: 'memorize',
+                unit: 'Geometry & Measure',
+                title: "Pythagoras' Theorem",
+                latex: 'c^2 = a^2 + b^2',
+                note: 'Add squares to find the longest side (hypotenuse c); subtract squares to find a shorter side.'
+            },
+            {
+                id: 'm3',
+                category: 'memorize',
+                unit: 'Numeracy',
+                title: 'Speed, Distance & Time',
+                latex: 'D = S \\times T, \\quad S = \\frac{D}{T}, \\quad T = \\frac{D}{S}',
+                note: 'Convert minutes to decimal hours by dividing by 60 (e.g., 45 mins = 45 ÷ 60 = 0.75 hrs).'
+            },
+            {
+                id: 'm4',
+                category: 'memorize',
+                unit: 'Geometry & Measure',
+                title: 'Area of Triangle & Trapezium',
+                latex: 'A_{\\text{tri}} = \\frac{1}{2}bh, \\qquad A_{\\text{trap}} = \\frac{1}{2}(a + b)h',
+                note: 'In a trapezium, a and b are the two parallel sides and h is the perpendicular distance between them.'
+            },
+            {
+                id: 'm5',
+                category: 'memorize',
+                unit: 'Managing Finance & Statistics',
+                title: 'Interquartile & Semi-Interquartile Range',
+                latex: '\\text{IQR} = Q_3 - Q_1, \\qquad \\text{SIQR} = \\frac{Q_3 - Q_1}{2}',
+                note: 'Used alongside the Median (Q₂) to compare the spread/consistency of skewed data or boxplots.'
+            },
+            {
+                id: 'm6',
+                category: 'memorize',
+                unit: 'Numeracy',
+                title: 'Percentage Change (Profit / Loss)',
+                latex: '\\%\\text{ Change} = \\frac{\\text{Difference}}{\\text{Original Value}} \\times 100',
+                note: 'Always divide by the ORIGINAL starting value, never the new value.'
+            },
+            {
+                id: 'm7',
+                category: 'memorize',
+                unit: 'Numeracy',
+                title: 'Compound Interest / Depreciation',
+                latex: '\\text{Final Value} = \\text{Initial} \\times (\\text{Multiplier})^n',
+                note: 'For 4% appreciation: multiplier = 1.04. For 12% depreciation: multiplier = 0.88.'
+            },
+            {
+                id: 'm8',
+                category: 'memorize',
+                unit: 'Numeracy',
+                title: 'Reverse Percentages (e.g. Pre-VAT)',
+                latex: '\\text{Original Value} = \\frac{\\text{Final Value}}{\\text{Multiplier}}',
+                note: 'If a price including 20% VAT is £240, divide by 1.20 (£240 ÷ 1.20 = £200). Never subtract 20%!'
+            }
+        ];
+
+        let flashcardMode = false;
+        let revealedCardIds = new Set();
+        let activeFormulaFilter = 'all';
+
+        function renderFormulas() {
+            const sheetContainer = document.getElementById('sheet-cards-container');
+            const memContainer = document.getElementById('memorize-cards-container');
+            sheetContainer.innerHTML = '';
+            memContainer.innerHTML = '';
+
+            formulaData.forEach(item => {
+                const isBlurred = flashcardMode && !revealedCardIds.has(item.id);
+                const cardHtml = `
+          <div onclick="toggleSingleCard('${item.id}')" class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm hover:border-sky-300 transition cursor-pointer group">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${item.unit}</span>
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base">${item.title}</h4>
+              </div>
+              ${flashcardMode ? `
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 group-hover:bg-sky-50 group-hover:text-sky-700">
+                  ${isBlurred ? 'Click to Reveal' : 'Revealed'}
+                </span>
+              ` : ''}
+            </div>
+            <div class="mt-3 py-2.5 px-3 rounded-lg bg-slate-50 border border-slate-100 text-center overflow-x-auto ${isBlurred ? 'formula-blur' : 'formula-revealed'}">
+              <div class="text-base sm:text-lg text-[#0f2537] font-semibold">$$${item.latex}$$</div>
+            </div>
+            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed ${isBlurred ? 'formula-blur' : 'formula-revealed'}">
+              <span class="font-semibold text-slate-700">Exam Tip:</span> ${item.note}
+            </p>
+          </div>
+        `;
+
+                if (item.category === 'sheet') {
+                    sheetContainer.innerHTML += cardHtml;
+                } else {
+                    memContainer.innerHTML += cardHtml;
+                }
+            });
+
+            if (window.renderMathInElement) {
+                renderMathInElement(document.getElementById('view-formulas'), {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ]
+                });
+            }
+        }
+
+        function toggleFlashcardMode() {
+            flashcardMode = !flashcardMode;
+            revealedCardIds.clear();
+            const btnText = document.getElementById('flashcard-btn-text');
+            const revealAllBtn = document.getElementById('btn-reveal-all');
+            if (flashcardMode) {
+                btnText.textContent = 'Show All Formulas';
+                revealAllBtn.classList.remove('hidden');
+            } else {
+                btnText.textContent = 'Hide Formulas (Test Recall)';
+                revealAllBtn.classList.add('hidden');
+            }
+            renderFormulas();
+        }
+
+        function toggleSingleCard(id) {
+            if (!flashcardMode) return;
+            if (revealedCardIds.has(id)) {
+                revealedCardIds.delete(id);
+            } else {
+                revealedCardIds.add(id);
+            }
+            renderFormulas();
+        }
+
+        function revealAllCards() {
+            formulaData.forEach(item => revealedCardIds.add(item.id));
+            renderFormulas();
+        }
+
+        function filterFormulaCategory(cat) {
+            activeFormulaFilter = cat;
+            ['all', 'sheet', 'memorize'].forEach(k => {
+                const btn = document.getElementById(`f-filter-${k}`);
+                if (k === cat) {
+                    btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0f2537] text-white transition';
+                } else {
+                    btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition';
+                }
+            });
+
+            const colSheet = document.getElementById('col-sheet');
+            const colMem = document.getElementById('col-memorize');
+            const wrapper = document.getElementById('formulas-grid-wrapper');
+
+            if (cat === 'all') {
+                colSheet.classList.remove('hidden');
+                colMem.classList.remove('hidden');
+                wrapper.className = 'grid grid-cols-1 lg:grid-cols-2 gap-6';
+            } else if (cat === 'sheet') {
+                colSheet.classList.remove('hidden');
+                colMem.classList.add('hidden');
+                wrapper.className = 'grid grid-cols-1 max-w-3xl mx-auto gap-6';
+            } else {
+                colSheet.classList.add('hidden');
+                colMem.classList.remove('hidden');
+                wrapper.className = 'grid grid-cols-1 max-w-3xl mx-auto gap-6';
+            }
+        }
+
+        // -------------------------------------------------------------------------
+        // 2. APPLIED VISUALIZERS & CALCULATORS
+        // -------------------------------------------------------------------------
+        function switchCalcTool(tool) {
+            ['tax', 'packing', 'ramp'].forEach(t => {
+                const panel = document.getElementById(`calc-tool-${t}`);
+                const btn = document.getElementById(`tool-btn-${t}`);
+                if (t === tool) {
+                    panel.classList.remove('hidden');
+                    btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0f2537] text-white transition shadow-sm';
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+                }
+            });
+            if (tool === 'packing') calculateBoxPacking();
+            if (tool === 'ramp') updateRampVisualizer();
+        }
+
+        // --- TOOL 1: SCOTTISH INCOME TAX & NET PAY ---
+        function syncSalaryFromSlider(val) {
+            document.getElementById('tax-salary-input').value = val;
+            calculateScottishTax();
+        }
+
+        function setTaxPreset(salary, pensionPct) {
+            document.getElementById('tax-salary-input').value = salary;
+            document.getElementById('tax-salary-slider').value = Math.min(90000, Math.max(10000, salary));
+            document.getElementById('tax-pension-input').value = pensionPct;
+            calculateScottishTax();
+        }
+
+        function formatGBP(num) {
+            return '£' + num.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function calculateScottishTax() {
+            const gross = Math.max(0, parseFloat(document.getElementById('tax-salary-input').value) || 0);
+            const pensionPct = Math.max(0, parseFloat(document.getElementById('tax-pension-input').value) || 0);
+            document.getElementById('tax-pension-label').textContent = `${pensionPct}%`;
+            if (gross >= 10000 && gross <= 90000) {
+                document.getElementById('tax-salary-slider').value = gross;
+            }
+
+            const personalAllowance = 12570;
+            const taxableIncome = Math.max(0, gross - personalAllowance);
+
+            // Scottish Tax Band Widths on Taxable Income
+            const starterWidth = 2306;
+            const basicWidth = 13991 - 2306;        // 11,685
+            const intermediateWidth = 31092 - 13991; // 17,101
+            const higherWidth = 125140 - 31092;      // 94,048
+
+            let remaining = taxableIncome;
+            const starterSlice = Math.min(remaining, starterWidth);
+            remaining -= starterSlice;
+            const basicSlice = Math.min(remaining, basicWidth);
+            remaining -= basicSlice;
+            const intermediateSlice = Math.min(remaining, intermediateWidth);
+            remaining -= intermediateSlice;
+            const higherSlice = Math.min(remaining, higherWidth);
+            remaining -= higherSlice;
+            const topSlice = Math.max(0, remaining);
+
+            const starterTax = starterSlice * 0.19;
+            const basicTax = basicSlice * 0.20;
+            const intermediateTax = intermediateSlice * 0.21;
+            const higherTax = higherSlice * 0.42;
+            const topTax = topSlice * 0.48;
+
+            const totalTax = starterTax + basicTax + intermediateTax + higherTax + topTax;
+
+            // National Insurance (8% between £12,570 and £50,270; 2% above £50,270)
+            let ni = 0;
+            if (gross > 12570) {
+                const mainNiBand = Math.min(gross, 50270) - 12570;
+                ni += mainNiBand * 0.08;
+            }
+            if (gross > 50270) {
+                ni += (gross - 50270) * 0.02;
+            }
+
+            const pension = gross * (pensionPct / 100);
+            const totalDeductions = totalTax + ni + pension;
+            const annualNet = Math.max(0, gross - totalDeductions);
+            const monthlyNet = annualNet / 12;
+
+            document.getElementById('res-taxable-pay').textContent = formatGBP(taxableIncome);
+            document.getElementById('res-total-tax').textContent = formatGBP(totalTax);
+            document.getElementById('res-ni-pension').textContent = formatGBP(ni + pension);
+            document.getElementById('res-monthly-net').textContent = formatGBP(monthlyNet);
+            document.getElementById('res-annual-net').textContent = `Annual Net: ${formatGBP(annualNet)}`;
+
+            // Update stacked bar
+            const safeGross = gross > 0 ? gross : 1;
+            document.getElementById('bar-net').style.width = `${(annualNet / safeGross) * 100}%`;
+            document.getElementById('bar-tax').style.width = `${(totalTax / safeGross) * 100}%`;
+            document.getElementById('bar-ni').style.width = `${(ni / safeGross) * 100}%`;
+            document.getElementById('bar-pension').style.width = `${(pension / safeGross) * 100}%`;
+
+            // Render SQA Step-by-Step Working
+            const stepsDiv = document.getElementById('tax-steps-output');
+            stepsDiv.innerHTML = `
+        <div><span class="text-sky-700 font-bold">Step 1 (Taxable Pay):</span> ${formatGBP(gross)} &minus; £12,570.00 = <strong>${formatGBP(taxableIncome)}</strong></div>
+        <div class="pt-1 border-t border-slate-200"><span class="text-sky-700 font-bold">Step 2 (Income Tax Bands):</span></div>
+        <div class="pl-3 space-y-1 text-xs">
+          <div>&bull; Starter (19% of ${formatGBP(starterSlice)}) = ${formatGBP(starterTax)}</div>
+          <div>&bull; Basic (20% of ${formatGBP(basicSlice)}) = ${formatGBP(basicTax)}</div>
+          <div>&bull; Intermediate (21% of ${formatGBP(intermediateSlice)}) = ${formatGBP(intermediateTax)}</div>
+          ${higherSlice > 0 ? `<div>&bull; Higher (42% of ${formatGBP(higherSlice)}) = ${formatGBP(higherTax)}</div>` : ''}
+          ${topSlice > 0 ? `<div>&bull; Top (48% of ${formatGBP(topSlice)}) = ${formatGBP(topTax)}</div>` : ''}
+          <div class="font-bold text-rose-700 pt-0.5">Total Income Tax = ${formatGBP(totalTax)}</div>
+        </div>
+        <div class="pt-1 border-t border-slate-200"><span class="text-sky-700 font-bold">Step 3 (NI &amp; Pension):</span> NI = ${formatGBP(ni)} | Pension (${pensionPct}%) = ${formatGBP(pension)}</div>
+        <div class="pt-1 border-t border-slate-200"><span class="text-sky-700 font-bold">Step 4 (Net Pay):</span> ${formatGBP(gross)} &minus; (${formatGBP(totalTax)} + ${formatGBP(ni)} + ${formatGBP(pension)}) = <strong class="text-emerald-700">${formatGBP(annualNet)} / yr</strong> (${formatGBP(monthlyNet)} / month)</div>
+      `;
+        }
+
+        // --- TOOL 2: CONTAINER BOX PACKING VISUALIZER ---
+        function calculateBoxPacking() {
+            const L = Math.max(1, parseFloat(document.getElementById('pack-L').value) || 60);
+            const B = Math.max(1, parseFloat(document.getElementById('pack-B').value) || 40);
+            const H = Math.max(1, parseFloat(document.getElementById('pack-H').value) || 30);
+
+            const l = Math.max(0.1, parseFloat(document.getElementById('pack-l').value) || 14);
+            const b = Math.max(0.1, parseFloat(document.getElementById('pack-b').value) || 10);
+            const h = Math.max(0.1, parseFloat(document.getElementById('pack-h').value) || 8);
+
+            const cartonVol = L * B * H;
+            const boxVol = l * b * h;
+
+            const perms = [
+                { dims: [l, b, h], label: `${l} along L, ${b} along B, ${h} along H` },
+                { dims: [l, h, b], label: `${l} along L, ${h} along B, ${b} along H` },
+                { dims: [b, l, h], label: `${b} along L, ${l} along B, ${h} along H` },
+                { dims: [b, h, l], label: `${b} along L, ${h} along B, ${l} along H` },
+                { dims: [h, l, b], label: `${h} along L, ${l} along B, ${b} along H` },
+                { dims: [h, b, l], label: `${h} along L, ${b} along B, ${l} along H` },
+            ];
+
+            const results = perms.map((p, idx) => {
+                const nx = Math.floor(L / p.dims[0]);
+                const ny = Math.floor(B / p.dims[1]);
+                const nz = Math.floor(H / p.dims[2]);
+                const total = nx * ny * nz;
+                const usedVol = total * boxVol;
+                const wastedVol = Math.max(0, cartonVol - usedVol);
+                return { idx, ...p, nx, ny, nz, total, usedVol, wastedVol };
+            });
+
+            const bestResult = results.reduce((best, cur) => cur.total > best.total ? cur : best, results[0]);
+            const selectedVal = document.getElementById('pack-orientation-select').value;
+            const active = selectedVal === 'best' ? bestResult : results[parseInt(selectedVal, 10)];
+
+            document.getElementById('pack-max-boxes').textContent = `${active.total} boxes`;
+            document.getElementById('pack-edge-counts').textContent = `${active.nx} × ${active.ny} × ${active.nz}`;
+            document.getElementById('pack-wasted-vol').textContent = `${active.wastedVol.toLocaleString()} cm³`;
+
+            const effPct = cartonVol > 0 ? ((active.usedVol / cartonVol) * 100).toFixed(1) : '0.0';
+            document.getElementById('pack-efficiency-badge').textContent = `${effPct}% Volume Filled`;
+
+            // Populate table
+            const tbody = document.getElementById('pack-orientations-tbody');
+            tbody.innerHTML = results.map(r => {
+                const isBest = r.total === bestResult.total && r.total > 0;
+                const isSelected = r.idx === active.idx;
+                return `
+          <tr class="${isSelected ? 'bg-sky-50 font-semibold text-sky-950' : 'text-slate-700'}">
+            <td class="py-2 font-sans">${r.label} ${isBest ? '<span class="ml-1 px-1.5 py-0.5 text-[10px] rounded bg-emerald-100 text-emerald-800 font-bold">MAX</span>' : ''}</td>
+            <td class="py-2">${r.nx} &times; ${r.ny} &times; ${r.nz}</td>
+            <td class="py-2 text-right font-bold">${r.total}</td>
+            <td class="py-2 text-right text-slate-500">${r.wastedVol.toLocaleString()} cm&sup3;</td>
+          </tr>
+        `;
+            }).join('');
+
+            drawIsometricPackingSVG(L, B, H, active);
+        }
+
+        function drawIsometricPackingSVG(L, B, H, active) {
+            const svg = document.getElementById('packing-svg');
+            // Normalize outer carton proportions for clean isometric view
+            const maxDim = Math.max(L, B, H);
+            const sL = (L / maxDim) * 180;
+            const sB = (B / maxDim) * 140;
+            const sH = (H / maxDim) * 130;
+
+            const ox = 250;
+            const oy = 235;
+            const cos30 = 0.866;
+            const sin30 = 0.5;
+
+            function iso(x, y, z) {
+                // x along right-up, y along left-up, z straight up
+                const px = ox + (x - y) * cos30;
+                const py = oy - (x + y) * sin30 - z;
+                return `${px.toFixed(1)},${py.toFixed(1)}`;
+            }
+
+            // Outer carton vertices
+            const p000 = iso(0, 0, 0);
+            const p100 = iso(sL, 0, 0);
+            const p010 = iso(0, sB, 0);
+            const p110 = iso(sL, sB, 0);
+            const p001 = iso(0, 0, sH);
+            const p101 = iso(sL, 0, sH);
+            const p011 = iso(0, sB, sH);
+            const p111 = iso(sL, sB, sH);
+
+            // Packed block dimensions inside carton
+            const usedL = active.nx > 0 ? ((active.nx * active.dims[0]) / L) * sL : 0;
+            const usedB = active.ny > 0 ? ((active.ny * active.dims[1]) / B) * sB : 0;
+            const usedH = active.nz > 0 ? ((active.nz * active.dims[2]) / H) * sH : 0;
+
+            let innerBoxesSvg = '';
+            if (active.total > 0) {
+                const u000 = iso(0, 0, 0);
+                const u100 = iso(usedL, 0, 0);
+                const u010 = iso(0, usedB, 0);
+                const u001 = iso(0, 0, usedH);
+                const u101 = iso(usedL, 0, usedH);
+                const u011 = iso(0, usedB, usedH);
+                const u111 = iso(usedL, usedB, usedH);
+
+                // Draw solid packed block faces
+                innerBoxesSvg += `
+          <polygon points="${u000} ${u010} ${u011} ${u001}" fill="#38bdf8" fill-opacity="0.75" stroke="#0369a1" stroke-width="1"/>
+          <polygon points="${u000} ${u100} ${u101} ${u001}" fill="#0284c7" fill-opacity="0.85" stroke="#0369a1" stroke-width="1"/>
+          <polygon points="${u001} ${u101} ${u111} ${u011}" fill="#bae6fd" fill-opacity="0.9" stroke="#0369a1" stroke-width="1"/>
+        `;
+
+                // Draw grid lines (cap visual grid lines at 12 per axis for clarity)
+                const gx = Math.min(active.nx, 12);
+                const gy = Math.min(active.ny, 12);
+                const gz = Math.min(active.nz, 12);
+
+                for (let i = 1; i < gx; i++) {
+                    const x = (i / active.nx) * usedL;
+                    innerBoxesSvg += `<line x1="${iso(x, 0, 0).split(',')[0]}" y1="${iso(x, 0, 0).split(',')[1]}" x2="${iso(x, 0, usedH).split(',')[0]}" y2="${iso(x, 0, usedH).split(',')[1]}" stroke="#0369a1" stroke-width="0.7" stroke-opacity="0.6"/>`;
+                    innerBoxesSvg += `<line x1="${iso(x, 0, usedH).split(',')[0]}" y1="${iso(x, 0, usedH).split(',')[1]}" x2="${iso(x, usedB, usedH).split(',')[0]}" y2="${iso(x, usedB, usedH).split(',')[1]}" stroke="#0369a1" stroke-width="0.7" stroke-opacity="0.6"/>`;
+                }
+                for (let j = 1; j < gy; j++) {
+                    const y = (j / active.ny) * usedB;
+                    innerBoxesSvg += `<line x1="${iso(0, y, 0).split(',')[0]}" y1="${iso(0, y, 0).split(',')[1]}" x2="${iso(0, y, usedH).split(',')[0]}" y2="${iso(0, y, usedH).split(',')[1]}" stroke="#0369a1" stroke-width="0.7" stroke-opacity="0.6"/>`;
+                    innerBoxesSvg += `<line x1="${iso(0, y, usedH).split(',')[0]}" y1="${iso(0, y, usedH).split(',')[1]}" x2="${iso(usedL, y, usedH).split(',')[0]}" y2="${iso(usedL, y, usedH).split(',')[1]}" stroke="#0369a1" stroke-width="0.7" stroke-opacity="0.6"/>`;
+                }
+                for (let k = 1; k < gz; k++) {
+                    const z = (k / active.nz) * usedH;
+                    innerBoxesSvg += `<line x1="${iso(0, 0, z).split(',')[0]}" y1="${iso(0, 0, z).split(',')[1]}" x2="${iso(usedL, 0, z).split(',')[0]}" y2="${iso(usedL, 0, z).split(',')[1]}" stroke="#0369a1" stroke-width="0.7" stroke-opacity="0.6"/>`;
+                    innerBoxesSvg += `<line x1="${iso(0, 0, z).split(',')[0]}" y1="${iso(0, 0, z).split(',')[1]}" x2="${iso(0, usedB, z).split(',')[0]}" y2="${iso(0, usedB, z).split(',')[1]}" stroke="#0369a1" stroke-width="0.7" stroke-opacity="0.6"/>`;
+                }
+            }
+
+            svg.innerHTML = `
+        <!-- Back edges of outer carton -->
+        <polygon points="${p000} ${p100} ${p110} ${p010}" fill="#e2e8f0" fill-opacity="0.45"/>
+        <line x1="${p110.split(',')[0]}" y1="${p110.split(',')[1]}" x2="${p111.split(',')[0]}" y2="${p111.split(',')[1]}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <line x1="${p110.split(',')[0]}" y1="${p110.split(',')[1]}" x2="${p100.split(',')[0]}" y2="${p100.split(',')[1]}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <line x1="${p110.split(',')[0]}" y1="${p110.split(',')[1]}" x2="${p010.split(',')[0]}" y2="${p010.split(',')[1]}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+        <!-- Packed Inner Boxes -->
+        ${innerBoxesSvg}
+
+        <!-- Outer Carton Wireframe -->
+        <polygon points="${p001} ${p101} ${p111} ${p011}" fill="none" stroke="#0f2537" stroke-width="1.8"/>
+        <line x1="${p000.split(',')[0]}" y1="${p000.split(',')[1]}" x2="${p001.split(',')[0]}" y2="${p001.split(',')[1]}" stroke="#0f2537" stroke-width="1.8"/>
+        <line x1="${p100.split(',')[0]}" y1="${p100.split(',')[1]}" x2="${p101.split(',')[0]}" y2="${p101.split(',')[1]}" stroke="#0f2537" stroke-width="1.8"/>
+        <line x1="${p010.split(',')[0]}" y1="${p010.split(',')[1]}" x2="${p011.split(',')[0]}" y2="${p011.split(',')[1]}" stroke="#0f2537" stroke-width="1.8"/>
+        <line x1="${p000.split(',')[0]}" y1="${p000.split(',')[1]}" x2="${p100.split(',')[0]}" y2="${p100.split(',')[1]}" stroke="#0f2537" stroke-width="1.8"/>
+        <line x1="${p000.split(',')[0]}" y1="${p000.split(',')[1]}" x2="${p010.split(',')[0]}" y2="${p010.split(',')[1]}" stroke="#0f2537" stroke-width="1.8"/>
+
+        <!-- Dimension Callouts -->
+        <text x="${(parseFloat(p000.split(',')[0]) + parseFloat(p100.split(',')[0])) / 2 + 12}" y="${(parseFloat(p000.split(',')[1]) + parseFloat(p100.split(',')[1])) / 2 + 16}" font-size="11" font-family="JetBrains Mono" font-weight="700" fill="#0f2537">L = ${L}cm (${active.nx} fit)</text>
+        <text x="${(parseFloat(p000.split(',')[0]) + parseFloat(p010.split(',')[0])) / 2 - 95}" y="${(parseFloat(p000.split(',')[1]) + parseFloat(p010.split(',')[1])) / 2 + 16}" font-size="11" font-family="JetBrains Mono" font-weight="700" fill="#0f2537">B = ${B}cm (${active.ny} fit)</text>
+        <text x="${parseFloat(p010.split(',')[0]) - 78}" y="${(parseFloat(p010.split(',')[1]) + parseFloat(p011.split(',')[1])) / 2}" font-size="11" font-family="JetBrains Mono" font-weight="700" fill="#0f2537">H = ${H}cm (${active.nz})</text>
+      `;
+        }
+
+        // --- TOOL 3: GRADIENT & RAMP SAFETY CHECKER ---
+        function updateRampVisualizer() {
+            const rise = parseFloat(document.getElementById('ramp-rise').value) || 45;
+            const run = parseFloat(document.getElementById('ramp-run').value) || 600;
+            const limitDenom = parseFloat(document.getElementById('ramp-standard').value) || 12;
+
+            document.getElementById('ramp-rise-val').textContent = `${rise} cm`;
+            document.getElementById('ramp-run-val').textContent = `${run} cm (${(run / 100).toFixed(2)} m)`;
+
+            const gradient = rise / run;
+            const limitGrad = 1 / limitDenom;
+            const ratioDenom = run / rise;
+            const pct = gradient * 100;
+            const hyp = Math.sqrt(rise * rise + run * run);
+            const isSafe = gradient <= limitGrad + 1e-9;
+
+            document.getElementById('ramp-out-dec').textContent = gradient.toFixed(4);
+            document.getElementById('ramp-out-ratio').textContent = `1 : ${ratioDenom.toFixed(1)}`;
+            document.getElementById('ramp-out-pct').textContent = `${pct.toFixed(2)}%`;
+            document.getElementById('ramp-out-hyp').textContent = `${hyp.toFixed(1)} cm`;
+
+            const box = document.getElementById('ramp-conclusion-box');
+            if (isSafe) {
+                box.className = 'p-4 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-950 text-xs sm:text-sm space-y-1';
+                box.innerHTML = `
+          <div class="font-bold flex items-center gap-1.5 text-emerald-800">
+            <span>&#10003; SAFE — Meets Building Regulations</span>
+          </div>
+          <p class="leading-relaxed">
+            <strong>SQA Conclusion:</strong> Yes, the ramp is safe because its gradient (<span class="font-mono font-bold">${gradient.toFixed(4)}</span>) is less than or equal to the maximum allowed gradient of 1:${limitDenom} (<span class="font-mono font-bold">${limitGrad.toFixed(4)}</span>).
+          </p>
+        `;
+            } else {
+                box.className = 'p-4 rounded-xl border bg-rose-50 border-rose-200 text-rose-950 text-xs sm:text-sm space-y-1';
+                box.innerHTML = `
+          <div class="font-bold flex items-center gap-1.5 text-rose-800">
+            <span>&#10007; UNSAFE — Too Steep</span>
+          </div>
+          <p class="leading-relaxed">
+            <strong>SQA Conclusion:</strong> No, the ramp is not safe because its gradient (<span class="font-mono font-bold">${gradient.toFixed(4)}</span>) is greater than the maximum allowed gradient of 1:${limitDenom} (<span class="font-mono font-bold">${limitGrad.toFixed(4)}</span>).
+          </p>
+        `;
+            }
+
+            // Draw SVG Ramp Triangle
+            const svg = document.getElementById('ramp-svg');
+            const baseLeftX = 80;
+            const baseRightX = 480;
+            const baseY = 210;
+            // Exaggerate visual vertical height slightly so shallow ramps remain clearly visible
+            const visualRise = Math.min(155, Math.max(24, (rise / run) * 650));
+            const topY = baseY - visualRise;
+
+            const strokeCol = isSafe ? '#059669' : '#e11d48';
+            const fillCol = isSafe ? '#d1fae5' : '#ffe4e6';
+
+            svg.innerHTML = `
+        <!-- Ground line -->
+        <line x1="40" y1="${baseY}" x2="520" y2="${baseY}" stroke="#94a3b8" stroke-width="2"/>
+        <!-- Ramp Right-Angled Triangle -->
+        <polygon points="${baseLeftX},${baseY} ${baseRightX},${baseY} ${baseRightX},${topY}" fill="${fillCol}" stroke="${strokeCol}" stroke-width="2.5"/>
+        <!-- Right Angle Symbol -->
+        <polyline points="${baseRightX - 16},${baseY} ${baseRightX - 16},${baseY - 16} ${baseRightX},${baseY - 16}" fill="none" stroke="#0f2537" stroke-width="1.5"/>
+        <!-- Labels -->
+        <text x="${(baseLeftX + baseRightX) / 2}" y="${baseY + 24}" text-anchor="middle" font-size="12" font-family="JetBrains Mono" font-weight="700" fill="#0f2537">Horizontal Run = ${run} cm</text>
+        <text x="${baseRightX + 10}" y="${(baseY + topY) / 2 + 4}" text-anchor="start" font-size="12" font-family="JetBrains Mono" font-weight="700" fill="${strokeCol}">Rise = ${rise} cm</text>
+        <text x="${(baseLeftX + baseRightX) / 2 - 25}" y="${(baseY + topY) / 2 - 12}" text-anchor="middle" font-size="11" font-family="JetBrains Mono" font-weight="600" fill="#334155">Slope = ${hyp.toFixed(1)} cm</text>
+        <text x="${baseLeftX + 42}" y="${baseY - 8}" font-size="11" font-family="JetBrains Mono" font-weight="700" fill="${strokeCol}">m = ${gradient.toFixed(3)}</text>
+      `;
+        }
+
+        // -------------------------------------------------------------------------
+        // 3. SELF-MARKING N5 APPLICATIONS PRACTICE QUIZ (12 QUESTIONS)
+        // -------------------------------------------------------------------------
+        const quizQuestions = [
+            {
+                id: 'q1',
+                paper: 'P1',
+                topic: 'Numeracy: Fractions in Context',
+                marks: 2,
+                type: 'numeric',
+                prompt: 'A baker has $10\\frac{1}{2}$ kg of flour. Each batch of scones requires $\\frac{3}{4}$ kg of flour. How many complete batches of scones can the baker make?',
+                unitSuffix: 'batches',
+                correctAnswer: 14,
+                tolerance: 0,
+                markingScheme: [
+                    '•1 Convert mixed number to improper fraction: $10\\frac{1}{2} = \\frac{21}{2}$',
+                    '•2 Divide fractions by multiplying by reciprocal: $\\frac{21}{2} \\div \\frac{3}{4} = \\frac{21}{2} \\times \\frac{4}{3} = \\frac{84}{6} = 14$ batches.'
+                ]
+            },
+            {
+                id: 'q2',
+                paper: 'P1',
+                topic: 'Geometry & Measure: Tolerance',
+                marks: 2,
+                type: 'mcq',
+                prompt: 'A machine manufactures steel bolts with a specified length of $48\\text{ mm} \\pm 0.35\\text{ mm}$. Five bolts are inspected with lengths: $47.62\\text{ mm},\\; 48.35\\text{ mm},\\; 47.70\\text{ mm},\\; 48.40\\text{ mm},\\; 48.05\\text{ mm}$. How many bolts are within tolerance?',
+                options: [
+                    '2 bolts',
+                    '3 bolts',
+                    '4 bolts',
+                    '5 bolts'
+                ],
+                correctOptionIndex: 1,
+                markingScheme: [
+                    '•1 State acceptable tolerance range: $48 - 0.35 = 47.65\\text{ mm}$ to $48 + 0.35 = 48.35\\text{ mm}$.',
+                    '•2 Identify valid bolts ($48.35\\text{ mm}, 47.70\\text{ mm}, 48.05\\text{ mm}$) = 3 bolts. ($47.62$ is too short; $48.40$ is too long).'
+                ]
+            },
+            {
+                id: 'q3',
+                paper: 'P1',
+                topic: 'Geometry & Measure: Ramp Gradient',
+                marks: 3,
+                type: 'mcq',
+                prompt: 'An access ramp rises vertically by $30\\text{ cm}$ over a horizontal distance of $4\\text{ metres}$. Building regulations state the gradient must not exceed $1:12$. What is the gradient of the ramp and does it meet regulations?',
+                options: [
+                    'Gradient is 0.075 (1 : 13.3) — Yes, it meets regulations because 0.075 < 0.0833',
+                    'Gradient is 0.75 (1 : 1.33) — No, it fails regulations because 0.75 > 0.0833',
+                    'Gradient is 7.5 — No, it fails regulations',
+                    'Gradient is 0.085 (1 : 11.8) — No, it fails regulations'
+                ],
+                correctOptionIndex: 0,
+                markingScheme: [
+                    '•1 Convert to consistent units: $4\\text{ m} = 400\\text{ cm}$.',
+                    '•2 Calculate gradient: $m = \\frac{30}{400} = \\frac{3}{40} = 0.075$ (or $1 : 13.33$).',
+                    '•3 Compare with $1:12 \\approx 0.0833$ and state clear conclusion: Yes, it meets regulations since $0.075 < 0.0833$.'
+                ]
+            },
+            {
+                id: 'q4',
+                paper: 'P1',
+                topic: 'Managing Finance & Statistics: Median & SIQR',
+                marks: 3,
+                type: 'mcq',
+                prompt: 'Delivery times (in minutes) for Route A have a Median of $34\\text{ mins}$ and an SIQR of $3.5\\text{ mins}$. Route B has a Median of $31\\text{ mins}$ and an SIQR of $6.0\\text{ mins}$. Which statement gives a valid SQA two-part comparison?',
+                options: [
+                    'Route A is faster on average (34 > 31) and less consistent (3.5 < 6.0).',
+                    'On average Route B is faster because its median is lower (31 < 34), however Route A is more consistent because its SIQR is smaller (3.5 < 6.0).',
+                    'Route B is better because both numbers are different.',
+                    'On average Route B is faster (31 < 34) and Route B is more consistent (6.0 > 3.5).'
+                ],
+                correctOptionIndex: 1,
+                markingScheme: [
+                    '•1 Compare averages in context: On average Route B is quicker because its median time is lower ($31 < 34$).',
+                    '•2 Compare spread in context: Route A has more consistent delivery times because its SIQR is smaller ($3.5 < 6.0$).',
+                    '•3 Both statements must reference the context (delivery times) and include numerical evidence.'
+                ]
+            },
+            {
+                id: 'q5',
+                paper: 'P1',
+                topic: 'Geometry & Measure: Precedence & Scheduling',
+                marks: 2,
+                type: 'numeric',
+                prompt: 'A kitchen refit has tasks: A (Strip old units, 4 hrs, no prerequisite), B (Plumbing rough-in, 3 hrs, after A), C (Electrical wiring, 5 hrs, after A), D (Fit new cabinets, 6 hrs, after B & C). What is the minimum total time in hours to complete the refit?',
+                unitSuffix: 'hours',
+                correctAnswer: 15,
+                tolerance: 0,
+                markingScheme: [
+                    '•1 Identify parallel paths after Task A (4 hrs): Path B takes 3 hrs, Path C takes 5 hrs. Task D cannot start until both finish (at $4 + 5 = 9$ hrs).',
+                    '•2 Critical path = $4 + 5 + 6 = 15$ hours.'
+                ]
+            },
+            {
+                id: 'q6',
+                paper: 'P2',
+                topic: 'Managing Finance: Scottish Income Tax',
+                marks: 3,
+                type: 'numeric',
+                prompt: 'Liam earns a gross annual salary of $£28,000$. Personal Allowance is $£12,570$ (0%). Starter rate is 19% on the first $£2,306$ of taxable income, Basic rate is 20% on the next $£11,685$, and Intermediate rate is 21% thereafter. Calculate Liam’s total annual Income Tax.',
+                unitSuffix: '£',
+                prefixSymbol: '£',
+                correctAnswer: 3076.95,
+                tolerance: 0.05,
+                markingScheme: [
+                    '•1 Calculate taxable income: $£28,000 - £12,570 = £15,430$.',
+                    '•2 Calculate tax per band: Starter $0.19 \\times 2306 = £438.14$; Basic $0.20 \\times 11685 = £2,337.00$; Intermediate slice $= 15430 - 13991 = £1,439 \\implies 0.21 \\times 1439 = £302.19$.',
+                    '•3 Sum tax bands: $£438.14 + £2,337.00 + £302.19 = £3,077.33$ (Note: let’s verify exact sum: $438.14 + 2337 + 302.19 = 3077.33$).'
+                ]
+            },
+            {
+                id: 'q7',
+                paper: 'P2',
+                topic: 'Numeracy: Reverse Percentages (Pre-VAT)',
+                marks: 3,
+                type: 'numeric',
+                prompt: 'A garage bill comes to $£318.00$, which includes $20\%$ VAT. Calculate the cost of the repair before VAT was added.',
+                unitSuffix: '£',
+                prefixSymbol: '£',
+                correctAnswer: 265,
+                tolerance: 0.01,
+                markingScheme: [
+                    '•1 Equate final price to percentage: $120\\% = £318.00$.',
+                    '•2 Divide by multiplier $1.20$: $£318.00 \\div 1.20$.',
+                    '•3 State pre-VAT cost: $£265.00$.'
+                ]
+            },
+            {
+                id: 'q8',
+                paper: 'P2',
+                topic: 'Numeracy: Compound Depreciation',
+                marks: 3,
+                type: 'numeric',
+                prompt: 'A commercial van is bought new for $£24,000$. It depreciates in value by $15\%$ each year. Calculate its value after $3$ years, giving your answer to the nearest pound.',
+                unitSuffix: '£',
+                prefixSymbol: '£',
+                correctAnswer: 14739,
+                tolerance: 1,
+                markingScheme: [
+                    '•1 Determine depreciation multiplier: $100\\% - 15\\% = 85\\% = 0.85$.',
+                    '•2 Apply compound formula: $24000 \\times 0.85^3$.',
+                    '•3 Evaluate: $24000 \\times 0.614125 = £14,739$.'
+                ]
+            },
+            {
+                id: 'q9',
+                paper: 'P2',
+                topic: 'Managing Finance: Foreign Exchange',
+                marks: 3,
+                type: 'numeric',
+                prompt: 'Callum changes $£650$ into Euros at a rate of $£1 = €1.16$. While on holiday he spends $€540$. On returning to Scotland, he changes the remaining Euros back into Pounds at a rate of $£1 = €1.20$. How much does he receive in Pounds (to 2 d.p.)?',
+                unitSuffix: '£',
+                prefixSymbol: '£',
+                correctAnswer: 178.33,
+                tolerance: 0.02,
+                markingScheme: [
+                    '•1 Convert GBP to EUR: $650 \\times 1.16 = €754$.',
+                    '•2 Subtract spending: $754 - 540 = €214$ remaining.',
+                    '•3 Convert EUR back to GBP: $214 \\div 1.20 = £178.333\\dots = £178.33$.'
+                ]
+            },
+            {
+                id: 'q10',
+                paper: 'P2',
+                topic: 'Geometry & Measure: Container Box Packing',
+                marks: 3,
+                type: 'numeric',
+                prompt: 'A shipping crate measures $80\\text{ cm}$ by $50\\text{ cm}$ by $40\\text{ cm}$. Candle boxes measure $25\\text{ cm}$ by $15\\text{ cm}$ by $10\\text{ cm}$. Assuming all candle boxes must be packed in the same orientation with the $10\\text{ cm}$ height kept upright along the $40\\text{ cm}$ height, what is the maximum number of boxes that fit?',
+                unitSuffix: 'boxes',
+                correctAnswer: 36,
+                tolerance: 0,
+                markingScheme: [
+                    '•1 Height fit: $40 \\div 10 = 4$ layers.',
+                    '•2 Test both base orientations: Option A ($25$ along $80$, $15$ along $50$) $\\implies \\lfloor 80/25 \\rfloor \\times \\lfloor 50/15 \\rfloor = 3 \\times 3 = 9$ per layer. Option B ($15$ along $80$, $25$ along $50$) $\\implies \\lfloor 80/15 \\rfloor \\times \\lfloor 50/25 \\rfloor = 5 \\times 2 = 10$ per layer.',
+                    '•3 Wait — check Option B: $10 \\times 4 = 40$ boxes! (Always check both base orientations!).'
+                ]
+            },
+            {
+                id: 'q11',
+                paper: 'P2',
+                topic: 'Geometry & Measure: Composite Volume (Cylinder + Cone)',
+                marks: 3,
+                type: 'numeric',
+                prompt: 'A grain silo consists of a cylinder of diameter $4\\text{ m}$ and height $6\\text{ m}$, topped by a cone of the same diameter and height $1.8\\text{ m}$. Calculate the total volume of the silo to 1 decimal place ($V_{\\text{cyl}} = \\pi r^2 h,\\; V_{\\text{cone}} = \\frac{1}{3}\\pi r^2 h$).',
+                unitSuffix: 'm³',
+                correctAnswer: 82.9,
+                tolerance: 0.2,
+                markingScheme: [
+                    '•1 Find radius: $r = 4 \\div 2 = 2\\text{ m}$.',
+                    '•2 Cylinder volume: $\\pi \\times 2^2 \\times 6 = 24\\pi \\approx 75.398\\text{ m}^3$.',
+                    '•3 Cone volume: $\\frac{1}{3} \\times \\pi \\times 2^2 \\times 1.8 = 2.4\\pi \\approx 7.540\\text{ m}^3$. Total $= 26.4\\pi \\approx 82.9\\text{ m}^3$.'
+                ]
+            },
+            {
+                id: 'q12',
+                paper: 'P2',
+                topic: 'Geometry & Measure: Pythagoras & Bearings',
+                marks: 2,
+                type: 'numeric',
+                prompt: 'A ferry sails $12\\text{ km}$ due North from Port A to Buoy B, then turns and sails $9\\text{ km}$ due East to Island C. Calculate the direct straight-line distance from Port A to Island C.',
+                unitSuffix: 'km',
+                correctAnswer: 15,
+                tolerance: 0,
+                markingScheme: [
+                    '•1 Set up Pythagoras for right-angled triangle: $AC^2 = 12^2 + 9^2 = 144 + 81 = 225$.',
+                    '•2 Take square root: $AC = \\sqrt{225} = 15\\text{ km}$.'
+                ]
+            }
+        ];
+
+        // Ensure Q6 and Q10 exact values align cleanly with the marking scheme math:
+        // Q6: 438.14 + 2337.00 + 302.19 = 3077.33
+        quizQuestions.find(q => q.id === 'q6').correctAnswer = 3077.33;
+        // Q10: max boxes = 40
+        quizQuestions.find(q => q.id === 'q10').correctAnswer = 40;
+
+        let quizState = {}; // { [id]: { answered: bool, isCorrect: bool, userVal: any, showScheme: bool } }
+        let activeQuizPaper = 'all';
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-questions-container');
+            container.innerHTML = '';
+
+            const filtered = quizQuestions.filter(q => activeQuizPaper === 'all' || q.paper === activeQuizPaper);
+
+            filtered.forEach((q, index) => {
+                const st = quizState[q.id] || { answered: false, isCorrect: false, userVal: '', showScheme: false };
+                const paperBadge = q.paper === 'P1'
+                    ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-200">Paper 1 &bull; Non-Calculator</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-900 border border-sky-200">Paper 2 &bull; Calculator</span>';
+
+                let inputAreaHtml = '';
+                if (q.type === 'numeric') {
+                    inputAreaHtml = `
+            <div class="flex flex-wrap items-center gap-3 mt-4">
+              <div class="relative flex items-center">
+                ${q.prefixSymbol ? `<span class="absolute left-3 font-mono font-bold text-slate-500">${q.prefixSymbol}</span>` : ''}
+                <input type="number" step="any" id="input-${q.id}" value="${st.userVal}" placeholder="Enter value..."
+                  onkeydown="if(event.key==='Enter') checkQuizAnswer('${q.id}')"
+                  class="${q.prefixSymbol ? 'pl-7' : 'pl-3.5'} pr-3.5 py-2 w-44 rounded-xl border border-slate-300 font-mono text-sm font-bold text-slate-900 focus:ring-2 focus:ring-sky-500 outline-none" />
+                ${q.unitSuffix && !q.prefixSymbol ? `<span class="ml-2 text-xs font-mono font-semibold text-slate-500">${q.unitSuffix}</span>` : ''}
+              </div>
+              <button onclick="checkQuizAnswer('${q.id}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#0f2537] text-white hover:bg-slate-800 transition shadow-sm">
+                Check Answer
+              </button>
+              <button onclick="toggleMarkingScheme('${q.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                ${st.showScheme ? 'Hide Marking Scheme' : 'Show SQA Marking Scheme'}
+              </button>
+            </div>
+          `;
+                } else {
+                    inputAreaHtml = `
+            <div class="space-y-2 mt-4">
+              ${q.options.map((opt, optIdx) => {
+                        const isSelected = st.userVal === optIdx;
+                        let btnStyle = 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800';
+                        if (st.answered && isSelected) {
+                            btnStyle = st.isCorrect
+                                ? 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold'
+                                : 'border-rose-500 bg-rose-50 text-rose-950 font-semibold';
+                        }
+                        return `
+                  <button onclick="selectMcqOption('${q.id}', ${optIdx})" class="w-full text-left px-4 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-center gap-3 ${btnStyle}">
+                    <span class="w-6 h-6 rounded-full border border-current flex items-center justify-center text-xs font-mono shrink-0">
+                      ${String.fromCharCode(65 + optIdx)}
+                    </span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+                    }).join('')}
+              <div class="pt-2">
+                <button onclick="toggleMarkingScheme('${q.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                  ${st.showScheme ? 'Hide Marking Scheme' : 'Show SQA Marking Scheme'}
+                </button>
+              </div>
+            </div>
+          `;
+                }
+
+                let feedbackHtml = '';
+                if (st.answered) {
+                    if (st.isCorrect) {
+                        feedbackHtml = `
+              <div class="mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm flex items-center justify-between">
+                <span class="font-bold">&#10003; Correct! Full ${q.marks} / ${q.marks} marks awarded.</span>
+                <span class="font-mono text-xs text-emerald-700">Answer: ${q.type === 'numeric' ? (q.prefixSymbol || '') + q.correctAnswer : String.fromCharCode(65 + q.correctOptionIndex)}</span>
+              </div>
+            `;
+                    } else {
+                        feedbackHtml = `
+              <div class="mt-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs sm:text-sm flex items-center justify-between">
+                <span class="font-bold">&#10007; Not quite — review the SQA marking steps below.</span>
+                <span class="font-mono text-xs text-rose-700">Expected: ${q.type === 'numeric' ? (q.prefixSymbol || '') + q.correctAnswer : String.fromCharCode(65 + q.correctOptionIndex)}</span>
+              </div>
+            `;
+                    }
+                }
+
+                let schemeHtml = '';
+                if (st.showScheme) {
+                    schemeHtml = `
+            <div class="mt-4 p-4 rounded-xl bg-slate-900 text-slate-100 text-xs sm:text-sm space-y-2 border border-slate-700">
+              <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+                <span class="font-bold text-sky-300 uppercase tracking-wider text-xs">Official SQA Step-by-Step Marking Scheme</span>
+                <span class="font-mono text-xs text-slate-400">[${q.marks} marks]</span>
+              </div>
+              <ul class="space-y-1.5 text-slate-200 leading-relaxed">
+                ${q.markingScheme.map(line => `<li>${line}</li>`).join('')}
+              </ul>
+            </div>
+          `;
+                }
+
+                container.innerHTML += `
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono font-bold text-sm text-[#0f2537]">Q${index + 1}.</span>
+                ${paperBadge}
+                <span class="text-xs font-medium text-slate-500">${q.topic}</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono text-xs font-bold">
+                ${q.marks} marks
+              </span>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-900 mt-3.5 leading-relaxed font-medium">
+              ${q.prompt}
+            </p>
+
+            ${inputAreaHtml}
+            ${feedbackHtml}
+            ${schemeHtml}
+          </article>
+        `;
+            });
+
+            updateQuizScoreboard();
+
+            if (window.renderMathInElement) {
+                renderMathInElement(document.getElementById('view-quiz'), {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ]
+                });
+            }
+        }
+
+        function checkQuizAnswer(qId) {
+            const q = quizQuestions.find(item => item.id === qId);
+            const inputEl = document.getElementById(`input-${qId}`);
+            const raw = inputEl.value.trim();
+            if (raw === '') return;
+
+            const numVal = parseFloat(raw);
+            const isCorrect = !isNaN(numVal) && Math.abs(numVal - q.correctAnswer) <= q.tolerance;
+
+            quizState[qId] = {
+                answered: true,
+                isCorrect,
+                userVal: raw,
+                showScheme: true
+            };
+            renderQuiz();
+        }
+
+        function selectMcqOption(qId, optIdx) {
+            const q = quizQuestions.find(item => item.id === qId);
+            const isCorrect = optIdx === q.correctOptionIndex;
+
+            quizState[qId] = {
+                answered: true,
+                isCorrect,
+                userVal: optIdx,
+                showScheme: true
+            };
+            renderQuiz();
+        }
+
+        function toggleMarkingScheme(qId) {
+            const prev = quizState[qId] || { answered: false, isCorrect: false, userVal: '', showScheme: false };
+            quizState[qId] = { ...prev, showScheme: !prev.showScheme };
+            renderQuiz();
+        }
+
+        function filterQuizPaper(paper) {
+            activeQuizPaper = paper;
+            ['all', 'P1', 'P2'].forEach(p => {
+                const btn = document.getElementById(`q-filter-${p}`);
+                if (p === paper) {
+                    btn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-[#0f2537] text-white transition shadow-sm flex items-center gap-1.5';
+                } else {
+                    btn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-1.5';
+                }
+            });
+            renderQuiz();
+        }
+
+        function updateQuizScoreboard() {
+            const totalMarks = quizQuestions.reduce((acc, q) => acc + q.marks, 0);
+            const earnedMarks = quizQuestions.reduce((acc, q) => {
+                const st = quizState[q.id];
+                return acc + (st && st.isCorrect ? q.marks : 0);
+            }, 0);
+            const pct = Math.round((earnedMarks / totalMarks) * 100);
+
+            document.getElementById('quiz-earned-marks').textContent = earnedMarks;
+            document.getElementById('quiz-total-marks').textContent = totalMarks;
+            document.getElementById('quiz-percentage').textContent = `(${pct}%)`;
+            document.getElementById('header-quiz-badge').textContent = `${earnedMarks}/${totalMarks}`;
+        }
+
+        function resetQuiz() {
+            quizState = {};
+            renderQuiz();
+        }
+
+        // -------------------------------------------------------------------------
+        // 4. MAIN NAVIGATION & INITIALIZATION
+        // -------------------------------------------------------------------------
+        function switchMainTab(tabName) {
+            ['formulas', 'calculators', 'quiz'].forEach(t => {
+                const view = document.getElementById(`view-${t}`);
+                const btn = document.getElementById(`nav-tab-${t}`);
+                if (t === tabName) {
+                    view.classList.remove('hidden');
+                    btn.classList.remove('tab-inactive');
+                    btn.classList.add('tab-active');
+                } else {
+                    view.classList.add('hidden');
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('tab-inactive');
+                }
+            });
+
+            if (tabName === 'calculators') {
+                calculateScottishTax();
+                calculateBoxPacking();
+                updateRampVisualizer();
+            } else if (tabName === 'quiz') {
+                renderQuiz();
+            } else if (tabName === 'formulas') {
+                renderFormulas();
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFormulas();
+            calculateScottishTax();
+            calculateBoxPacking();
+            updateRampVisualizer();
+            renderQuiz();
+        });
+    </script>
+</body>
+
+</html>
