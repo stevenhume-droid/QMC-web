@@ -1,1842 +1,1151 @@
 <!DOCTYPE html>
-<html lang="en-GB" class="scroll-smooth">
-
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hume Let The Dogs Out | Coastal &amp; Woodland Dog Walking &amp; Pet Portraits</title>
-    <meta name="description"
-        content="Small group coastal and woodland dog walking and natural outdoor pet portraits in South Queensferry, Dalmeny, and West Edinburgh.">
-
-    <!-- Google Fonts: Plus Jakarta Sans, Roboto Slab & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Roboto+Slab:wght@700;800&display=swap"
-        rel="stylesheet">
-
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Tailwind Theme Tokens matching the Coastal Heritage Crest -->
-    <script>
-        window.tailwind = window.tailwind || {};
-        window.tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        slatebrand: {
-                            DEFAULT: '#263B47',
-                            light: '#35505F',
-                            muted: '#4E626E',
-                            tint: '#F4F1EA'
-                        },
-                        pine: {
-                            DEFAULT: '#355842',
-                            dark: '#25402F',
-                            tint: '#EFF5F1'
-                        },
-                        sand: {
-                            DEFAULT: '#C8A96E',
-                            light: '#DBC18E',
-                            dark: '#9E7F46',
-                            tint: '#F4F1EA'
-                        },
-                        surface: {
-                            DEFAULT: '#FFFFFF',
-                            subtle: '#F4F1EA',
-                            border: '#E2DDD2'
-                        }
-                    },
-                    fontFamily: {
-                        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-                        slab: ['Roboto Slab', 'Georgia', 'serif'],
-                        sans: ['Inter', 'system-ui', 'sans-serif']
-                    }
-                }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hume — Let The Dogs Out | Dog Walking &amp; Bespoke Pet Portraits — South Queensferry (EH30)</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cream: {
+              50: '#fbf9f2',
+              100: '#f5f2e6',
+              200: '#ebe5d0',
+              300: '#ddd3b4',
+            },
+            forth: {
+              950: '#17232c',
+              900: '#21323f',
+              800: '#2d4555',
+              700: '#3b586c',
+              600: '#4e7087',
+            },
+            pine: {
+              800: '#284533',
+              700: '#355c44',
+              600: '#416f53',
+              500: '#538a68',
+              100: '#e3efe7',
+            },
+            sand: {
+              600: '#b38b4d',
+              500: '#cfa668',
+              400: '#dcb87f',
+              300: '#ebd2a9',
+              100: '#f8f0e2',
             }
-        };
-    </script>
-
-    <style>
-        /* Strict global disabling of browser hyphenation and forced word breaks */
-        *,
-        *::before,
-        *::after {
-            hyphens: none !important;
-            -webkit-hyphens: none !important;
-            -ms-hyphens: none !important;
-            word-break: normal !important;
-            overflow-wrap: break-word;
+          }
         }
+      }
+    };
+  </script>
+  <style>
+    *, *::before, *::after {
+      -webkit-hyphens: none;
+      -moz-hyphens: none;
+      -ms-hyphens: none;
+      hyphens: none;
+    }
 
-        body {
-            background-color: #FFFFFF;
-            color: #263B47;
-        }
+    .coastal-bg {
+      background-color: #f5f2e6;
+      background-image:
+        radial-gradient(circle at 85% 12%, rgba(207, 166, 104, 0.22), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(65, 111, 83, 0.14), transparent 42%);
+    }
 
-        /* Crisp 1:1 Circular Raster Logo Sizing */
-        .raster-logo-header {
-            width: 56px;
-            height: 56px;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            border-radius: 9999px;
-            flex-shrink: 0;
-            display: block;
-            background-color: #F4F1EA;
-        }
+    .portrait-frame {
+      box-shadow:
+        0 20px 40px -15px rgba(33, 50, 63, 0.18),
+        0 0 0 1px rgba(45, 69, 85, 0.12),
+        inset 0 0 0 8px #fbf9f2;
+    }
 
-        .raster-logo-hero {
-            width: 264px;
-            height: 264px;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            border-radius: 9999px;
-            flex-shrink: 0;
-            display: block;
-            background-color: #F4F1EA;
-        }
-
-        .raster-logo-footer {
-            width: 84px;
-            height: 84px;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            border-radius: 9999px;
-            flex-shrink: 0;
-            display: block;
-            background-color: #F4F1EA;
-        }
-
-        /* Print styles for Meet & Greet summary */
-        @media print {
-            body * {
-                visibility: hidden;
-            }
-
-            #printable-area,
-            #printable-area * {
-                visibility: visible;
-            }
-
-            #printable-area {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-                background: #FFFFFF !important;
-                color: #263B47 !important;
-                padding: 24px;
-                border: 2px solid #263B47;
-            }
-
-            #printable-area span,
-            #printable-area p,
-            #printable-area h3 {
-                color: #263B47 !important;
-            }
-
-            .no-print {
-                display: none !important;
-            }
-        }
-    </style>
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f5f2e6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #b38b4d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2d4555;
+    }
+  </style>
 </head>
+<body class="bg-cream-100 text-forth-900 font-sans antialiased selection:bg-pine-700 selection:text-cream-50 overflow-x-hidden">
 
-<body class="font-sans antialiased bg-white text-slatebrand selection:bg-slatebrand selection:text-white">
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-sm">
+    <div class="bg-forth-900 border border-sand-500/50 text-cream-50 px-4 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+      <span class="flex-shrink-0 w-7 h-7 rounded-full bg-pine-600 text-cream-50 flex items-center justify-center">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </span>
+      <p id="toastText" class="text-sm font-medium leading-snug"></p>
+    </div>
+  </div>
 
-    <!-- ==================== 1. STICKY HEADER & NAVIGATION ==================== -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-surface-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- Brand Logo Lockup -->
-                <a href="#" class="flex items-center gap-3.5 group">
-                    <img id="nav-logo-img"
-                        class="raster-logo-header border border-surface-border shadow-xs group-hover:scale-105 transition-transform"
-                        width="56" height="56" alt="Hume Let The Dogs Out Coastal Heritage Crest">
-                    <div>
-                        <span
-                            class="font-slab text-xl sm:text-2xl font-extrabold text-slatebrand tracking-tight uppercase block leading-none">HUME</span>
-                        <span class="font-slab text-xs sm:text-sm font-bold text-pine tracking-wide block mt-0.5">Let
-                            The Dogs Out</span>
-                    </div>
-                </a>
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-300/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-3">
+      <!-- Brand Identity with logo.png -->
+      <a href="#" class="flex items-center gap-3.5 group">
+        <img src="logo.png" alt="Hume — Let The Dogs Out Logo" class="w-14 h-14 rounded-full object-cover ring-2 ring-forth-800/20 shadow-md group-hover:scale-105 transition-transform bg-cream-100" />
+        <div>
+          <span class="font-serif font-black tracking-tight text-forth-900 text-xl sm:text-2xl leading-none block">HUME</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-pine-700 block mt-0.5">Let The Dogs Out • EH30</span>
+        </div>
+      </a>
 
-                <!-- Desktop Navigation Links -->
-                <nav class="hidden lg:flex items-center space-x-7">
-                    <a href="#services"
-                        class="text-sm font-semibold text-slatebrand-muted hover:text-slatebrand transition-colors">Services</a>
-                    <a href="#portraits"
-                        class="text-sm font-semibold text-slatebrand-muted hover:text-slatebrand transition-colors">Pet
-                        Portraits</a>
-                    <a href="#routes"
-                        class="text-sm font-semibold text-slatebrand-muted hover:text-slatebrand transition-colors">Local
-                        Routes</a>
-                    <a href="#estimator"
-                        class="text-sm font-semibold text-slatebrand-muted hover:text-slatebrand transition-colors">Weekly
-                        Estimator</a>
-                    <a href="#trust-safety"
-                        class="text-sm font-semibold text-slatebrand-muted hover:text-slatebrand transition-colors">Trust
-                        &amp; Safety</a>
-                </nav>
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-forth-800">
+        <a href="#walking" class="hover:text-pine-700 transition-colors">Dog Walking</a>
+        <a href="#portraits" class="hover:text-pine-700 transition-colors flex items-center gap-1.5">
+          <span>Pet Portraits</span>
+          <span class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase rounded-full bg-sand-500/25 text-forth-900 border border-sand-600/30">New</span>
+        </a>
+        <a href="#routes" class="hover:text-pine-700 transition-colors">Queensferry Trails</a>
+        <a href="#booking" class="hover:text-pine-700 transition-colors">Book &amp; Commission</a>
+        <a href="#faq" class="hover:text-pine-700 transition-colors">FAQ</a>
+      </nav>
 
-                <!-- Primary CTA & Mobile Menu Toggle -->
-                <div class="flex items-center gap-3">
-                    <a href="#estimator"
-                        class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-slatebrand hover:bg-slatebrand-light shadow-sm transition-all">
-                        Book Meet &amp; Greet
-                    </a>
-                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu"
-                        class="lg:hidden p-2.5 rounded-xl text-slatebrand hover:bg-surface-subtle focus:outline-none">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4 6h16M4 12h16M4 18h16" />
-                            <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round"
-                                stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                    </button>
-                </div>
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="openEnquiriesBtn" type="button" onclick="toggleEnquiriesModal(true)" class="relative px-3 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 border border-cream-300 text-xs sm:text-sm font-bold text-forth-900 transition-colors flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-pine-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span class="hidden sm:inline">My Requests</span>
+          <span id="requestCountBadge" class="px-1.5 py-0.5 text-[11px] font-mono font-bold rounded-md bg-pine-700 text-cream-50">0</span>
+        </button>
+
+        <a href="#booking" class="px-4 py-2.5 rounded-xl bg-forth-900 hover:bg-pine-800 text-cream-50 font-bold text-xs sm:text-sm shadow-md transition-all">
+          Book a Walk or Portrait
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section class="coastal-bg relative border-b border-cream-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream-50 border border-cream-300 text-xs font-bold text-forth-800 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-pine-600 animate-pulse"></span>
+            South Queensferry (EH30) • Dalmeny Estate • Forth Shore Trails
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-forth-950 leading-[1.08]">
+            Coastal Adventures &amp; <span class="text-pine-700">Timeless Pet Portraits.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-forth-800 leading-relaxed max-w-2xl">
+            From windswept shore walks beneath the Forth Bridge to bespoke <span class="font-bold text-forth-950">Pet Portraits</span> that capture every whisker and head tilt. Trusted, insured, local dog care and fine pet artwork in South Queensferry.
+          </p>
+
+          <!-- Dual Offering Quick Selector Pills -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+            <a href="#walking" class="px-6 py-4 rounded-2xl bg-forth-900 hover:bg-forth-800 text-cream-50 font-extrabold text-sm sm:text-base text-center shadow-xl transition-all flex items-center justify-center gap-2.5">
+              <span>Explore Dog Walking</span>
+              <svg class="w-5 h-5 text-sand-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <a href="#portraits" class="px-6 py-4 rounded-2xl bg-pine-700 hover:bg-pine-800 text-cream-50 font-extrabold text-sm sm:text-base text-center shadow-xl transition-all flex items-center justify-center gap-2.5">
+              <svg class="w-5 h-5 text-sand-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <span>Commission a Pet Portrait</span>
+            </a>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-cream-300">
+            <div class="flex items-center gap-2.5 bg-cream-50/90 border border-cream-300 rounded-xl p-3">
+              <div class="w-9 h-9 rounded-lg bg-pine-100 text-pine-700 flex items-center justify-center flex-shrink-0 font-bold">
+                ✓
+              </div>
+              <div>
+                <span class="text-xs font-extrabold text-forth-900 block">Fully Insured &amp; DBS</span>
+                <span class="text-[11px] text-forth-700">Canine First Aid trained</span>
+              </div>
             </div>
+
+            <div class="flex items-center gap-2.5 bg-cream-50/90 border border-cream-300 rounded-xl p-3">
+              <div class="w-9 h-9 rounded-lg bg-sand-100 text-sand-600 flex items-center justify-center flex-shrink-0 font-bold">
+                🐾
+              </div>
+              <div>
+                <span class="text-xs font-extrabold text-forth-900 block">Small Pack Guarantee</span>
+                <span class="text-[11px] text-forth-700">Max 4 matched dogs per walk</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 bg-cream-50/90 border border-cream-300 rounded-xl p-3">
+              <div class="w-9 h-9 rounded-lg bg-forth-900/10 text-forth-900 flex items-center justify-center flex-shrink-0 font-bold">
+                🎨
+              </div>
+              <div>
+                <span class="text-xs font-extrabold text-forth-900 block">Bespoke Pet Portraits</span>
+                <span class="text-[11px] text-forth-700">Studio art &amp; Forth photo shoots</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- Mobile Dropdown Navigation -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-surface-border px-4 pt-2 pb-6 space-y-2">
-            <a href="#services"
-                class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slatebrand hover:bg-surface-subtle">Services</a>
-            <a href="#portraits"
-                class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slatebrand hover:bg-surface-subtle">Pet
-                Portraits</a>
-            <a href="#routes"
-                class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slatebrand hover:bg-surface-subtle">Local
-                Routes</a>
-            <a href="#estimator"
-                class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slatebrand hover:bg-surface-subtle">Weekly
-                Estimator</a>
-            <a href="#trust-safety"
-                class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slatebrand hover:bg-surface-subtle">Trust
-                &amp; Safety</a>
-            <div class="pt-2">
-                <a href="#estimator"
-                    class="block w-full text-center px-5 py-3 rounded-xl text-base font-semibold text-white bg-slatebrand hover:bg-slatebrand-light">
-                    Book Meet &amp; Greet
-                </a>
+        <!-- Right Brand Badge Showcase with logo.png -->
+        <div class="lg:col-span-5">
+          <div class="bg-cream-50 border-2 border-forth-900/15 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden text-center">
+            <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-sand-400/20 blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-12 -left-12 w-36 h-36 rounded-full bg-pine-600/15 blur-2xl pointer-events-none"></div>
+
+            <div class="relative mx-auto w-56 h-56 sm:w-64 sm:h-64 rounded-full p-2 bg-cream-100 border-2 border-sand-500/50 shadow-xl flex items-center justify-center">
+              <img src="logo.png" alt="Hume — Let The Dogs Out Emblem" class="w-full h-full object-contain rounded-full" />
             </div>
+
+            <div class="mt-6 space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-pine-100 text-pine-800 font-mono text-[11px] font-bold uppercase tracking-wider">
+                Forth Bridges • Dalmeny • Hopetoun
+              </span>
+              <h2 class="font-serif text-2xl font-black text-forth-950">Hume — Let The Dogs Out</h2>
+              <p class="text-xs sm:text-sm text-forth-700 max-w-sm mx-auto leading-relaxed">
+                Dedicated local dog walking, puppy drop ins, and custom heirloom pet portraits created right here on the Firth of Forth.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-cream-200 grid grid-cols-2 gap-3 text-left">
+              <div class="p-3 rounded-xl bg-cream-100 border border-cream-200">
+                <span class="text-[10px] font-mono uppercase text-forth-600 font-bold block">Walks &amp; Drop-Ins</span>
+                <span class="text-sm font-extrabold text-forth-950">From £12 / session</span>
+              </div>
+              <div class="p-3 rounded-xl bg-cream-100 border border-cream-200">
+                <span class="text-[10px] font-mono uppercase text-pine-700 font-bold block">Pet Portraits</span>
+                <span class="text-sm font-extrabold text-forth-950">From £65 / artwork</span>
+              </div>
+            </div>
+          </div>
         </div>
-    </header>
 
-    <!-- ==================== 2. HERO SECTION ==================== -->
-    <section class="relative bg-white pt-10 pb-16 sm:pt-14 sm:pb-24 border-b border-surface-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      </div>
+    </div>
+  </section>
 
-                <!-- Left Column: Brand Copy & Trust Pills -->
-                <div class="lg:col-span-7 space-y-7">
-                    <div
-                        class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface-subtle border border-surface-border text-slatebrand text-xs sm:text-sm font-semibold">
-                        <span class="w-2 h-2 rounded-full bg-pine animate-pulse"></span>
-                        Launching Spring 2027 • South Queensferry &amp; Dalmeny
-                    </div>
-
-                    <h1
-                        class="font-display text-4xl sm:text-5xl lg:text-[3.15rem] font-extrabold text-slatebrand leading-[1.15] tracking-tight">
-                        Calm, Small Group Coastal Adventures &amp; <span class="text-pine">Natural Pet Portraits</span>
-                    </h1>
-
-                    <p class="text-lg sm:text-xl text-slatebrand-muted leading-relaxed max-w-2xl">
-                        Unhurried, owner led daytime dog walks capped strictly at 4 dogs maximum, paired with relaxed
-                        outdoor portrait sessions along the Firth of Forth shoreline and woodland estates.
-                    </p>
-
-                    <!-- Primary Action Buttons -->
-                    <div class="flex flex-col sm:flex-row gap-4 pt-1">
-                        <a href="#estimator"
-                            class="inline-flex items-center justify-center px-7 py-4 rounded-xl text-base font-semibold text-white bg-slatebrand hover:bg-slatebrand-light shadow-md hover:shadow-lg transition-all">
-                            Book Meet &amp; Greet
-                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                            </svg>
-                        </a>
-                        <a href="#portraits"
-                            class="inline-flex items-center justify-center px-7 py-4 rounded-xl text-base font-semibold text-slatebrand bg-surface-subtle border border-surface-border hover:border-slatebrand/30 hover:bg-sand/20 transition-all">
-                            Explore Outdoor Pet Portraits
-                        </a>
-                    </div>
-
-                    <!-- Trust Credentials Pills -->
-                    <div class="pt-3 flex flex-wrap gap-2.5">
-                        <span
-                            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-pine-tint border border-pine/20 text-pine text-xs sm:text-sm font-semibold">
-                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                    d="M5 13l4 4L19 7" />
-                            </svg>
-                            Canine First Aid Certified
-                        </span>
-                        <span
-                            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-pine-tint border border-pine/20 text-pine text-xs sm:text-sm font-semibold">
-                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                    d="M5 13l4 4L19 7" />
-                            </svg>
-                            Disclosure Scotland Basic Check
-                        </span>
-                        <span
-                            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-pine-tint border border-pine/20 text-pine text-xs sm:text-sm font-semibold">
-                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                    d="M5 13l4 4L19 7" />
-                            </svg>
-                            £5M Public Liability &amp; Key Cover
-                        </span>
-                        <span
-                            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-subtle border border-sand/40 text-sand-dark text-xs sm:text-sm font-semibold">
-                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                    d="M5 13l4 4L19 7" />
-                            </svg>
-                            Max 4 Dogs Per Outing
-                        </span>
-                        <span
-                            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-subtle border border-surface-border text-slatebrand text-xs sm:text-sm font-semibold">
-                            <svg class="w-4 h-4 shrink-0 text-pine" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                    d="M5 13l4 4L19 7" />
-                            </svg>
-                            Edinburgh Council Code Aligned
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Right Column: Large Crisp PNG/JPEG Coastal Heritage Crest Card + Load/Download Controls -->
-                <div class="lg:col-span-5 flex flex-col items-center">
-                    <div
-                        class="w-full max-w-md bg-surface-subtle rounded-3xl p-7 sm:p-8 border border-surface-border shadow-xl flex flex-col items-center text-center">
-                        <div class="p-2 rounded-full bg-surface-subtle shadow-inner border border-surface-border">
-                            <img id="hero-logo-img" class="raster-logo-hero mx-auto" width="264" height="264"
-                                alt="Hume Let The Dogs Out Coastal Heritage Crest">
-                        </div>
-
-                        <div class="mt-6 pt-5 border-t border-surface-border w-full space-y-3">
-                            <div>
-                                <p class="font-slab text-lg font-extrabold text-slatebrand uppercase tracking-wide">Hume
-                                    Let The Dogs Out</p>
-                                <p class="text-xs sm:text-sm text-slatebrand-muted mt-1">
-                                    Trusted Key Holder Care • Paw Wash &amp; Towel Dry • Coastal Portraits
-                                </p>
-                            </div>
-
-                            <!-- Brand Asset Controls: Download Crest PNG or Load Saved JPEG/PNG -->
-                            <div class="pt-2 flex flex-wrap items-center justify-center gap-2 no-print">
-                                <button type="button" onclick="downloadLogoPng()"
-                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slatebrand hover:text-white text-slatebrand border border-surface-border text-xs font-semibold transition-colors shadow-xs">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                                    </svg>
-                                    Download Crest PNG
-                                </button>
-                                <label for="custom-logo-upload"
-                                    class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slatebrand hover:bg-slatebrand-light text-white text-xs font-semibold transition-colors shadow-xs">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                    </svg>
-                                    Load Your JPEG/PNG Logo
-                                </label>
-                                <input type="file" id="custom-logo-upload" accept="image/jpeg,image/png,image/webp"
-                                    class="hidden" onchange="handleCustomLogoUpload(event)">
-                            </div>
-                            <div id="logo-status-row"
-                                class="hidden items-center justify-center gap-2 text-xs font-semibold text-pine no-print">
-                                <span id="logo-status-msg"></span>
-                                <button type="button" onclick="resetStoredLogo()"
-                                    class="underline text-slatebrand-muted hover:text-slatebrand">Reset</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+  <!-- 2. DOG WALKING & CARE PACKAGES -->
+  <section id="walking" class="py-16 sm:py-20 bg-cream-50 border-b border-cream-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 gap-4">
+        <div class="max-w-2xl">
+          <span class="text-xs font-mono uppercase tracking-widest text-pine-700 font-bold">Offering 01 • Daily Trails &amp; Care</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-black text-forth-950 tracking-tight mt-1">Dog Walking &amp; Home Visits</h2>
+          <p class="text-forth-700 text-sm sm:text-base mt-2">
+            Every walk includes towel dry paws, fresh water replenishment, GPS route summary, and a photo update from the trail.
+          </p>
         </div>
-    </section>
-
-    <!-- ==================== 3. SERVICE OFFERINGS & PRICING (4 CLEAR CARDS) ==================== -->
-    <section id="services" class="py-16 sm:py-24 bg-surface-subtle border-b border-surface-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mb-14">
-                <span class="text-xs font-bold uppercase tracking-widest text-pine">Services &amp; Transparent
-                    Pricing</span>
-                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slatebrand mt-2">
-                    Thoughtful Walks &amp; Coastal Portrait Sessions
-                </h2>
-                <p class="text-base sm:text-lg text-slatebrand-muted mt-3 leading-relaxed">
-                    Every walk guarantees a full 60 minutes of active outdoor exercise. Doorstep pickup, transit, and
-                    muddy paw towel drying never reduce your dog's walking time.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
-                <!-- Card 1: Solo Walk -->
-                <div
-                    class="bg-white rounded-2xl p-7 sm:p-8 border border-surface-border shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <span
-                                class="px-3 py-1 rounded-full bg-pine-tint text-pine text-xs font-bold uppercase tracking-wider">Phase
-                                1 On Foot (Spring 2027)</span>
-                            <span
-                                class="px-3 py-1 rounded-full bg-surface-subtle text-xs font-semibold text-slatebrand">60
-                                Mins</span>
-                        </div>
-                        <h3 class="font-display text-2xl font-bold text-slatebrand">Solo Walk (60 Mins)</h3>
-                        <div class="mt-3 flex items-baseline gap-2">
-                            <span class="text-3xl font-extrabold text-slatebrand">£18 to £20</span>
-                            <span class="text-sm text-slatebrand-muted">per walk</span>
-                        </div>
-                        <p class="text-sm text-slatebrand-muted mt-4 leading-relaxed">
-                            Tailored pace and dedicated individual focus for nervous, young, or senior dogs collected
-                            directly from your front door on foot.
-                        </p>
-                        <ul class="mt-5 space-y-2.5 text-sm text-slatebrand">
-                            <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-pine shrink-0 mt-0.5" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                Zero van transit with doorstep collection in South Queensferry &amp; Dalmeny
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-pine shrink-0 mt-0.5" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                Unhurried pace matched to your dog's confidence and mobility
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-pine shrink-0 mt-0.5" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                Paw wash, towel dry, water refresh, and photo update included
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="mt-7 pt-5 border-t border-surface-border">
-                        <a href="#estimator" onclick="selectServiceAndScroll('solo')"
-                            class="block w-full text-center py-3 px-5 rounded-xl text-sm font-semibold bg-surface-subtle hover:bg-slatebrand hover:text-white text-slatebrand border border-surface-border transition-colors">
-                            Select Solo Walk
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Card 2: Buddy Walk -->
-                <div
-                    class="bg-white rounded-2xl p-7 sm:p-8 border-2 border-slatebrand shadow-md relative flex flex-col justify-between">
-                    <div
-                        class="absolute -top-3 right-6 px-3.5 py-0.5 rounded-full bg-slatebrand text-white text-xs font-bold uppercase tracking-wider">
-                        Most Popular
-                    </div>
-                    <div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <span
-                                class="px-3 py-1 rounded-full bg-surface-subtle text-slatebrand text-xs font-bold uppercase tracking-wider">Phase
-                                1 On Foot (Spring 2027)</span>
-                            <span
-                                class="px-3 py-1 rounded-full bg-surface-subtle text-xs font-semibold text-slatebrand">60
-                                Mins</span>
-                        </div>
-                        <h3 class="font-display text-2xl font-bold text-slatebrand">Buddy Walk (Max 2 Dogs, 60 Mins)
-                        </h3>
-                        <div class="mt-3 flex items-baseline gap-2">
-                            <span class="text-3xl font-extrabold text-slatebrand">£14 to £16</span>
-                            <span class="text-sm text-slatebrand-muted">per dog</span>
-                        </div>
-                        <p class="text-sm text-slatebrand-muted mt-4 leading-relaxed">
-                            Relaxed neighbourhood and shore walk with one carefully matched companion of compatible
-                            temperament, size, and energy level.
-                        </p>
-                        <ul class="mt-5 space-y-2.5 text-sm text-slatebrand">
-                            <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-pine shrink-0 mt-0.5" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                Strictly capped at 2 dogs total for calm, attentive control
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-pine shrink-0 mt-0.5" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                Collected on foot across South Queensferry &amp; Dalmeny Village
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-pine shrink-0 mt-0.5" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                Paw wash, towel dry, water refresh, and photo update included
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="mt-7 pt-5 border-t border-surface-border">
-                        <a href="#estimator" onclick="selectServiceAndScroll('buddy')"
-                            class="block w-full text-center py-3 px-5 rounded-xl text-sm font-semibold bg-slatebrand hover:bg-slatebrand-light text-white transition-colors">
-                            Select Buddy Walk
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Card 3: Coastal & Woodland Pack Outing -->
-                <div
-                    class="bg-white rounded-2xl p-7 sm:p-8 border border-surface-border shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <span
-                                class="px-3 py-1 rounded-full bg-surface-subtle text-sand-dark text-xs font-bold uppercase tracking-wider">Phase
-                                2 Van Service (Spring 2028)</span>
-                            <span
-                                class="px-3 py-1 rounded-full bg-surface-subtle text-xs font-semibold text-slatebrand">60
-                                Mins</span>
-                        </div>
-                        <h3 class="font-display text-2xl font-bold text-slatebrand">Coastal &amp; Woodland Pack Outing
-                            (Max 4 Dogs)</h3>
-                        <div class="mt-3 flex items-baseline gap-2">
-                            <span class="text-3xl font-extrabold text-slatebrand">£16 to £18</span>
-                            <span class="text-sm text-slatebrand-muted">per dog</span>
-                        </div>
-                        <p class="text-sm text-slatebrand-muted mt-4 leading-relaxed">
-                            Crash tested crated transit to beaches, woodlands, and secure fields with freshwater
-                            washdown serving South Queensferry, Kirkliston, Dalmeny, Cramond &amp; Barnton.
-                        </p>
-                        <ul class="mt-5 space-y-2.5 text-sm text-slatebrand">
-                            <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-sand-dark shrink-0 mt-0.5" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                Strictly maximum 4 dogs per outing for complete safety
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-sand-dark shrink-0 mt-0.5" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                Custom crash tested ventilated crates with emergency hatches
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-sand-dark shrink-0 mt-0.5" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                Onboard freshwater mud washdown &amp; towel dry before return
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="mt-7 pt-5 border-t border-surface-border">
-                        <a href="#estimator" onclick="selectServiceAndScroll('pack')"
-                            class="block w-full text-center py-3 px-5 rounded-xl text-sm font-semibold bg-surface-subtle hover:bg-sand hover:text-white text-sand-dark border border-sand/40 transition-colors">
-                            Select Coastal &amp; Woodland Pack Outing
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Card 4: Outdoor Pet Portraits -->
-                <div
-                    class="bg-white rounded-2xl p-7 sm:p-8 border border-sand/60 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <span
-                                class="px-3 py-1 rounded-full bg-pine text-white text-xs font-bold uppercase tracking-wider">Natural
-                                Light Photography</span>
-                            <span
-                                class="px-3 py-1 rounded-full bg-surface-subtle text-xs font-semibold text-slatebrand border border-surface-border">45
-                                to 60 Mins</span>
-                        </div>
-                        <h3 class="font-display text-2xl font-bold text-slatebrand">Outdoor Pet Portraits (45 to 60
-                            Mins)</h3>
-                        <div class="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                            <span class="text-3xl font-extrabold text-pine">£45</span>
-                            <span class="text-sm font-semibold text-slatebrand">standalone session (or £25 add on for
-                                regular walking clients)</span>
-                        </div>
-                        <p class="text-sm text-slatebrand-muted mt-4 leading-relaxed">
-                            Natural light coastal and woodland photography at Dalmeny Shore, Hopetoun Woods, or Cramond
-                            Beach with the Forth Bridges backdrop.
-                        </p>
-                        <ul class="mt-5 space-y-2.5 text-sm text-slatebrand">
-                            <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-pine shrink-0 mt-0.5" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                Includes 10 high resolution edited digital JPEG files ready for printing and framing
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-pine shrink-0 mt-0.5" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                Relaxed outdoor pacing with treats and zero stressful studio flashes
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-pine shrink-0 mt-0.5" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M5 13l4 4L19 7" />
-                                </svg>
-                                Private online gallery delivery with full personal print rights
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="mt-7 pt-5 border-t border-surface-border">
-                        <a href="#estimator" onclick="selectServiceAndScroll('portrait')"
-                            class="block w-full text-center py-3 px-5 rounded-xl text-sm font-semibold bg-pine hover:bg-pine-dark text-white transition-colors">
-                            Select Outdoor Pet Portrait Session
-                        </a>
-                    </div>
-                </div>
-            </div>
+        <div class="text-xs font-mono bg-cream-100 border border-cream-300 px-3.5 py-2 rounded-xl text-forth-800 font-bold">
+          📍 Free pickup &amp; drop-off across EH30, Dalmeny &amp; Kirkliston
         </div>
-    </section>
+      </div>
 
-    <!-- ==================== 4. OUTDOOR PET PORTRAITS SHOWCASE ==================== -->
-    <section id="portraits" class="py-16 sm:py-24 bg-white border-b border-surface-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                <div class="lg:col-span-6 space-y-5">
-                    <span class="text-xs font-bold uppercase tracking-widest text-pine">Outdoor Pet Portraits</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slatebrand">
-                        Natural Coastal Portraits Where Your Dog Feels Most at Home
-                    </h2>
-                    <p class="text-base sm:text-lg text-slatebrand-muted leading-relaxed">
-                        Rather than bright studio flashes and unfamiliar indoor rooms, portrait sessions take place on
-                        your dog's favourite shoreline or woodland trail—capturing genuine expressions, windswept ears,
-                        and golden hour reflections beneath the Forth Bridges.
-                    </p>
-                    <div class="grid grid-cols-2 gap-4 pt-2">
-                        <div class="p-4 rounded-2xl bg-surface-subtle border border-surface-border">
-                            <span class="text-xs font-bold uppercase tracking-wider text-pine block">Standalone
-                                Session</span>
-                            <span class="font-display text-2xl font-extrabold text-slatebrand block mt-1">£45</span>
-                            <span class="text-xs text-slatebrand-muted block mt-1">45 to 60 mins + 10 edited
-                                JPEGs</span>
-                        </div>
-                        <div class="p-4 rounded-2xl bg-pine-tint border border-pine/20">
-                            <span class="text-xs font-bold uppercase tracking-wider text-pine block">Walking Client Add
-                                On</span>
-                            <span class="font-display text-2xl font-extrabold text-slatebrand block mt-1">£25</span>
-                            <span class="text-xs text-slatebrand-muted block mt-1">Exclusive rate for regular
-                                walkers</span>
-                        </div>
-                    </div>
-                </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
-                <div class="lg:col-span-6">
-                    <div class="bg-slatebrand text-white rounded-3xl p-7 sm:p-9 space-y-6 shadow-lg">
-                        <h3 class="font-display text-xl font-bold text-sand-light">What Every Portrait Session Includes
-                        </h3>
-                        <div class="space-y-4">
-                            <div class="flex items-start gap-3.5">
-                                <div
-                                    class="w-9 h-9 rounded-xl bg-pine text-white flex items-center justify-center shrink-0 mt-0.5 font-display font-bold text-sm">
-                                    1</div>
-                                <div>
-                                    <h4 class="font-display text-base font-bold text-white">Iconic Forth Bridges &amp;
-                                        Woodland Backdrops</h4>
-                                    <p class="text-sm text-white/80 mt-0.5 leading-relaxed">
-                                        Choose between the cantilever arches at Dalmeny Shore, golden sands at Cramond
-                                        Beach, or dappled light in Hopetoun Woods.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start gap-3.5">
-                                <div
-                                    class="w-9 h-9 rounded-xl bg-sand text-slatebrand flex items-center justify-center shrink-0 mt-0.5 font-display font-bold text-sm">
-                                    2</div>
-                                <div>
-                                    <h4 class="font-display text-base font-bold text-white">45 to 60 Minutes of Relaxed
-                                        Exploration</h4>
-                                    <p class="text-sm text-white/80 mt-0.5 leading-relaxed">
-                                        Planted portraits, candid running shots, and close up character studies captured
-                                        safely on or off lead at your dog's comfort level.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start gap-3.5">
-                                <div
-                                    class="w-9 h-9 rounded-xl bg-white/15 text-sand-light flex items-center justify-center shrink-0 mt-0.5 font-display font-bold text-sm">
-                                    3</div>
-                                <div>
-                                    <h4 class="font-display text-base font-bold text-white">10 High Resolution Edited
-                                        JPEG Files</h4>
-                                    <p class="text-sm text-white/80 mt-0.5 leading-relaxed">
-                                        Delivered within 7 days via a private online gallery link with full print rights
-                                        so you can frame or gift your favourites anywhere.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="pt-4 border-t border-white/15 flex flex-col sm:flex-row gap-3">
-                            <a href="#estimator" onclick="selectServiceAndScroll('portrait')"
-                                class="flex-1 text-center py-3.5 px-5 rounded-xl text-sm font-semibold bg-pine hover:bg-pine-dark text-white transition-colors">
-                                Request Standalone Session (£45)
-                            </a>
-                            <a href="#estimator" onclick="selectServiceAndScroll('portrait_addon')"
-                                class="flex-1 text-center py-3.5 px-5 rounded-xl text-sm font-semibold bg-white/15 hover:bg-white/25 text-white transition-colors">
-                                Walking Client Add On (£25)
-                            </a>
-                        </div>
-                    </div>
-                </div>
+        <!-- Walk Package 1: Group Shore & Woodland Walk -->
+        <div class="bg-cream-100 border-2 border-forth-900 rounded-2xl p-6 flex flex-col justify-between relative shadow-lg">
+          <div class="absolute -top-3.5 left-5 px-3 py-1 rounded-full bg-forth-900 text-cream-50 font-extrabold text-[11px] uppercase tracking-wider shadow">
+            Most Popular Walk
+          </div>
+          <div>
+            <div class="flex items-center justify-between gap-2 mt-1">
+              <span class="text-xs font-mono text-pine-700 uppercase font-bold">Small Pack</span>
+              <span class="text-xs font-mono text-forth-700 font-bold">60 mins</span>
             </div>
+            <h3 class="font-serif text-xl font-extrabold text-forth-950 mt-2">Forth Shore Group Adventure</h3>
+            <div class="mt-4 flex items-baseline gap-2">
+              <span class="text-3xl font-black text-forth-950">£16</span>
+              <span class="text-xs text-forth-700 font-medium">/ walk</span>
+              <span class="text-xs font-mono text-pine-800 bg-pine-100 px-2 py-0.5 rounded border border-pine-500/30 ml-auto">+£10 2nd dog</span>
+            </div>
+            <p class="text-xs text-forth-800 mt-3 leading-relaxed">
+              Social, enriching 1 hour walks along Dalmeny Shore, Barnbougle, or Dundas Estate with a maximum of 4 temperament matched dogs.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-forth-800 border-t border-cream-300 pt-4">
+              <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">✓</span> Max 4 friendly dogs per group</li>
+              <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">✓</span> 60 full minutes on the trail</li>
+              <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">✓</span> Warm paw rinse &amp; towel dry</li>
+              <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">✓</span> Trail photo &amp; check-in message</li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectOffering('walk', 'group-60', 16, 'Forth Shore Group Adventure (60m)')" class="mt-6 w-full py-3 px-4 rounded-xl bg-forth-900 hover:bg-pine-800 text-cream-50 font-extrabold text-sm transition-colors shadow">
+            Book Group Walk
+          </button>
         </div>
-    </section>
 
-    <!-- ==================== 5. LOCAL WALKING ROUTES & COVERAGE ==================== -->
-    <section id="routes" class="py-16 sm:py-24 bg-surface-subtle border-b border-surface-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mb-14">
-                <span class="text-xs font-bold uppercase tracking-widest text-pine">Local Destinations &amp;
-                    Coverage</span>
-                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slatebrand mt-2">
-                    Scenic Coastal &amp; Estate Trails on Our Doorstep
-                </h2>
-                <p class="text-base sm:text-lg text-slatebrand-muted mt-3 leading-relaxed">
-                    Serving South Queensferry, Dalmeny Village, Kirkliston, Cramond, and Barnton with traffic free
-                    shoreline and woodland routes.
-                </p>
+        <!-- Walk Package 2: Solo 1-to-1 Bespoke Walk -->
+        <div class="bg-cream-50 border border-cream-300 hover:border-forth-700 rounded-2xl p-6 flex flex-col justify-between transition-colors shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-mono text-sand-600 uppercase font-bold">1-to-1 Focus</span>
+              <span class="text-xs font-mono text-forth-700 font-bold">45 or 60 mins</span>
             </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Location 1 -->
-                <div
-                    class="bg-white rounded-2xl p-7 border border-surface-border hover:border-slatebrand/40 transition-all">
-                    <div class="flex items-center justify-between gap-3 mb-4">
-                        <div class="w-11 h-11 rounded-xl bg-slatebrand text-white flex items-center justify-center">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
-                            </svg>
-                        </div>
-                        <span
-                            class="px-3 py-1 rounded-full bg-surface-subtle text-slatebrand text-xs font-semibold">John
-                            Muir Way</span>
-                    </div>
-                    <h3 class="font-display text-xl font-bold text-slatebrand mb-2">Dalmeny Estate &amp; Shore Path</h3>
-                    <p class="text-sm text-slatebrand-muted leading-relaxed">
-                        Traffic free coastal woodland paths overlooking the Firth of Forth and the Forth Bridges, ideal
-                        for both Phase 1 on foot walks and golden hour portraits.
-                    </p>
-                </div>
-
-                <!-- Location 2 -->
-                <div
-                    class="bg-white rounded-2xl p-7 border border-surface-border hover:border-slatebrand/40 transition-all">
-                    <div class="flex items-center justify-between gap-3 mb-4">
-                        <div class="w-11 h-11 rounded-xl bg-pine text-white flex items-center justify-center">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                            </svg>
-                        </div>
-                        <span class="px-3 py-1 rounded-full bg-pine-tint text-pine text-xs font-semibold">Sheltered
-                            Woodland</span>
-                    </div>
-                    <h3 class="font-display text-xl font-bold text-slatebrand mb-2">Hopetoun Woods &amp; Coastal Trails
-                    </h3>
-                    <p class="text-sm text-slatebrand-muted leading-relaxed">
-                        Quiet woodland tracks and sheltered estate paths offering rich sensory sniffing, shaded summer
-                        walks, and calm confidence building for sensitive dogs.
-                    </p>
-                </div>
-
-                <!-- Location 3 -->
-                <div
-                    class="bg-white rounded-2xl p-7 border border-surface-border hover:border-slatebrand/40 transition-all">
-                    <div class="flex items-center justify-between gap-3 mb-4">
-                        <div
-                            class="w-11 h-11 rounded-xl bg-slatebrand-light text-white flex items-center justify-center">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                        </div>
-                        <span
-                            class="px-3 py-1 rounded-full bg-surface-subtle text-slatebrand text-xs font-semibold">Sandy
-                            Shoreline</span>
-                    </div>
-                    <h3 class="font-display text-xl font-bold text-slatebrand mb-2">Cramond Beach &amp; River Almond
-                        Walkway</h3>
-                    <p class="text-sm text-slatebrand-muted leading-relaxed">
-                        Wide sandy tidal flats and riverside woodland paths for energetic dogs who love paddling,
-                        followed by a thorough onboard freshwater rinse before returning home.
-                    </p>
-                </div>
-
-                <!-- Location 4 -->
-                <div
-                    class="bg-white rounded-2xl p-7 border border-surface-border hover:border-slatebrand/40 transition-all">
-                    <div class="flex items-center justify-between gap-3 mb-4">
-                        <div class="w-11 h-11 rounded-xl bg-sand text-slatebrand flex items-center justify-center">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                        </div>
-                        <span
-                            class="px-3 py-1 rounded-full bg-surface-subtle text-slatebrand text-xs font-semibold">Secure
-                            Off Lead Freedom</span>
-                    </div>
-                    <h3 class="font-display text-xl font-bold text-slatebrand mb-2">Enclosed Recall Fields (South
-                        Queensferry)</h3>
-                    <p class="text-sm text-slatebrand-muted leading-relaxed">
-                        Private enclosed field hires at Run Free Dog Fields in South Queensferry, giving dogs safe off
-                        lead play, recall practice, and relaxed action portraits inside secure perimeter fencing.
-                    </p>
-                </div>
+            <h3 class="font-serif text-xl font-extrabold text-forth-950 mt-2">Solo Bespoke Walk</h3>
+            <div class="mt-4 flex items-baseline gap-2">
+              <span class="text-3xl font-black text-forth-950">£22</span>
+              <span class="text-xs text-forth-700 font-medium">/ 45m</span>
+              <span class="text-xs font-mono text-forth-800 bg-cream-100 px-2 py-0.5 rounded border border-cream-300 ml-auto">£26 / 60m</span>
             </div>
+            <p class="text-xs text-forth-800 mt-3 leading-relaxed">
+              Dedicated individual attention for dogs who prefer their own space, seniors at a gentler pace, or lead training reinforcement.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-forth-800 border-t border-cream-300 pt-4">
+              <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">✓</span> 100% undivided 1-to-1 attention</li>
+              <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">✓</span> Quiet routes tailored to your dog</li>
+              <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">✓</span> Ideal for reactive or senior dogs</li>
+              <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">✓</span> Feeding &amp; medication support</li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectOffering('walk', 'solo-45', 22, 'Solo Bespoke Walk (45m)')" class="mt-6 w-full py-3 px-4 rounded-xl bg-cream-200 hover:bg-forth-900 hover:text-cream-50 text-forth-950 font-extrabold text-sm transition-colors">
+            Book Solo Walk
+          </button>
         </div>
-    </section>
 
-    <!-- ==================== 6. INTERACTIVE WEEKLY WALK & PORTRAIT ESTIMATOR + MEET & GREET CARD ==================== -->
-    <section id="estimator" class="py-16 sm:py-24 bg-white border-b border-surface-border">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-xs font-bold uppercase tracking-widest text-pine">Plan Your Routine or Portrait
-                    Session</span>
-                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slatebrand mt-2">
-                    Interactive Walk &amp; Portrait Estimator &amp; Meet &amp; Greet Card
-                </h2>
-                <p class="text-base text-slatebrand-muted mt-3">
-                    Choose your walking plan or outdoor portrait session, enter your dog's details, and copy, print, or
-                    email your request summary directly to Hume.
-                </p>
+        <!-- Walk Package 3: Puppy & Senior Home Drop-In -->
+        <div class="bg-cream-50 border border-cream-300 hover:border-forth-700 rounded-2xl p-6 flex flex-col justify-between transition-colors shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-mono text-pine-700 uppercase font-bold">Home Visit</span>
+              <span class="text-xs font-mono text-forth-700 font-bold">30 mins</span>
             </div>
-
-            <div class="bg-surface-subtle rounded-3xl p-6 sm:p-10 border border-surface-border shadow-md">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-                    <!-- Left Column: Interactive Controls & Owner Details -->
-                    <div class="lg:col-span-7 space-y-6">
-                        <!-- Step 1: Service Selector -->
-                        <div>
-                            <label for="calc-service" class="block text-sm font-bold text-slatebrand mb-2">
-                                1. Choose Walk Service or Portrait Session
-                            </label>
-                            <select id="calc-service" onchange="updateEstimator()"
-                                class="w-full px-4 py-3.5 rounded-xl bg-white border border-surface-border text-slatebrand font-medium text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-slatebrand transition-all">
-                                <option value="solo" data-rate="19" data-type="weekly" data-name="Solo Walk (£19 avg)"
-                                    data-desc="£18 to £20 per walk (60 mins)">Solo Walk (£19 avg)</option>
-                                <option value="buddy" selected data-rate="15" data-type="weekly"
-                                    data-name="Buddy Walk (£15 per dog avg)"
-                                    data-desc="£14 to £16 per dog (Max 2 dogs, 60 mins)">Buddy Walk (£15 per dog avg)
-                                </option>
-                                <option value="pack" data-rate="17" data-type="weekly"
-                                    data-name="Coastal &amp; Woodland Pack Outing (£17 per dog avg)"
-                                    data-desc="£16 to £18 per dog (Max 4 dogs, Spring 2028)">Coastal &amp; Woodland Pack
-                                    Outing (£17 per dog avg)</option>
-                                <option value="portrait" data-rate="45" data-type="oneoff"
-                                    data-name="Outdoor Pet Portrait Session (£45 standalone)"
-                                    data-desc="45 to 60 min coastal or woodland session + 10 JPEGs">Outdoor Pet Portrait
-                                    Session (£45 standalone)</option>
-                                <option value="portrait_addon" data-rate="25" data-type="oneoff"
-                                    data-name="Regular Walking Client Portrait Add On (£25)"
-                                    data-desc="45 to 60 min session + 10 JPEGs for walking clients">Regular Walking
-                                    Client Portrait Add On (£25)</option>
-                            </select>
-                        </div>
-
-                        <!-- Step 2: Number of Dogs -->
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <label class="block text-sm font-bold text-slatebrand">
-                                    2. Number of Dogs (Household)
-                                </label>
-                                <span id="calc-dogs-label"
-                                    class="text-xs font-bold text-pine bg-pine-tint px-2.5 py-1 rounded-lg">1 Dog</span>
-                            </div>
-                            <div class="grid grid-cols-2 gap-3">
-                                <button type="button" id="dog-btn-1" onclick="setDogCount(1)"
-                                    class="py-3 px-4 rounded-xl text-sm font-semibold bg-slatebrand text-white border border-slatebrand transition-all">
-                                    1 Dog
-                                </button>
-                                <button type="button" id="dog-btn-2" onclick="setDogCount(2)"
-                                    class="py-3 px-4 rounded-xl text-sm font-semibold bg-white text-slatebrand border border-surface-border hover:border-slatebrand transition-all">
-                                    2 Dogs (Same Home)
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Step 3: Days Per Week / Session Frequency -->
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <label id="schedule-heading-label" class="block text-sm font-bold text-slatebrand">
-                                    3. Days Per Week (1 to 5)
-                                </label>
-                                <span id="calc-walks-label"
-                                    class="text-xs font-bold text-slatebrand bg-white border border-surface-border px-2.5 py-1 rounded-lg">3
-                                    Days / Week</span>
-                            </div>
-                            <div id="days-selector-grid" class="grid grid-cols-5 gap-2">
-                                <button type="button" id="day-btn-1" onclick="setWalkCount(1)"
-                                    class="py-2.5 rounded-xl text-sm font-bold bg-white text-slatebrand border border-surface-border hover:border-slatebrand transition-all">1</button>
-                                <button type="button" id="day-btn-2" onclick="setWalkCount(2)"
-                                    class="py-2.5 rounded-xl text-sm font-bold bg-white text-slatebrand border border-surface-border hover:border-slatebrand transition-all">2</button>
-                                <button type="button" id="day-btn-3" onclick="setWalkCount(3)"
-                                    class="py-2.5 rounded-xl text-sm font-bold bg-slatebrand text-white border border-slatebrand transition-all">3</button>
-                                <button type="button" id="day-btn-4" onclick="setWalkCount(4)"
-                                    class="py-2.5 rounded-xl text-sm font-bold bg-white text-slatebrand border border-surface-border hover:border-slatebrand transition-all">4</button>
-                                <button type="button" id="day-btn-5" onclick="setWalkCount(5)"
-                                    class="py-2.5 rounded-xl text-sm font-bold bg-white text-slatebrand border border-surface-border hover:border-slatebrand transition-all">5</button>
-                            </div>
-                            <p id="oneoff-portrait-note"
-                                class="hidden text-xs text-pine bg-pine-tint border border-pine/20 rounded-xl p-3 mt-1">
-                                One off outdoor portrait session (45 to 60 minutes) at Dalmeny Shore, Hopetoun Woods, or
-                                Cramond Beach including 10 high resolution edited JPEG files.
-                            </p>
-                        </div>
-
-                        <!-- Step 4: Owner & Dog Details -->
-                        <div class="pt-4 border-t border-surface-border space-y-4">
-                            <h3 class="font-display text-base font-bold text-slatebrand">4. Your Details for the Meet
-                                &amp; Greet Request Card</h3>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label for="est-owner-name"
-                                        class="block text-xs font-semibold text-slatebrand mb-1">Owner Name</label>
-                                    <input type="text" id="est-owner-name" oninput="updateEstimator()"
-                                        placeholder="e.g. Fiona MacLeod"
-                                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-surface-border text-slatebrand text-sm focus:outline-none focus:ring-2 focus:ring-slatebrand transition-all">
-                                </div>
-                                <div>
-                                    <label for="est-dog-name"
-                                        class="block text-xs font-semibold text-slatebrand mb-1">Dog Name &amp;
-                                        Breed</label>
-                                    <input type="text" id="est-dog-name" oninput="updateEstimator()"
-                                        placeholder="e.g. Barnaby (Golden Retriever)"
-                                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-surface-border text-slatebrand text-sm focus:outline-none focus:ring-2 focus:ring-slatebrand transition-all">
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label for="est-location"
-                                        class="block text-xs font-semibold text-slatebrand mb-1">Village /
-                                        Postcode</label>
-                                    <input type="text" id="est-location" oninput="updateEstimator()"
-                                        placeholder="e.g. South Queensferry / EH30"
-                                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-surface-border text-slatebrand text-sm focus:outline-none focus:ring-2 focus:ring-slatebrand transition-all">
-                                </div>
-                                <div>
-                                    <label for="est-timing"
-                                        class="block text-xs font-semibold text-slatebrand mb-1">Preferred Start
-                                        Timing</label>
-                                    <input type="text" id="est-timing" oninput="updateEstimator()"
-                                        placeholder="e.g. April 2027 • Mon, Wed &amp; Fri"
-                                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-surface-border text-slatebrand text-sm focus:outline-none focus:ring-2 focus:ring-slatebrand transition-all">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label for="est-notes"
-                                    class="block text-xs font-semibold text-slatebrand mb-1">Additional Notes</label>
-                                <input type="text" id="est-notes" oninput="updateEstimator()"
-                                    placeholder="e.g. Recall level, favourite trail, or Dalmeny Shore portrait backdrop"
-                                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-surface-border text-slatebrand text-sm focus:outline-none focus:ring-2 focus:ring-slatebrand transition-all">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right Column: Live Printable / Copyable Meet & Greet Request Card -->
-                    <div class="lg:col-span-5">
-                        <div id="printable-area"
-                            class="bg-slatebrand text-white rounded-2xl p-6 sm:p-7 space-y-5 shadow-lg">
-                            <div class="flex items-center justify-between border-b border-white/15 pb-3.5">
-                                <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-sand-light">Hume Let
-                                        The Dogs Out</span>
-                                    <h3 class="font-display text-lg font-bold text-white mt-0.5">Meet &amp; Greet
-                                        Request Card</h3>
-                                </div>
-                                <span id="card-badge-pill"
-                                    class="px-2.5 py-1 rounded-lg bg-pine text-white text-xs font-bold">Free
-                                    Visit</span>
-                            </div>
-
-                            <!-- Selected Plan Summary -->
-                            <div class="space-y-1">
-                                <p id="out-service-name" class="font-display text-base font-bold text-white">Buddy Walk
-                                    (£15 per dog avg)</p>
-                                <p id="out-rate-text" class="text-xs text-white/80">£14 to £16 per dog • 1 dog • 3 days
-                                    per week</p>
-                            </div>
-
-                            <!-- Live Cost Estimate -->
-                            <div class="grid grid-cols-2 gap-4 bg-white/10 rounded-xl p-4">
-                                <div>
-                                    <span id="primary-cost-label" class="text-xs text-white/75 block">Weekly
-                                        Estimate</span>
-                                    <span id="out-primary-cost"
-                                        class="font-display text-xl sm:text-2xl font-extrabold text-white block mt-0.5">£45</span>
-                                </div>
-                                <div>
-                                    <span id="secondary-cost-label" class="text-xs text-white/75 block">Monthly (4
-                                        Weeks)</span>
-                                    <span id="out-secondary-cost"
-                                        class="font-display text-xl sm:text-2xl font-extrabold text-sand-light block mt-0.5">£180</span>
-                                </div>
-                            </div>
-
-                            <!-- Owner & Dog Details Preview -->
-                            <div class="space-y-2 text-xs sm:text-sm border-t border-white/15 pt-4">
-                                <div class="flex justify-between gap-3">
-                                    <span class="text-white/70">Owner Name:</span>
-                                    <span id="card-owner" class="font-semibold text-white text-right">Not entered
-                                        yet</span>
-                                </div>
-                                <div class="flex justify-between gap-3">
-                                    <span class="text-white/70">Dog Name &amp; Breed:</span>
-                                    <span id="card-dog" class="font-semibold text-white text-right">Not entered
-                                        yet</span>
-                                </div>
-                                <div class="flex justify-between gap-3">
-                                    <span class="text-white/70">Village / Postcode:</span>
-                                    <span id="card-location" class="font-semibold text-white text-right">Not entered
-                                        yet</span>
-                                </div>
-                                <div class="flex justify-between gap-3">
-                                    <span class="text-white/70">Preferred Start Timing:</span>
-                                    <span id="card-timing" class="font-semibold text-sand-light text-right">Spring
-                                        2027</span>
-                                </div>
-                                <div class="pt-1">
-                                    <span class="text-white/70 block mb-0.5">Notes:</span>
-                                    <p id="card-notes"
-                                        class="text-white/90 text-xs leading-relaxed bg-white/5 rounded-lg p-2.5">
-                                        Standard 60 minute walk with paw wash, towel dry, and photo update.</p>
-                                </div>
-                            </div>
-
-                            <!-- Action Buttons: Copy Request Summary, Print Summary, Email Request -->
-                            <div class="pt-3 border-t border-white/15 flex flex-col gap-2.5 no-print">
-                                <button type="button" onclick="copyMeetGreetSummary()"
-                                    class="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold bg-pine hover:bg-pine-dark text-white transition-colors flex items-center justify-center gap-2 shadow-sm">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-                                    </svg>
-                                    Copy Request Summary
-                                </button>
-                                <div class="grid grid-cols-2 gap-2.5">
-                                    <button type="button" onclick="window.print()"
-                                        class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatebrand hover:bg-surface-subtle transition-colors flex items-center justify-center gap-1.5">
-                                        <svg class="w-4 h-4 text-pine" fill="none" stroke="currentColor"
-                                            viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                                        </svg>
-                                        Print Summary
-                                    </button>
-                                    <a id="mailto-request-btn"
-                                        href="mailto:hello@humeletthedogsout.co.uk?subject=Meet%20%26%20Greet%20Request"
-                                        class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 text-white transition-colors flex items-center justify-center gap-1.5 text-center">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                                        </svg>
-                                        Email Request
-                                    </a>
-                                </div>
-                                <div id="copy-feedback"
-                                    class="hidden text-center text-xs font-semibold text-sand-light bg-white/10 rounded-lg py-2 px-3">
-                                    Summary copied to clipboard! Paste directly into email or WhatsApp.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
+            <h3 class="font-serif text-xl font-extrabold text-forth-950 mt-2">Puppy &amp; Senior Drop-In</h3>
+            <div class="mt-4 flex items-baseline gap-2">
+              <span class="text-3xl font-black text-forth-950">£12</span>
+              <span class="text-xs text-forth-700 font-medium">/ visit</span>
+              <span class="text-xs font-mono text-forth-800 bg-cream-100 px-2 py-0.5 rounded border border-cream-300 ml-auto">£22 / 2x day</span>
             </div>
+            <p class="text-xs text-forth-800 mt-3 leading-relaxed">
+              Midday toilet break, lunch feeding, garden play, and cuddles for young puppies or older companions while you are at work.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-forth-800 border-t border-cream-300 pt-4">
+              <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">✓</span> Garden break &amp; short street stroll</li>
+              <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">✓</span> Lunch feeding &amp; fresh water</li>
+              <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">✓</span> Puppy crate &amp; accident clean-up</li>
+              <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">✓</span> Enrichment games &amp; photo update</li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectOffering('walk', 'puppy-30', 12, 'Puppy & Senior Drop-In (30m)')" class="mt-6 w-full py-3 px-4 rounded-xl bg-cream-200 hover:bg-forth-900 hover:text-cream-50 text-forth-950 font-extrabold text-sm transition-colors">
+            Book Home Drop-In
+          </button>
         </div>
-    </section>
 
-    <!-- ==================== 7. TRUST, SAFETY & KEY HOLDER STANDARDS ==================== -->
-    <section id="trust-safety" class="py-16 sm:py-24 bg-surface-subtle border-b border-surface-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mb-12">
-                <span class="text-xs font-bold uppercase tracking-widest text-pine">Safety, Welfare &amp;
-                    Security</span>
-                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slatebrand mt-2">
-                    Complete Peace of Mind for Your Dog &amp; Your Home
-                </h2>
-                <p class="text-base sm:text-lg text-slatebrand-muted mt-3 leading-relaxed">
-                    Every walk and home collection follows strict canine welfare, key security, and council code
-                    standards.
-                </p>
+        <!-- Walk Package 4: Half-Day Trail Excursion -->
+        <div class="bg-cream-50 border border-cream-300 hover:border-forth-700 rounded-2xl p-6 flex flex-col justify-between transition-colors shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-mono text-forth-700 uppercase font-bold">High Energy</span>
+              <span class="text-xs font-mono text-forth-700 font-bold">2.5 hours</span>
             </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-                <div class="bg-white rounded-2xl p-7 border border-surface-border">
-                    <div class="w-11 h-11 rounded-xl bg-pine-tint text-pine flex items-center justify-center mb-4">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                        </svg>
-                    </div>
-                    <h3 class="font-display text-lg font-bold text-slatebrand mb-2">Canine First Aid &amp; £5M Cover
-                    </h3>
-                    <p class="text-sm text-slatebrand-muted leading-relaxed">
-                        Certified in Canine First Aid with £5,000,000 Public Liability insurance including Care, Custody
-                        &amp; Control and Emergency Vet Transport endorsements.
-                    </p>
-                </div>
-
-                <div class="bg-white rounded-2xl p-7 border border-surface-border">
-                    <div
-                        class="w-11 h-11 rounded-xl bg-surface-subtle text-slatebrand flex items-center justify-center mb-4">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
-                        </svg>
-                    </div>
-                    <h3 class="font-display text-lg font-bold text-slatebrand mb-2">Disclosure Scotland &amp; Key
-                        Security</h3>
-                    <p class="text-sm text-slatebrand-muted leading-relaxed">
-                        Verified Basic Disclosure Scotland certificate, dedicated Loss of Keys insurance, and unmarked
-                        key storage without address tags.
-                    </p>
-                </div>
-
-                <div class="bg-white rounded-2xl p-7 border border-surface-border">
-                    <div
-                        class="w-11 h-11 rounded-xl bg-surface-subtle text-sand-dark flex items-center justify-center mb-4">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                        </svg>
-                    </div>
-                    <h3 class="font-display text-lg font-bold text-slatebrand mb-2">4 Dog Cap &amp; Council Code</h3>
-                    <p class="text-sm text-slatebrand-muted leading-relaxed">
-                        Aligned with the City of Edinburgh Commercial Dog Walker Code of Conduct while enforcing a
-                        strict 4 dog maximum cap for calm control.
-                    </p>
-                </div>
+            <h3 class="font-serif text-xl font-extrabold text-forth-950 mt-2">Bridges &amp; Hills Trail Hike</h3>
+            <div class="mt-4 flex items-baseline gap-2">
+              <span class="text-3xl font-black text-forth-950">£32</span>
+              <span class="text-xs text-forth-700 font-medium">/ excursion</span>
             </div>
+            <p class="text-xs text-forth-800 mt-3 leading-relaxed">
+              Extended coastal or Pentland trail adventure for high energy breeds (Spaniels, Collies, Labs, Vizslas) who love a proper Scottish outing.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-forth-800 border-t border-cream-300 pt-4">
+              <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">✓</span> Extended beach, woods &amp; hill route</li>
+              <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">✓</span> Hydration breaks &amp; natural treats</li>
+              <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">✓</span> Full warm shower &amp; towel dry</li>
+              <li class="flex items-center gap-2"><span class="text-pine-700 font-bold">✓</span> Returns home ready for a long snooze</li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectOffering('walk', 'hike-150', 32, 'Bridges & Hills Trail Hike (2.5 hrs)')" class="mt-6 w-full py-3 px-4 rounded-xl bg-cream-200 hover:bg-forth-900 hover:text-cream-50 text-forth-950 font-extrabold text-sm transition-colors">
+            Book Trail Hike
+          </button>
         </div>
-    </section>
 
-    <!-- ==================== 8. FOOTER ==================== -->
-    <footer class="bg-slatebrand text-white pt-14 pb-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-4 gap-10 pb-10 border-b border-white/15">
+      </div>
+    </div>
+  </section>
 
-                <!-- Footer Brand Badge & Actual PNG/JPEG Raster Image -->
-                <div class="lg:col-span-2 flex flex-col sm:flex-row items-start sm:items-center gap-5">
-                    <div class="bg-surface-subtle p-1 rounded-full shrink-0 shadow-md">
-                        <img id="footer-logo-img" class="raster-logo-footer" width="84" height="84"
-                            alt="Hume Let The Dogs Out Coastal Heritage Crest">
-                    </div>
-                    <div class="space-y-2">
-                        <div>
-                            <span
-                                class="font-slab text-2xl font-extrabold text-white uppercase tracking-tight block leading-none">HUME</span>
-                            <span class="font-slab text-base font-bold text-sand-light block mt-0.5">Let The Dogs
-                                Out</span>
-                        </div>
-                        <p class="text-sm text-white/80 max-w-md leading-relaxed">
-                            Coastal &amp; Woodland Dog Walking &amp; Outdoor Pet Portraits in South Queensferry, Dalmeny
-                            &amp; West Edinburgh. Aligned with the Edinburgh Commercial Dog Walker Code of Conduct.
-                        </p>
-                    </div>
-                </div>
+  <!-- 3. NEW OFFERING: BESPOKE PET PORTRAITS STUDIO -->
+  <section id="portraits" class="py-16 sm:py-24 bg-forth-950 text-cream-50 border-b border-forth-800 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-sand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-pine-600/15 rounded-full blur-3xl pointer-events-none"></div>
 
-                <!-- Quick Links -->
-                <div>
-                    <h4 class="font-display text-sm font-bold uppercase tracking-wider text-sand-light mb-4">Quick Links
-                    </h4>
-                    <ul class="space-y-2.5 text-sm text-white/80">
-                        <li><a href="#services" class="hover:text-white transition-colors">Services &amp; Pricing</a>
-                        </li>
-                        <li><a href="#portraits" class="hover:text-white transition-colors">Outdoor Pet Portraits</a>
-                        </li>
-                        <li><a href="#routes" class="hover:text-white transition-colors">Local Walking Routes</a></li>
-                        <li><a href="#estimator" class="hover:text-white transition-colors">Meet &amp; Greet Request
-                                Card</a></li>
-                        <li><a href="#trust-safety" class="hover:text-white transition-colors">Trust &amp; Safety</a>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Contact Details -->
-                <div>
-                    <h4 class="font-display text-sm font-bold uppercase tracking-wider text-sand-light mb-4">Get In
-                        Touch</h4>
-                    <ul class="space-y-2.5 text-sm text-white/80">
-                        <li>South Queensferry &amp; Dalmeny, EH30</li>
-                        <li>
-                            <a href="mailto:hello@humeletthedogsout.co.uk" class="hover:text-white underline">
-                                hello@humeletthedogsout.co.uk
-                            </a>
-                        </li>
-                        <li>humeletthedogsout.co.uk</li>
-                        <li class="pt-1">
-                            <span class="inline-block px-3 py-1 rounded-lg bg-pine text-white text-xs font-semibold">
-                                @HumeLetTheDogsOut
-                            </span>
-                        </li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/60">
-                <p>Copyright 2027 Hume Let The Dogs Out. South Queensferry, Scotland.</p>
-                <p>Edinburgh Commercial Dog Walker Code of Conduct • Canine First Aid Certified • £5M Insured</p>
-            </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative">
+      <!-- Section Heading -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
+        <div class="lg:col-span-8 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sand-500/20 border border-sand-400/40 text-sand-300 text-xs font-mono font-bold uppercase tracking-wider">
+            <span>🎨 Offering 02 • Hume Pet Portrait Studio</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-black text-cream-50 tracking-tight">
+            Bespoke Pet Portraits &amp; Forth Coastal Shoots
+          </h2>
+          <p class="text-cream-200/90 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Celebrate your dog's unmistakable character with an heirloom portrait. Whether painted from your favourite phone snap or captured live on a walk beneath the Forth Bridge, every piece is crafted with care in South Queensferry.
+          </p>
         </div>
-    </footer>
-
-    <!-- ==================== INTERACTIVE JAVASCRIPT & 800x800 PNG CREST GENERATOR ==================== -->
-    <script>
-        const STORAGE_LOGO_KEY = 'hume_coastal_crest_logo_data_v1';
-        let currentLogoDataUrl = '';
-
-        // Helper: Render curved text along a circular arc on HTML5 Canvas
-        function drawCurvedText(ctx, text, centerX, centerY, radius, isBottom) {
-            ctx.save();
-            const chars = text.split('');
-            const widths = chars.map(ch => ctx.measureText(ch).width);
-            const totalWidth = widths.reduce((sum, w) => sum + w, 0);
-            const totalAngle = totalWidth / radius;
-
-            if (!isBottom) {
-                let angle = -Math.PI / 2 - totalAngle / 2;
-                for (let i = 0; i < chars.length; i++) {
-                    const charAngle = widths[i] / radius;
-                    const midAngle = angle + charAngle / 2;
-                    ctx.save();
-                    ctx.translate(centerX + Math.cos(midAngle) * radius, centerY + Math.sin(midAngle) * radius);
-                    ctx.rotate(midAngle + Math.PI / 2);
-                    ctx.fillText(chars[i], 0, 0);
-                    ctx.restore();
-                    angle += charAngle;
-                }
-            } else {
-                let angle = Math.PI / 2 + totalAngle / 2;
-                for (let i = 0; i < chars.length; i++) {
-                    const charAngle = widths[i] / radius;
-                    const midAngle = angle - charAngle / 2;
-                    ctx.save();
-                    ctx.translate(centerX + Math.cos(midAngle) * radius, centerY + Math.sin(midAngle) * radius);
-                    ctx.rotate(midAngle - Math.PI / 2);
-                    ctx.fillText(chars[i], 0, 0);
-                    ctx.restore();
-                    angle -= charAngle;
-                }
-            }
-            ctx.restore();
-        }
-
-        // Render 800x800 High-Resolution Coastal Heritage Crest (#F4F1EA off-white, #263B47 slate, #355842 green, #C8A96E sand)
-        function generateCoastalCrestPng() {
-            const canvas = document.createElement('canvas');
-            canvas.width = 800;
-            canvas.height = 800;
-            const ctx = canvas.getContext('2d');
-
-            const cx = 400;
-            const cy = 400;
-
-            // 1. Warm Off-White (#F4F1EA) Full Canvas Square Base
-            ctx.fillStyle = '#F4F1EA';
-            ctx.fillRect(0, 0, 800, 800);
-
-            // 2. Outer Thick Ring in Deep Slate Blue (#263B47)
-            ctx.strokeStyle = '#263B47';
-            ctx.lineWidth = 22;
-            ctx.beginPath();
-            ctx.arc(cx, cy, 368, 0, Math.PI * 2);
-            ctx.stroke();
-
-            // 3. Thin Inner Ring in Forest Green (#355842)
-            ctx.strokeStyle = '#355842';
-            ctx.lineWidth = 6.5;
-            ctx.beginPath();
-            ctx.arc(cx, cy, 346, 0, Math.PI * 2);
-            ctx.stroke();
-
-            // 4. Left & Right Curved Warm Sand (#C8A96E) Accent Arcs
-            ctx.strokeStyle = '#C8A96E';
-            ctx.lineWidth = 9;
-            ctx.lineCap = 'round';
-            ctx.beginPath();
-            ctx.arc(cx, cy, 322, Math.PI * 0.78, Math.PI * 1.22);
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.arc(cx, cy, 322, -Math.PI * 0.22, Math.PI * 0.22);
-            ctx.stroke();
-
-            // 5. Inner Scene Circle Clip
-            ctx.save();
-            ctx.beginPath();
-            ctx.arc(cx, cy, 236, 0, Math.PI * 2);
-            ctx.clip();
-
-            ctx.fillStyle = '#F4F1EA';
-            ctx.fillRect(150, 150, 500, 500);
-
-            // 6. Forth Rail Bridge Symmetrical Cantilever Arches in Deep Slate Blue (#263B47)
-            ctx.strokeStyle = '#263B47';
-            ctx.fillStyle = '#263B47';
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-
-            // Main Horizontal Rail Deck
-            ctx.lineWidth = 9;
-            ctx.beginPath();
-            ctx.moveTo(144, 408);
-            ctx.lineTo(656, 408);
-            ctx.stroke();
-
-            ctx.lineWidth = 4;
-            ctx.beginPath();
-            ctx.moveTo(144, 396);
-            ctx.lineTo(656, 396);
-            ctx.stroke();
-
-            // Bridge Piers
-            ctx.fillRect(236, 408, 28, 48);
-            ctx.fillRect(536, 408, 28, 48);
-
-            // Left & Right Towers
-            ctx.lineWidth = 7.5;
-            ctx.beginPath();
-            ctx.moveTo(228, 408);
-            ctx.lineTo(242, 304);
-            ctx.lineTo(258, 304);
-            ctx.lineTo(272, 408);
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.moveTo(528, 408);
-            ctx.lineTo(542, 304);
-            ctx.lineTo(558, 304);
-            ctx.lineTo(572, 408);
-            ctx.stroke();
-
-            // Cantilever Upper Chords
-            ctx.lineWidth = 8;
-            ctx.beginPath();
-            ctx.moveTo(164, 376);
-            ctx.lineTo(242, 304);
-            ctx.lineTo(356, 382);
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.moveTo(444, 382);
-            ctx.lineTo(558, 304);
-            ctx.lineTo(636, 376);
-            ctx.stroke();
-
-            // Lower Cantilever Chords
-            ctx.lineWidth = 4.5;
-            ctx.beginPath();
-            ctx.moveTo(164, 408);
-            ctx.lineTo(242, 304);
-            ctx.lineTo(356, 408);
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.moveTo(444, 408);
-            ctx.lineTo(558, 304);
-            ctx.lineTo(636, 408);
-            ctx.stroke();
-
-            // Central Suspended Truss
-            ctx.lineWidth = 6.5;
-            ctx.beginPath();
-            ctx.moveTo(356, 382);
-            ctx.quadraticCurveTo(400, 366, 444, 382);
-            ctx.stroke();
-
-            ctx.lineWidth = 5.5;
-            ctx.beginPath();
-            ctx.moveTo(356, 382);
-            ctx.lineTo(356, 408);
-            ctx.moveTo(444, 382);
-            ctx.lineTo(444, 408);
-            ctx.stroke();
-
-            // Lattice Cross Bracing
-            ctx.lineWidth = 3.6;
-            const braces = [
-                [176, 368, 196, 408], [196, 348, 176, 408], [196, 348, 224, 408], [224, 324, 196, 408],
-                [236, 352, 264, 408], [264, 352, 236, 408], [240, 308, 260, 352], [260, 308, 240, 352],
-                [272, 328, 304, 408], [304, 350, 272, 408], [304, 350, 336, 408], [336, 370, 304, 408],
-                [364, 380, 388, 408], [388, 376, 364, 408], [388, 376, 412, 408], [412, 376, 388, 408],
-                [412, 376, 436, 408], [436, 380, 412, 408],
-                [464, 370, 496, 408], [496, 350, 464, 408], [496, 350, 528, 408], [528, 328, 496, 408],
-                [536, 352, 564, 408], [564, 352, 536, 408], [540, 308, 560, 352], [560, 308, 540, 352],
-                [576, 324, 604, 408], [604, 348, 576, 408], [604, 348, 624, 408], [624, 368, 604, 408]
-            ];
-            ctx.beginPath();
-            braces.forEach(([x1, y1, x2, y2]) => {
-                ctx.moveTo(x1, y1);
-                ctx.lineTo(x2, y2);
-            });
-            ctx.stroke();
-
-            // 7. Forest Green Shoreline Meadow (#355842)
-            ctx.fillStyle = '#355842';
-            ctx.beginPath();
-            ctx.moveTo(150, 556);
-            ctx.quadraticCurveTo(290, 512, 436, 548);
-            ctx.quadraticCurveTo(544, 572, 650, 536);
-            ctx.lineTo(650, 650);
-            ctx.lineTo(150, 650);
-            ctx.closePath();
-            ctx.fill();
-
-            // 8. Warm Sand Curling Coastal Wave (#C8A96E)
-            ctx.fillStyle = '#C8A96E';
-            ctx.beginPath();
-            ctx.moveTo(210, 548);
-            ctx.bezierCurveTo(310, 510, 404, 496, 456, 450);
-            ctx.bezierCurveTo(496, 416, 556, 428, 564, 476);
-            ctx.bezierCurveTo(570, 516, 530, 556, 464, 556);
-            ctx.bezierCurveTo(390, 556, 300, 536, 210, 548);
-            ctx.closePath();
-            ctx.fill();
-
-            // Inner Wave Curl in Forest Green (#355842)
-            ctx.fillStyle = '#355842';
-            ctx.beginPath();
-            ctx.moveTo(376, 532);
-            ctx.bezierCurveTo(436, 516, 484, 488, 492, 454);
-            ctx.bezierCurveTo(528, 456, 544, 490, 524, 524);
-            ctx.bezierCurveTo(500, 552, 436, 554, 376, 532);
-            ctx.closePath();
-            ctx.fill();
-
-            // Off-White Wave Crest Foam Highlight (#F4F1EA)
-            ctx.fillStyle = 'rgba(244, 241, 234, 0.9)';
-            ctx.beginPath();
-            ctx.moveTo(252, 544);
-            ctx.bezierCurveTo(332, 524, 408, 512, 464, 472);
-            ctx.bezierCurveTo(484, 458, 508, 464, 504, 488);
-            ctx.bezierCurveTo(480, 476, 456, 486, 432, 504);
-            ctx.bezierCurveTo(380, 532, 312, 540, 252, 544);
-            ctx.closePath();
-            ctx.fill();
-
-            // Shoreline Foliage Tufts (#355842 & #C8A96E)
-            ctx.strokeStyle = '#355842';
-            ctx.lineWidth = 5.2;
-            ctx.beginPath();
-            ctx.moveTo(212, 540);
-            ctx.quadraticCurveTo(196, 504, 186, 476);
-            ctx.moveTo(218, 538);
-            ctx.quadraticCurveTo(216, 496, 222, 468);
-            ctx.moveTo(224, 540);
-            ctx.quadraticCurveTo(238, 508, 250, 488);
-            ctx.stroke();
-
-            ctx.strokeStyle = '#C8A96E';
-            ctx.lineWidth = 5.2;
-            ctx.beginPath();
-            ctx.moveTo(292, 596);
-            ctx.lineTo(272, 564);
-            ctx.moveTo(296, 596);
-            ctx.lineTo(292, 556);
-            ctx.moveTo(300, 596);
-            ctx.lineTo(314, 562);
-            ctx.moveTo(304, 596);
-            ctx.lineTo(328, 574);
-            ctx.stroke();
-
-            // 9. Deep Slate Blue Dog Silhouette (#263B47) with Lead & Collar
-            ctx.strokeStyle = '#263B47';
-            ctx.lineWidth = 5;
-            ctx.beginPath();
-            ctx.moveTo(368, 454);
-            ctx.lineTo(244, 412);
-            ctx.stroke();
-
-            ctx.fillStyle = '#263B47';
-            ctx.beginPath();
-            ctx.moveTo(280, 448);
-            ctx.bezierCurveTo(272, 440, 268, 428, 272, 420);
-            ctx.bezierCurveTo(278, 428, 284, 438, 292, 444);
-            ctx.lineTo(356, 442);
-            ctx.bezierCurveTo(364, 432, 370, 418, 382, 416);
-            ctx.bezierCurveTo(392, 414, 402, 418, 408, 424);
-            ctx.lineTo(422, 428);
-            ctx.bezierCurveTo(426, 430, 426, 436, 420, 438);
-            ctx.lineTo(406, 440);
-            ctx.bezierCurveTo(402, 446, 396, 450, 390, 452);
-            ctx.lineTo(390, 466);
-            ctx.lineTo(414, 482);
-            ctx.bezierCurveTo(418, 486, 416, 492, 410, 492);
-            ctx.lineTo(386, 478);
-            ctx.lineTo(380, 516);
-            ctx.bezierCurveTo(380, 520, 372, 520, 370, 516);
-            ctx.lineTo(364, 482);
-            ctx.lineTo(316, 482);
-            ctx.lineTo(326, 514);
-            ctx.bezierCurveTo(328, 518, 320, 520, 316, 516);
-            ctx.lineTo(300, 484);
-            ctx.lineTo(290, 518);
-            ctx.bezierCurveTo(288, 522, 280, 522, 280, 516);
-            ctx.lineTo(286, 476);
-            ctx.bezierCurveTo(280, 468, 278, 458, 280, 448);
-            ctx.closePath();
-            ctx.fill();
-
-            // Off-White Collar Accent (#F4F1EA)
-            ctx.strokeStyle = '#F4F1EA';
-            ctx.lineWidth = 4.8;
-            ctx.beginPath();
-            ctx.moveTo(366, 444);
-            ctx.lineTo(390, 454);
-            ctx.stroke();
-
-            ctx.restore();
-
-            // 10. Inner Framing Ring Around Artwork (#263B47)
-            ctx.strokeStyle = '#263B47';
-            ctx.lineWidth = 6;
-            ctx.beginPath();
-            ctx.arc(cx, cy, 236, 0, Math.PI * 2);
-            ctx.stroke();
-
-            // 11. Bold Slab-Serif Curved Typography in Deep Slate Blue (#263B47)
-            ctx.fillStyle = '#263B47';
-            ctx.textBaseline = 'middle';
-            ctx.textAlign = 'center';
-
-            ctx.font = '800 94px "Roboto Slab", Georgia, serif';
-            drawCurvedText(ctx, 'HUME', cx, cy, 292, false);
-
-            ctx.font = '700 48px "Roboto Slab", Georgia, serif';
-            drawCurvedText(ctx, 'Let The Dogs Out', cx, cy, 298, true);
-
-            return canvas.toDataURL('image/png');
-        }
-
-        function applyLogoToAllImages(dataUrl) {
-            currentLogoDataUrl = dataUrl;
-            ['nav-logo-img', 'hero-logo-img', 'footer-logo-img'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.src = dataUrl;
-            });
-        }
-
-        function downloadLogoPng() {
-            if (!currentLogoDataUrl) return;
-            const link = document.createElement('a');
-            link.href = currentLogoDataUrl;
-            link.download = 'Hume_Let_The_Dogs_Out_Crest.png';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
-
-        function handleCustomLogoUpload(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                if (e.target && e.target.result) {
-                    const dataUrl = e.target.result;
-                    applyLogoToAllImages(dataUrl);
-                    try {
-                        localStorage.setItem(STORAGE_LOGO_KEY, JSON.stringify({
-                            name: file.name,
-                            dataUrl: dataUrl
-                        }));
-                    } catch (storageErr) {
-                        console.warn('Could not persist large image in localStorage:', storageErr);
-                    }
-                    const statusRow = document.getElementById('logo-status-row');
-                    const statusEl = document.getElementById('logo-status-msg');
-                    if (statusEl && statusRow) {
-                        statusEl.textContent = `Saved "${file.name}" across header, hero & footer.`;
-                        statusRow.classList.remove('hidden');
-                        statusRow.classList.add('flex');
-                    }
-                }
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function resetStoredLogo() {
-            try {
-                localStorage.removeItem(STORAGE_LOGO_KEY);
-            } catch (e) { }
-            const defaultPng = generateCoastalCrestPng();
-            applyLogoToAllImages(defaultPng);
-            const statusRow = document.getElementById('logo-status-row');
-            if (statusRow) {
-                statusRow.classList.add('hidden');
-                statusRow.classList.remove('flex');
-            }
-        }
-
-        // Estimator State & Interactive Controls
-        let currentDogCount = 1;
-        let currentWalkCount = 3;
-
-        function setTextSafely(id, text) {
-            const el = document.getElementById(id);
-            if (el) el.textContent = text;
-        }
-
-        function setDogCount(count) {
-            currentDogCount = count;
-            setTextSafely('calc-dogs-label', count === 1 ? '1 Dog' : '2 Dogs');
-            [1, 2].forEach(num => {
-                const btn = document.getElementById(`dog-btn-${num}`);
-                if (!btn) return;
-                if (num === count) {
-                    btn.className = 'py-3 px-4 rounded-xl text-sm font-semibold bg-slatebrand text-white border border-slatebrand transition-all';
-                } else {
-                    btn.className = 'py-3 px-4 rounded-xl text-sm font-semibold bg-white text-slatebrand border border-surface-border hover:border-slatebrand transition-all';
-                }
-            });
-            updateEstimator();
-        }
-
-        function setWalkCount(days) {
-            currentWalkCount = days;
-            [1, 2, 3, 4, 5].forEach(num => {
-                const btn = document.getElementById(`day-btn-${num}`);
-                if (!btn) return;
-                if (num === days) {
-                    btn.className = 'py-2.5 rounded-xl text-sm font-bold bg-slatebrand text-white border border-slatebrand transition-all';
-                } else {
-                    btn.className = 'py-2.5 rounded-xl text-sm font-bold bg-white text-slatebrand border border-surface-border hover:border-slatebrand transition-all';
-                }
-            });
-            updateEstimator();
-        }
-
-        function selectServiceAndScroll(serviceValue) {
-            const select = document.getElementById('calc-service');
-            if (select) {
-                select.value = serviceValue;
-                updateEstimator();
-            }
-        }
-
-        function buildSummaryText() {
-            const select = document.getElementById('calc-service');
-            if (!select) return '';
-            const opt = select.options[select.selectedIndex];
-            const serviceName = opt.getAttribute('data-name') || '';
-            const serviceType = opt.getAttribute('data-type') || 'weekly';
-            const primaryEl = document.getElementById('out-primary-cost');
-            const secondaryEl = document.getElementById('out-secondary-cost');
-            const primaryCost = primaryEl ? primaryEl.textContent : '';
-            const secondaryCost = secondaryEl ? secondaryEl.textContent : '';
-
-            const ownerEl = document.getElementById('est-owner-name');
-            const dogEl = document.getElementById('est-dog-name');
-            const locEl = document.getElementById('est-location');
-            const timingEl = document.getElementById('est-timing');
-            const notesEl = document.getElementById('est-notes');
-
-            const owner = (ownerEl && ownerEl.value.trim()) || 'Not provided';
-            const dog = (dogEl && dogEl.value.trim()) || 'Not provided';
-            const location = (locEl && locEl.value.trim()) || 'Not provided';
-            const timing = (timingEl && timingEl.value.trim()) || 'Spring 2027';
-            const notes = (notesEl && notesEl.value.trim()) || 'Standard session details.';
-
-            const scheduleLine = serviceType === 'oneoff'
-                ? `Session Type: One off outdoor portrait session (${currentDogCount} ${currentDogCount === 1 ? 'dog' : 'dogs'})`
-                : `Schedule: ${currentDogCount} ${currentDogCount === 1 ? 'dog' : 'dogs'}, ${currentWalkCount} ${currentWalkCount === 1 ? 'day' : 'days'} per week`;
-
-            const costLine = serviceType === 'oneoff'
-                ? `Estimated Session Total: ${primaryCost} (${secondaryCost})`
-                : `Estimated Weekly Cost: ${primaryCost} (Monthly 4 Weeks: ${secondaryCost})`;
-
-            return [
-                'HUME LET THE DOGS OUT | MEET & GREET REQUEST',
-                `Owner Name: ${owner}`,
-                `Dog Name & Breed: ${dog}`,
-                `Village / Postcode: ${location}`,
-                `Preferred Start Timing: ${timing}`,
-                `Selected Service: ${serviceName}`,
-                scheduleLine,
-                costLine,
-                `Notes: ${notes}`
-            ].join('\n');
-        }
-
-        function copyMeetGreetSummary() {
-            const summary = buildSummaryText();
-            const textarea = document.createElement('textarea');
-            textarea.value = summary;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-                document.execCommand('copy');
-                const feedback = document.getElementById('copy-feedback');
-                if (feedback) {
-                    feedback.classList.remove('hidden');
-                    setTimeout(() => feedback.classList.add('hidden'), 4000);
-                }
-            } catch (err) {
-                console.warn('Copy command failed:', err);
-            }
-            document.body.removeChild(textarea);
-        }
-
-        function updateEstimator() {
-            const select = document.getElementById('calc-service');
-            if (!select) return;
-            const opt = select.options[select.selectedIndex];
-            const rate = parseInt(opt.getAttribute('data-rate') || '15', 10);
-            const serviceType = opt.getAttribute('data-type') || 'weekly';
-            const serviceName = opt.getAttribute('data-name') || '';
-            const serviceDesc = opt.getAttribute('data-desc') || '';
-
-            const daysGrid = document.getElementById('days-selector-grid');
-            const oneOffNote = document.getElementById('oneoff-portrait-note');
-
-            if (serviceType === 'oneoff') {
-                setTextSafely('schedule-heading-label', '3. Session Frequency');
-                setTextSafely('calc-walks-label', 'One Off Session');
-                if (daysGrid) daysGrid.classList.add('hidden');
-                if (oneOffNote) oneOffNote.classList.remove('hidden');
-                setTextSafely('card-badge-pill', 'Portrait Booking');
-
-                setTextSafely('primary-cost-label', 'Session Total');
-                setTextSafely('secondary-cost-label', 'Deliverables');
-                setTextSafely('out-primary-cost', `£${rate}`);
-                setTextSafely('out-secondary-cost', '10 Edited JPEGs');
-
-                setTextSafely('out-service-name', serviceName);
-                setTextSafely('out-rate-text', `${serviceDesc} • ${currentDogCount} ${currentDogCount === 1 ? 'dog' : 'dogs'}`);
-            } else {
-                setTextSafely('schedule-heading-label', '3. Days Per Week (1 to 5)');
-                setTextSafely('calc-walks-label', `${currentWalkCount} ${currentWalkCount === 1 ? 'Day' : 'Days'} / Week`);
-                if (daysGrid) daysGrid.classList.remove('hidden');
-                if (oneOffNote) oneOffNote.classList.add('hidden');
-                setTextSafely('card-badge-pill', 'Free Visit');
-
-                const effectiveDogs = select.value === 'solo' ? 1 : currentDogCount;
-                const weeklyTotal = rate * effectiveDogs * currentWalkCount;
-                const monthlyTotal = weeklyTotal * 4;
-
-                setTextSafely('primary-cost-label', 'Weekly Estimate');
-                setTextSafely('secondary-cost-label', 'Monthly (4 Weeks)');
-                setTextSafely('out-primary-cost', `£${weeklyTotal}`);
-                setTextSafely('out-secondary-cost', `£${monthlyTotal}`);
-
-                setTextSafely('out-service-name', serviceName);
-                setTextSafely('out-rate-text', `${serviceDesc} • ${currentDogCount} ${currentDogCount === 1 ? 'dog' : 'dogs'} • ${currentWalkCount} ${currentWalkCount === 1 ? 'day' : 'days'} per week`);
-            }
-
-            const ownerEl = document.getElementById('est-owner-name');
-            const dogEl = document.getElementById('est-dog-name');
-            const locEl = document.getElementById('est-location');
-            const timingEl = document.getElementById('est-timing');
-            const notesEl = document.getElementById('est-notes');
-
-            const ownerVal = ownerEl ? ownerEl.value.trim() : '';
-            const dogVal = dogEl ? dogEl.value.trim() : '';
-            const locVal = locEl ? locEl.value.trim() : '';
-            const timingVal = timingEl ? timingEl.value.trim() : '';
-            const notesVal = notesEl ? notesEl.value.trim() : '';
-
-            setTextSafely('card-owner', ownerVal || 'Not entered yet');
-            setTextSafely('card-dog', dogVal || 'Not entered yet');
-            setTextSafely('card-location', locVal || 'Not entered yet');
-            setTextSafely('card-timing', timingVal || 'Spring 2027');
-            setTextSafely('card-notes', notesVal || (
-                serviceType === 'oneoff'
-                    ? 'Outdoor natural light portrait session at Dalmeny Shore, Hopetoun Woods, or Cramond Beach.'
-                    : 'Standard 60 minute walk with paw wash, towel dry, and photo update.'
-            ));
-
-            const mailtoBtn = document.getElementById('mailto-request-btn');
-            if (mailtoBtn) {
-                const subject = encodeURIComponent(`Meet & Greet Request: ${dogVal || 'Hume Let The Dogs Out Enquiry'}`);
-                const body = encodeURIComponent(buildSummaryText());
-                mailtoBtn.href = `mailto:hello@humeletthedogsout.co.uk?subject=${subject}&body=${body}`;
-            }
-        }
-
-        // Mobile Navigation Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const menuIconOpen = document.getElementById('menu-icon-open');
-        const menuIconClose = document.getElementById('menu-icon-close');
-
-        if (mobileMenuBtn && mobileMenu) {
-            mobileMenuBtn.addEventListener('click', () => {
-                const isHidden = mobileMenu.classList.contains('hidden');
-                if (isHidden) {
-                    mobileMenu.classList.remove('hidden');
-                    if (menuIconOpen) menuIconOpen.classList.add('hidden');
-                    if (menuIconClose) menuIconClose.classList.remove('hidden');
-                } else {
-                    mobileMenu.classList.add('hidden');
-                    if (menuIconOpen) menuIconOpen.classList.remove('hidden');
-                    if (menuIconClose) menuIconClose.classList.add('hidden');
-                }
-            });
-        }
-
-        // Initialize high-resolution PNG crest (or saved user JPEG/PNG) and estimator state on page load
-        window.addEventListener('DOMContentLoaded', () => {
-            let loadedFromStorage = false;
-            try {
-                const saved = localStorage.getItem(STORAGE_LOGO_KEY);
-                if (saved) {
-                    const parsed = JSON.parse(saved);
-                    if (parsed && parsed.dataUrl) {
-                        applyLogoToAllImages(parsed.dataUrl);
-                        const statusRow = document.getElementById('logo-status-row');
-                        const statusEl = document.getElementById('logo-status-msg');
-                        if (statusEl && statusRow) {
-                            statusEl.textContent = `Using saved logo "${parsed.name}".`;
-                            statusRow.classList.remove('hidden');
-                            statusRow.classList.add('flex');
-                        }
-                        loadedFromStorage = true;
-                    }
-                }
-            } catch (e) { }
-
-            if (!loadedFromStorage) {
-                const initialPng = generateCoastalCrestPng();
-                applyLogoToAllImages(initialPng);
-            }
-            updateEstimator();
+        <div class="lg:col-span-4 lg:text-right">
+          <div class="inline-block bg-forth-900 border border-forth-700 rounded-2xl p-4 text-left">
+            <span class="text-[11px] font-mono uppercase text-sand-400 font-bold block">Walking Client Perks</span>
+            <p class="text-xs text-cream-100 mt-1">
+              Regular walking clients enjoy <span class="text-sand-300 font-bold">15% off</span> any portrait commission + free action reference photos taken during their walks!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portrait Showcase & Mediums Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+
+        <!-- Portrait Tier 1: Fine Art Illustrated / Digital Giclée Print -->
+        <div class="bg-forth-900/90 border border-forth-700 hover:border-sand-400/60 rounded-3xl p-6 flex flex-col justify-between transition-all shadow-xl">
+          <div>
+            <!-- Visual Frame Preview -->
+            <div class="bg-cream-100 rounded-2xl p-5 mb-5 portrait-frame text-forth-900 relative">
+              <div class="flex items-center justify-between text-[10px] font-mono uppercase text-forth-600 font-bold mb-2">
+                <span>Archival Cotton Rag</span>
+                <span>A4 / A3 Print</span>
+              </div>
+              <div class="aspect-[4/3] rounded-xl bg-gradient-to-br from-cream-50 via-sand-100 to-pine-100 border border-cream-300 flex flex-col items-center justify-center p-4 text-center">
+                <img src="logo.png" alt="Coastal Line & Wash Style" class="w-24 h-24 object-contain rounded-full shadow-md mb-2" />
+                <span class="font-serif font-bold text-sm text-forth-950">Coastal Heritage Illustration</span>
+                <span class="text-[11px] text-forth-700">Custom name &amp; Forth emblem option</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs font-mono text-sand-300 font-bold uppercase">
+              <span>Style 01 • Archival Print</span>
+              <span>7–10 Days</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-cream-50 mt-1.5">Custom Illustrated Portrait &amp; Fine Art Print</h3>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="text-3xl font-black text-sand-300">£65</span>
+              <span class="text-xs text-cream-200/80">unframed A4</span>
+              <span class="text-xs font-mono text-cream-200 bg-forth-800 px-2.5 py-0.5 rounded-lg border border-forth-700 ml-auto">£95 Framed</span>
+            </div>
+            <p class="text-xs text-cream-200/90 mt-3 leading-relaxed">
+              Hand illustrated digital brushwork printed on museum grade 310gsm Hahnemühle cotton rag paper. Includes high resolution digital file.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-cream-100 border-t border-forth-800 pt-4">
+              <li class="flex items-center gap-2"><span class="text-sand-400 font-bold">✓</span> Works from any smartphone photo</li>
+              <li class="flex items-center gap-2"><span class="text-sand-400 font-bold">✓</span> Choice of coastal, plain, or tartan backdrop</li>
+              <li class="flex items-center gap-2"><span class="text-sand-400 font-bold">✓</span> Proof preview before printing</li>
+              <li class="flex items-center gap-2"><span class="text-sand-400 font-bold">✓</span> Optional solid oak or slate frame</li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="selectOffering('portrait', 'portrait-illustrated', 65, 'Custom Illustrated Pet Portrait (Giclée Print)')" class="mt-6 w-full py-3.5 px-4 rounded-xl bg-sand-500 hover:bg-sand-400 text-forth-950 font-extrabold text-sm transition-colors shadow-lg">
+            Commission Illustrated Portrait
+          </button>
+        </div>
+
+        <!-- Portrait Tier 2: Hand-Painted Pencil, Pastel or Watercolour (Most Gifted) -->
+        <div class="bg-forth-900 border-2 border-sand-400 rounded-3xl p-6 flex flex-col justify-between relative transition-all shadow-2xl">
+          <div class="absolute -top-3.5 left-6 px-3.5 py-1 rounded-full bg-sand-400 text-forth-950 font-extrabold text-[11px] uppercase tracking-wider shadow">
+            Most Gifted Heirloom
+          </div>
+          <div>
+            <!-- Visual Frame Preview -->
+            <div class="bg-cream-100 rounded-2xl p-5 mb-5 portrait-frame text-forth-900">
+              <div class="flex items-center justify-between text-[10px] font-mono uppercase text-pine-800 font-bold mb-2">
+                <span>100% Hand-Painted Original</span>
+                <span>Signed &amp; Mounted</span>
+              </div>
+              <div class="aspect-[4/3] rounded-xl bg-gradient-to-br from-sand-100 via-cream-50 to-cream-200 border border-sand-400/50 flex flex-col items-center justify-center p-4 text-center">
+                <div class="w-20 h-20 rounded-full bg-forth-900 text-sand-300 flex items-center justify-center shadow-md mb-2.5">
+                  <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                </div>
+                <span class="font-serif font-bold text-sm text-forth-950">Watercolour, Pastel or Graphite</span>
+                <span class="text-[11px] text-forth-700">Bespoke expressive study of eyes &amp; coat</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs font-mono text-sand-300 font-bold uppercase">
+              <span>Style 02 • Original Artwork</span>
+              <span>2–3 Weeks</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-cream-50 mt-1.5">Hand-Painted Original Pet Portrait</h3>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="text-3xl font-black text-sand-300">£125</span>
+              <span class="text-xs text-cream-200/80">8"×10" mounted</span>
+              <span class="text-xs font-mono text-cream-200 bg-forth-800 px-2.5 py-0.5 rounded-lg border border-forth-700 ml-auto">£165 11"×14"</span>
+            </div>
+            <p class="text-xs text-cream-200/90 mt-3 leading-relaxed">
+              An original, one of a kind hand drawn or painted portrait in professional artist pastels, watercolour, or fine graphite on archival board.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-cream-100 border-t border-forth-800 pt-4">
+              <li class="flex items-center gap-2"><span class="text-sand-400 font-bold">✓</span> Original signed artwork in conservation mount</li>
+              <li class="flex items-center gap-2"><span class="text-sand-400 font-bold">✓</span> Progress studio photos shared as it comes to life</li>
+              <li class="flex items-center gap-2"><span class="text-sand-400 font-bold">✓</span> Option to include 2 dogs in a double composition</li>
+              <li class="flex items-center gap-2"><span class="text-sand-400 font-bold">✓</span> Luxury gift wrapping &amp; certificate of authenticity</li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="selectOffering('portrait', 'portrait-original', 125, 'Hand-Painted Original Pet Portrait (8x10 Mounted)')" class="mt-6 w-full py-3.5 px-4 rounded-xl bg-sand-400 hover:bg-sand-300 text-forth-950 font-extrabold text-sm transition-colors shadow-lg">
+            Commission Original Painting
+          </button>
+        </div>
+
+        <!-- Portrait Tier 3: On-Location Forth Bridges Photo Shoot & Framed Print -->
+        <div class="bg-forth-900/90 border border-forth-700 hover:border-sand-400/60 rounded-3xl p-6 flex flex-col justify-between transition-all shadow-xl">
+          <div>
+            <!-- Visual Frame Preview -->
+            <div class="bg-cream-100 rounded-2xl p-5 mb-5 portrait-frame text-forth-900">
+              <div class="flex items-center justify-between text-[10px] font-mono uppercase text-forth-600 font-bold mb-2">
+                <span>Golden Hour Location Shoot</span>
+                <span>Queensferry Shore</span>
+              </div>
+              <div class="aspect-[4/3] rounded-xl bg-gradient-to-br from-pine-100 via-cream-50 to-sand-100 border border-cream-300 flex flex-col items-center justify-center p-4 text-center">
+                <div class="w-20 h-20 rounded-full bg-pine-700 text-cream-50 flex items-center justify-center shadow-md mb-2.5">
+                  <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <span class="font-serif font-bold text-sm text-forth-950">Forth Bridge Outdoor Session</span>
+                <span class="text-[11px] text-forth-700">Action &amp; posed portraits on the beach</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs font-mono text-sand-300 font-bold uppercase">
+              <span>Style 03 • Live Photography</span>
+              <span>60 Min Session</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-cream-50 mt-1.5">Forth Shore Photo Session &amp; Print Gallery</h3>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="text-3xl font-black text-sand-300">£95</span>
+              <span class="text-xs text-cream-200/80">full shoot + print</span>
+              <span class="text-xs font-mono text-cream-200 bg-forth-800 px-2.5 py-0.5 rounded-lg border border-forth-700 ml-auto">10+ Digital Images</span>
+            </div>
+            <p class="text-xs text-cream-200/90 mt-3 leading-relaxed">
+              A relaxed 60 minute outdoor photography walk at Dalmeny Shore, Hawes Pier, or Hopetoun Woods capturing action shots and soulful close ups.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-cream-100 border-t border-forth-800 pt-4">
+              <li class="flex items-center gap-2"><span class="text-sand-400 font-bold">✓</span> 60 min guided shoot at iconic EH30 backdrops</li>
+              <li class="flex items-center gap-2"><span class="text-sand-400 font-bold">✓</span> 10+ retouched high-res digital photographs</li>
+              <li class="flex items-center gap-2"><span class="text-sand-400 font-bold">✓</span> Includes one 10"×8" fine art lustre print</li>
+              <li class="flex items-center gap-2"><span class="text-sand-400 font-bold">✓</span> Great for dogs who never sit still indoors!</li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="selectOffering('portrait', 'portrait-photoshoot', 95, 'Forth Shore Photo Session & Fine Art Print')" class="mt-6 w-full py-3.5 px-4 rounded-xl bg-pine-600 hover:bg-pine-500 text-cream-50 font-extrabold text-sm transition-colors shadow-lg">
+            Book Outdoor Photo Session
+          </button>
+        </div>
+
+      </div>
+
+      <!-- How Portrait Commissions Work Strip -->
+      <div class="mt-12 bg-forth-900/70 border border-forth-800 rounded-2xl p-6">
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-6 text-xs">
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-sand-500 text-forth-950 font-mono font-black flex items-center justify-center flex-shrink-0">01</span>
+            <div>
+              <h4 class="font-bold text-cream-50 text-sm">Share a Photo or Walk</h4>
+              <p class="text-cream-200/80 mt-0.5">Send your favourite camera roll photos—or let us snap reference shots during your dog's next walk.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-sand-500 text-forth-950 font-mono font-black flex items-center justify-center flex-shrink-0">02</span>
+            <div>
+              <h4 class="font-bold text-cream-50 text-sm">Choose Style &amp; Size</h4>
+              <p class="text-cream-200/80 mt-0.5">Pick Illustrated Giclée, Hand-Painted Pastel/Watercolour, or an On-Location Forth Shore Shoot.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-sand-500 text-forth-950 font-mono font-black flex items-center justify-center flex-shrink-0">03</span>
+            <div>
+              <h4 class="font-bold text-cream-50 text-sm">Studio Proof &amp; Approval</h4>
+              <p class="text-cream-200/80 mt-0.5">Review a digital proof or studio progress update to make sure every marking and expression is spot on.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-sand-500 text-forth-950 font-mono font-black flex items-center justify-center flex-shrink-0">04</span>
+            <div>
+              <h4 class="font-bold text-cream-50 text-sm">Hand Delivered in EH30</h4>
+              <p class="text-cream-200/80 mt-0.5">Free hand delivery across South Queensferry &amp; Edinburgh, or tracked UK protective courier shipping.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FAVOURITE SOUTH QUEENSFERRY TRAILS -->
+  <section id="routes" class="py-16 sm:py-20 bg-cream-100 border-b border-cream-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-pine-700 font-bold">Our Backyard Playground</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-black text-forth-950 tracking-tight mt-1">Where We Walk &amp; Photograph</h2>
+        <p class="text-forth-700 text-sm sm:text-base mt-2">
+          Safe, varied, traffic free routes around South Queensferry chosen for enrichment, seasonal shelter, and stunning portrait backdrops.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-cream-50 border border-cream-300 rounded-2xl p-6 space-y-3 shadow-sm">
+          <span class="px-2.5 py-1 rounded-full bg-pine-100 text-pine-800 text-xs font-mono font-bold">Shoreline &amp; Sand</span>
+          <h3 class="font-serif text-xl font-bold text-forth-950">Dalmeny Estate &amp; Barnbougle Shore</h3>
+          <p class="text-xs sm:text-sm text-forth-700 leading-relaxed">
+            Miles of coastal woodland paths and sandy coves looking back toward the Forth Bridge—ideal for water loving retrievers and golden hour portrait sessions.
+          </p>
+        </div>
+
+        <div class="bg-cream-50 border border-cream-300 rounded-2xl p-6 space-y-3 shadow-sm">
+          <span class="px-2.5 py-1 rounded-full bg-sand-100 text-sand-600 text-xs font-mono font-bold">Sheltered Woodland</span>
+          <h3 class="font-serif text-xl font-bold text-forth-950">Dundas Castle &amp; Hopetoun Woods</h3>
+          <p class="text-xs sm:text-sm text-forth-700 leading-relaxed">
+            Ancient beech and pine trails that stay sheltered on breezy Scottish days, offering endless scent trails for spaniels, terriers, and hounds.
+          </p>
+        </div>
+
+        <div class="bg-cream-50 border border-cream-300 rounded-2xl p-6 space-y-3 shadow-sm">
+          <span class="px-2.5 py-1 rounded-full bg-forth-900/10 text-forth-900 text-xs font-mono font-bold">Gentle &amp; Accessible</span>
+          <h3 class="font-serif text-xl font-bold text-forth-950">Hawes Pier &amp; Leuchold Meadows</h3>
+          <p class="text-xs sm:text-sm text-forth-700 leading-relaxed">
+            Level, scenic paths right beneath the iconic red cantilevers of the Forth Bridge—perfect for steady senior strolls and puppy socialisation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. INTERACTIVE BOOKING & PORTRAIT COMMISSION CONFIGURATOR -->
+  <section id="booking" class="py-16 sm:py-20 bg-cream-50 border-b border-cream-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-pine-700 font-bold">Instant Quote &amp; Enquiry</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-black text-forth-950 tracking-tight mt-1">Book a Walk or Commission a Portrait</h2>
+        <p class="text-forth-700 text-sm sm:text-base mt-2">
+          Build your dog walking schedule, commission a custom pet portrait, or combine both in one tailored request.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left 7 Columns: Configurator Form -->
+        <div class="lg:col-span-7 bg-cream-100 border border-cream-300 rounded-3xl p-6 sm:p-8 space-y-6 shadow-md">
+
+          <!-- Mode Tabs: Dog Walking vs Pet Portrait vs Both -->
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-wider text-forth-700 font-bold mb-2">1. What would you like to arrange?</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="group">
+              <button type="button" id="tabModeWalk" onclick="setBookingMode('walk')" class="py-3 px-4 rounded-xl font-bold text-xs sm:text-sm border-2 transition-all bg-forth-900 text-cream-50 border-forth-900 shadow">
+                🐾 Dog Walking / Care
+              </button>
+              <button type="button" id="tabModePortrait" onclick="setBookingMode('portrait')" class="py-3 px-4 rounded-xl font-bold text-xs sm:text-sm border-2 transition-all bg-cream-50 text-forth-900 border-cream-300 hover:border-forth-700">
+                🎨 Pet Portrait Commission
+              </button>
+              <button type="button" id="tabModeBoth" onclick="setBookingMode('both')" class="py-3 px-4 rounded-xl font-bold text-xs sm:text-sm border-2 transition-all bg-cream-50 text-forth-900 border-cream-300 hover:border-forth-700">
+                ✨ Walk + Portrait Bundle
+              </button>
+            </div>
+          </div>
+
+          <!-- Walking Options Panel -->
+          <div id="walkConfigPanel" class="bg-cream-50 border border-cream-300 rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif font-bold text-lg text-forth-950">Dog Walking &amp; Care Selection</h3>
+              <span class="text-xs font-mono text-pine-700 font-bold">Free Meet &amp; Greet Included</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="walkServiceSelect" class="block text-xs font-bold text-forth-800 mb-1.5">Walk / Visit Package</label>
+                <select id="walkServiceSelect" onchange="recalculateEstimate()" class="w-full bg-cream-100 border border-cream-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-forth-950 focus:outline-none focus:border-forth-900">
+                  <option value="group-60" data-price="16">Forth Shore Group Adventure (60m) — £16</option>
+                  <option value="solo-45" data-price="22">Solo Bespoke Walk (45m) — £22</option>
+                  <option value="solo-60" data-price="26">Solo Bespoke Walk (60m) — £26</option>
+                  <option value="puppy-30" data-price="12">Puppy &amp; Senior Drop-In (30m) — £12</option>
+                  <option value="hike-150" data-price="32">Bridges &amp; Hills Trail Hike (2.5h) — £32</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="dogCountSelect" class="block text-xs font-bold text-forth-800 mb-1.5">Number of Dogs (Same Household)</label>
+                <select id="dogCountSelect" onchange="recalculateEstimate()" class="w-full bg-cream-100 border border-cream-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-forth-950 focus:outline-none focus:border-forth-900">
+                  <option value="1">1 Dog</option>
+                  <option value="2">2 Dogs (+£10 second dog)</option>
+                  <option value="3">3 Dogs (+£18 extra dogs)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="walkFrequencySelect" class="block text-xs font-bold text-forth-800 mb-1.5">Preferred Schedule</label>
+              <select id="walkFrequencySelect" onchange="recalculateEstimate()" class="w-full bg-cream-100 border border-cream-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-forth-950 focus:outline-none focus:border-forth-900">
+                <option value="1">Single / Ad-Hoc Walk</option>
+                <option value="3">3 Walks per Week</option>
+                <option value="5">5 Walks per Week (Mon–Fri Regular)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Portrait Commission Options Panel -->
+          <div id="portraitConfigPanel" class="hidden bg-cream-50 border-2 border-sand-500/60 rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="font-serif font-bold text-lg text-forth-950">Bespoke Pet Portrait Specification</h3>
+              <span id="bundleDiscountBadge" class="hidden px-2.5 py-0.5 rounded-full bg-pine-100 text-pine-800 text-[11px] font-mono font-bold">
+                15% Walk Client Discount Applied
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="portraitMediumSelect" class="block text-xs font-bold text-forth-800 mb-1.5">Portrait Style &amp; Medium</label>
+                <select id="portraitMediumSelect" onchange="recalculateEstimate()" class="w-full bg-cream-100 border border-cream-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-forth-950 focus:outline-none focus:border-forth-900">
+                  <option value="portrait-illustrated" data-price="65">Custom Illustrated Giclée Print (A4) — £65</option>
+                  <option value="portrait-photoshoot" data-price="95">Forth Shore Photo Session + Print — £95</option>
+                  <option value="portrait-original" data-price="125">Hand-Painted Original (8"×10" Pastel/Watercolour) — £125</option>
+                  <option value="portrait-original-large" data-price="165">Hand-Painted Original (11"×14" Gallery Size) — £165</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="portraitSubjectsSelect" class="block text-xs font-bold text-forth-800 mb-1.5">Number of Pets in Portrait</label>
+                <select id="portraitSubjectsSelect" onchange="recalculateEstimate()" class="w-full bg-cream-100 border border-cream-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-forth-950 focus:outline-none focus:border-forth-900">
+                  <option value="1" data-extra="0">Single Pet Portrait (Included)</option>
+                  <option value="2" data-extra="35">Two Pets Together (+£35)</option>
+                  <option value="3" data-extra="65">Three Pets Together (+£65)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="portraitFramingSelect" class="block text-xs font-bold text-forth-800 mb-1.5">Framing &amp; Presentation</label>
+                <select id="portraitFramingSelect" onchange="recalculateEstimate()" class="w-full bg-cream-100 border border-cream-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-forth-950 focus:outline-none focus:border-forth-900">
+                  <option value="unframed" data-extra="0">Conservation Mount / Unframed (£0)</option>
+                  <option value="oak" data-extra="30">Solid Scottish Oak Frame (+£30)</option>
+                  <option value="charcoal" data-extra="30">Forth Slate Wood Frame (+£30)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="portraitBackdropSelect" class="block text-xs font-bold text-forth-800 mb-1.5">Background Setting</label>
+                <select id="portraitBackdropSelect" class="w-full bg-cream-100 border border-cream-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-forth-950 focus:outline-none focus:border-forth-900">
+                  <option value="Forth Bridge Coastal Study">Forth Bridge &amp; Coastal Wash</option>
+                  <option value="Warm Studio Cream">Classic Warm Studio Cream</option>
+                  <option value="Dalmeny Woodland Green">Dalmeny Pine &amp; Woodland</option>
+                  <option value="Natural Photo Location">Natural Outdoor Location</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Your & Your Dog's Details -->
+          <form id="humeBookingForm" onsubmit="handleBookingSubmit(event)" class="space-y-4 pt-2 border-t border-cream-300">
+            <h3 class="font-serif font-bold text-lg text-forth-950">2. Your &amp; Your Pet's Details</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="clientName" class="block text-xs font-bold text-forth-800 mb-1">Your Name *</label>
+                <input type="text" id="clientName" required placeholder="e.g. Sarah MacLeod" class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3.5 py-2.5 text-sm text-forth-950 focus:outline-none focus:border-forth-900" />
+              </div>
+              <div>
+                <label for="clientContact" class="block text-xs font-bold text-forth-800 mb-1">Mobile or Email *</label>
+                <input type="text" id="clientContact" required placeholder="e.g. 07700 900123" class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3.5 py-2.5 text-sm text-forth-950 focus:outline-none focus:border-forth-900" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="petName" class="block text-xs font-bold text-forth-800 mb-1">Pet's Name(s) *</label>
+                <input type="text" id="petName" required placeholder="e.g. Hamish" class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3.5 py-2.5 text-sm text-forth-950 focus:outline-none focus:border-forth-900" />
+              </div>
+              <div>
+                <label for="petBreed" class="block text-xs font-bold text-forth-800 mb-1">Breed &amp; Age</label>
+                <input type="text" id="petBreed" placeholder="e.g. Black Lab, 4 yrs" class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3.5 py-2.5 text-sm text-forth-950 focus:outline-none focus:border-forth-900" />
+              </div>
+              <div>
+                <label for="preferredDate" class="block text-xs font-bold text-forth-800 mb-1">Preferred Start / Date</label>
+                <input type="date" id="preferredDate" class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3.5 py-2.5 text-sm text-forth-950 focus:outline-none focus:border-forth-900" />
+              </div>
+            </div>
+
+            <div>
+              <label for="clientNotes" class="block text-xs font-bold text-forth-800 mb-1">Notes (Walk temperament, postcode, or portrait markings / gift date)</label>
+              <textarea id="clientNotes" rows="3" placeholder="Tell us about your dog's favourite walk, recall, or any special details you'd love captured in their portrait..." class="w-full bg-cream-50 border border-cream-300 rounded-xl p-3.5 text-sm text-forth-950 focus:outline-none focus:border-forth-900"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-pine-700 hover:bg-pine-800 text-cream-50 font-extrabold text-base shadow-xl transition-all flex items-center justify-center gap-2">
+              <span>Save &amp; Send Request to Hume</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right 5 Columns: Live Summary Card -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28">
+          <div class="bg-forth-900 text-cream-50 rounded-3xl p-6 sm:p-8 shadow-2xl border border-forth-700 space-y-6">
+            <div class="flex items-center gap-3.5 border-b border-forth-700 pb-4">
+              <img src="logo.png" alt="Hume Badge" class="w-12 h-12 rounded-full object-cover bg-cream-100 p-0.5" />
+              <div>
+                <span class="text-[11px] font-mono uppercase tracking-wider text-sand-400 font-bold block">Live Estimate Summary</span>
+                <h3 class="font-serif text-xl font-bold text-cream-50" id="summaryModeTitle">Dog Walking &amp; Care</h3>
+              </div>
+            </div>
+
+            <div id="summaryLineItems" class="space-y-3 text-sm">
+              <!-- Populated dynamically by JS -->
+            </div>
+
+            <div class="pt-4 border-t border-forth-700 flex items-baseline justify-between">
+              <div>
+                <span class="text-xs font-mono uppercase text-cream-200/70 block">Estimated Total</span>
+                <span id="summarySubNote" class="text-[11px] text-sand-300">No upfront payment required today</span>
+              </div>
+              <span id="summaryTotalPrice" class="font-serif text-4xl font-black text-sand-300">£16</span>
+            </div>
+
+            <div class="bg-forth-950/70 border border-forth-800 rounded-2xl p-4 space-y-2 text-xs text-cream-200/90">
+              <div class="font-bold text-sand-300 flex items-center gap-1.5">
+                <span>✓</span>
+                <span>What happens next?</span>
+              </div>
+              <p class="leading-relaxed">
+                For walks, we arrange a free 20 minute Meet &amp; Greet in South Queensferry so your dog can say hello first. For portraits, we confirm your photo reference and send a layout sketch before starting.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FREQUENTLY ASKED QUESTIONS -->
+  <section id="faq" class="py-16 sm:py-20 bg-cream-100 border-b border-cream-300">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-pine-700 font-bold">Everything You Need To Know</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-black text-forth-950 mt-1">Walking &amp; Pet Portrait FAQ</h2>
+      </div>
+
+      <div class="space-y-4">
+        <details class="group bg-cream-50 border border-cream-300 rounded-2xl p-5 open:shadow-md transition-all" open>
+          <summary class="font-serif font-bold text-base sm:text-lg text-forth-950 cursor-pointer list-none flex items-center justify-between">
+            <span>Which areas around South Queensferry do you cover for dog walking?</span>
+            <span class="text-pine-700 font-mono text-xl group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-sm text-forth-700 mt-3 leading-relaxed">
+            We cover all of South Queensferry (EH30), Dalmeny Village, Port Edgar, Echline, Dalmeny Station, and Kirkliston. Pet portraits can be commissioned locally with free hand delivery or shipped UK wide.
+          </p>
+        </details>
+
+        <details class="group bg-cream-50 border border-cream-300 rounded-2xl p-5 open:shadow-md transition-all">
+          <summary class="font-serif font-bold text-base sm:text-lg text-forth-950 cursor-pointer list-none flex items-center justify-between">
+            <span>What kind of photo do I need to commission a Pet Portrait?</span>
+            <span class="text-pine-700 font-mono text-xl group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-sm text-forth-700 mt-3 leading-relaxed">
+            A clear photo taken in natural daylight at your pet's eye level works best so we can see the true colour and detail in their eyes and coat. If your dog already walks with Hume, we can take high resolution reference photos for you on our next coastal walk at no extra cost—or you can book our Forth Shore Photo Session.
+          </p>
+        </details>
+
+        <details class="group bg-cream-50 border border-cream-300 rounded-2xl p-5 open:shadow-md transition-all">
+          <summary class="font-serif font-bold text-base sm:text-lg text-forth-950 cursor-pointer list-none flex items-center justify-between">
+            <span>Can you include more than one dog or a memorial pet in a portrait?</span>
+            <span class="text-pine-700 font-mono text-xl group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-sm text-forth-700 mt-3 leading-relaxed">
+            Yes! We can compose two or three pets together into a single cohesive portrait even if you only have separate photos of each pet. We also create sensitive memorial portraits to honour much loved companions.
+          </p>
+        </details>
+
+        <details class="group bg-cream-50 border border-cream-300 rounded-2xl p-5 open:shadow-md transition-all">
+          <summary class="font-serif font-bold text-base sm:text-lg text-forth-950 cursor-pointer list-none flex items-center justify-between">
+            <span>Are dogs walked off-lead or on-lead?</span>
+            <span class="text-pine-700 font-mono text-xl group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-sm text-forth-700 mt-3 leading-relaxed">
+            All new dogs start on a secure long line while we build bond and recall trust. We only walk off lead in safe, traffic free estate or beach areas once we have your written permission and are 100% confident in their recall.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-forth-950 text-cream-200 py-12 border-t border-forth-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5">
+        <img src="logo.png" alt="Hume — Let The Dogs Out Logo" class="w-12 h-12 rounded-full object-cover bg-cream-100 p-0.5" />
+        <div>
+          <span class="font-serif font-black text-cream-50 text-lg block leading-none">HUME — LET THE DOGS OUT</span>
+          <span class="text-xs text-sand-400 font-mono">Dog Walking &amp; Bespoke Pet Portraits • South Queensferry, EH30</span>
+        </div>
+      </div>
+      <div class="text-xs text-cream-200/70 text-center sm:text-right">
+        <p>© 2026 Hume — Let The Dogs Out. Fully Insured • Canine First Aid Certified.</p>
+        <p class="mt-0.5">Firth of Forth • Dalmeny Shore • South Queensferry</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SAVED REQUESTS DRAWER MODAL -->
+  <div id="enquiriesModal" class="fixed inset-0 z-50 hidden bg-forth-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream-50 border border-cream-300 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-cream-300 pb-3">
+        <div class="flex items-center gap-2.5">
+          <img src="logo.png" alt="Hume Logo" class="w-9 h-9 rounded-full object-cover" />
+          <h3 class="font-serif font-bold text-xl text-forth-950">Saved Walk &amp; Portrait Requests</h3>
+        </div>
+        <button type="button" onclick="toggleEnquiriesModal(false)" class="w-8 h-8 rounded-lg bg-cream-200 hover:bg-cream-300 text-forth-900 font-bold">✕</button>
+      </div>
+      <div id="savedEnquiriesList" class="space-y-3 overflow-y-auto flex-1 pr-1 text-xs"></div>
+      <div class="pt-3 border-t border-cream-300 flex justify-end">
+        <button type="button" onclick="toggleEnquiriesModal(false)" class="px-4 py-2 rounded-xl bg-forth-900 text-cream-50 text-xs font-bold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'hume_dogs_and_portraits_requests_v1';
+    let currentBookingMode = 'walk'; // 'walk' | 'portrait' | 'both'
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastText');
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(window._humeToastTimer);
+      window._humeToastTimer = setTimeout(() => {
+        banner.classList.add('translate-y-24', 'opacity-0');
+      }, 3800);
+    }
+
+    function setBookingMode(mode) {
+      currentBookingMode = mode;
+      const walkPanel = document.getElementById('walkConfigPanel');
+      const portraitPanel = document.getElementById('portraitConfigPanel');
+      const discountBadge = document.getElementById('bundleDiscountBadge');
+
+      const tabWalk = document.getElementById('tabModeWalk');
+      const tabPortrait = document.getElementById('tabModePortrait');
+      const tabBoth = document.getElementById('tabModeBoth');
+
+      const activeCls = 'py-3 px-4 rounded-xl font-bold text-xs sm:text-sm border-2 transition-all bg-forth-900 text-cream-50 border-forth-900 shadow';
+      const inactiveCls = 'py-3 px-4 rounded-xl font-bold text-xs sm:text-sm border-2 transition-all bg-cream-50 text-forth-900 border-cream-300 hover:border-forth-700';
+
+      tabWalk.className = mode === 'walk' ? activeCls : inactiveCls;
+      tabPortrait.className = mode === 'portrait' ? activeCls : inactiveCls;
+      tabBoth.className = mode === 'both' ? activeCls : inactiveCls;
+
+      if (mode === 'walk') {
+        walkPanel.classList.remove('hidden');
+        portraitPanel.classList.add('hidden');
+        discountBadge.classList.add('hidden');
+      } else if (mode === 'portrait') {
+        walkPanel.classList.add('hidden');
+        portraitPanel.classList.remove('hidden');
+        discountBadge.classList.add('hidden');
+      } else {
+        walkPanel.classList.remove('hidden');
+        portraitPanel.classList.remove('hidden');
+        discountBadge.classList.remove('hidden');
+      }
+
+      recalculateEstimate();
+    }
+
+    function selectOffering(category, valueKey, price, label) {
+      if (category === 'walk') {
+        setBookingMode('walk');
+        const sel = document.getElementById('walkServiceSelect');
+        if (sel) sel.value = valueKey;
+      } else {
+        setBookingMode('portrait');
+        const sel = document.getElementById('portraitMediumSelect');
+        if (sel) sel.value = valueKey;
+      }
+      recalculateEstimate();
+      showToast(`Selected: ${label}`);
+      document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function recalculateEstimate() {
+      const itemsEl = document.getElementById('summaryLineItems');
+      const totalEl = document.getElementById('summaryTotalPrice');
+      const titleEl = document.getElementById('summaryModeTitle');
+      let total = 0;
+      const lines = [];
+
+      if (currentBookingMode === 'walk' || currentBookingMode === 'both') {
+        const walkSel = document.getElementById('walkServiceSelect');
+        const walkOpt = walkSel?.options[walkSel.selectedIndex];
+        const baseWalk = parseFloat(walkOpt?.dataset.price || '16');
+        const dogCount = parseInt(document.getElementById('dogCountSelect')?.value || '1', 10);
+        const freq = parseInt(document.getElementById('walkFrequencySelect')?.value || '1', 10);
+
+        const extraDogCost = dogCount === 2 ? 10 : (dogCount === 3 ? 18 : 0);
+        const perWalkTotal = baseWalk + extraDogCost;
+        const walkSubtotal = perWalkTotal * freq;
+        total += walkSubtotal;
+
+        lines.push({
+          label: walkOpt ? walkOpt.text.split('—')[0].trim() : 'Dog Walk',
+          detail: `${dogCount} dog${dogCount > 1 ? 's' : ''} × ${freq === 1 ? 'single session' : freq + ' walks/week'}`,
+          price: `£${walkSubtotal}`
         });
-    </script>
-</body>
+      }
 
+      if (currentBookingMode === 'portrait' || currentBookingMode === 'both') {
+        const medSel = document.getElementById('portraitMediumSelect');
+        const medOpt = medSel?.options[medSel.selectedIndex];
+        const basePortrait = parseFloat(medOpt?.dataset.price || '65');
+
+        const subjSel = document.getElementById('portraitSubjectsSelect');
+        const subjExtra = parseFloat(subjSel?.options[subjSel.selectedIndex]?.dataset.extra || '0');
+
+        const frameSel = document.getElementById('portraitFramingSelect');
+        const frameExtra = parseFloat(frameSel?.options[frameSel.selectedIndex]?.dataset.extra || '0');
+
+        let portraitSubtotal = basePortrait + subjExtra + frameExtra;
+
+        lines.push({
+          label: medOpt ? medOpt.text.split('—')[0].trim() : 'Bespoke Pet Portrait',
+          detail: `${subjSel?.options[subjSel.selectedIndex]?.text.split('(')[0].trim()} • ${frameSel?.options[frameSel.selectedIndex]?.text.split('(')[0].trim()}`,
+          price: `£${portraitSubtotal}`
+        });
+
+        if (currentBookingMode === 'both') {
+          const discount = Math.round(portraitSubtotal * 0.15);
+          portraitSubtotal -= discount;
+          lines.push({
+            label: 'Walk + Portrait Bundle Saving (15%)',
+            detail: 'Includes free walk reference photography',
+            price: `-£${discount}`
+          });
+        }
+
+        total += portraitSubtotal;
+      }
+
+      if (titleEl) {
+        titleEl.textContent = currentBookingMode === 'walk'
+          ? 'Dog Walking & Care'
+          : (currentBookingMode === 'portrait' ? 'Bespoke Pet Portrait Commission' : 'Walk + Pet Portrait Bundle');
+      }
+
+      if (itemsEl) {
+        itemsEl.innerHTML = lines.map(item => `
+          <div class="flex items-start justify-between gap-3 bg-forth-950/50 border border-forth-800 rounded-xl p-3">
+            <div>
+              <div class="font-bold text-cream-50">${item.label}</div>
+              <div class="text-xs text-cream-200/75 mt-0.5">${item.detail}</div>
+            </div>
+            <span class="font-mono font-bold text-sand-300">${item.price}</span>
+          </div>
+        `).join('');
+      }
+
+      if (totalEl) {
+        totalEl.textContent = `£${total}`;
+      }
+      return { total, lines };
+    }
+
+    function getSavedRequests() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function updateRequestBadge() {
+      const list = getSavedRequests();
+      const badge = document.getElementById('requestCountBadge');
+      if (badge) badge.textContent = String(list.length);
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const est = recalculateEstimate();
+      const entry = {
+        id: 'HUME-' + Math.random().toString(36).substring(2, 7).toUpperCase(),
+        mode: currentBookingMode,
+        clientName: document.getElementById('clientName')?.value.trim() || '',
+        clientContact: document.getElementById('clientContact')?.value.trim() || '',
+        petName: document.getElementById('petName')?.value.trim() || '',
+        petBreed: document.getElementById('petBreed')?.value.trim() || '',
+        preferredDate: document.getElementById('preferredDate')?.value || 'Flexible',
+        backdrop: document.getElementById('portraitBackdropSelect')?.value || '',
+        notes: document.getElementById('clientNotes')?.value.trim() || '',
+        total: est.total,
+        lines: est.lines,
+        createdAt: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+      };
+
+      const list = getSavedRequests();
+      list.unshift(entry);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      updateRequestBadge();
+      e.target.reset();
+      showToast(`Thanks ${entry.clientName}! Request for ${entry.petName} (£${entry.total}) saved.`);
+    }
+
+    function toggleEnquiriesModal(show) {
+      const modal = document.getElementById('enquiriesModal');
+      if (!modal) return;
+      if (show) {
+        renderSavedEnquiries();
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function deleteSavedRequest(id) {
+      const list = getSavedRequests().filter(item => item.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      updateRequestBadge();
+      renderSavedEnquiries();
+    }
+
+    function renderSavedEnquiries() {
+      const container = document.getElementById('savedEnquiriesList');
+      if (!container) return;
+      const list = getSavedRequests();
+      if (list.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-forth-700 bg-cream-100 rounded-2xl border border-cream-300">No saved walk or pet portrait requests yet. Use the configurator on the page to build one!</div>`;
+        return;
+      }
+      container.innerHTML = list.map(req => `
+        <div class="p-4 rounded-2xl bg-cream-100 border border-cream-300 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-pine-800">${req.id} • ${req.createdAt}</span>
+            <span class="font-serif font-black text-base text-forth-950">£${req.total}</span>
+          </div>
+          <div class="font-bold text-forth-950 text-sm">${req.petName} (${req.petBreed || 'Dog'}) — ${req.clientName}</div>
+          <div class="text-forth-700 space-y-1">
+            ${(req.lines || []).map(l => `<div>• <strong>${l.label}</strong> (${l.detail}): ${l.price}</div>`).join('')}
+          </div>
+          ${req.notes ? `<div class="text-forth-600 italic">"${req.notes}"</div>` : ''}
+          <div class="pt-2 flex justify-end">
+            <button type="button" onclick="deleteSavedRequest('${req.id}')" class="text-red-700 hover:underline font-bold">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      recalculateEstimate();
+      updateRequestBadge();
+    });
+  </script>
+</body>
 </html>
