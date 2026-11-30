@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQA National 5 Geography — Interactive Revision Hub & Study Guide</title>
+<style>
+  :root {
+    --bg: #f6f8fa;
+    --surface: #ffffff;
+    --surface-alt: #f0f4f8;
+    --navy: #16324f;
+    --navy-light: #244b73;
+    --teal: #176b5b;
+    --teal-soft: #e6f3f0;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --crimson: #991b1b;
+    --crimson-soft: #fee2e2;
+    --green: #166534;
+    --green-soft: #dcfce7;
+    --text: #1e293b;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+    --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.1);
+    --radius: 12px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-serif: Georgia, "Times New Roman", serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header & Navigation */
+  .app-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #1e466e 100%);
+    color: #ffffff;
+    padding: 24px 20px 0 20px;
+    border-bottom: 4px solid var(--teal);
+  }
+
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .kicker {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.14);
+    color: #a7f3d0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .app-header h1 {
+    margin: 0 0 6px 0;
+    font-size: clamp(1.5rem, 3vw, 2.15rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .app-header p.subtitle {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 0.98rem;
+    max-width: 680px;
+  }
+
+  .print-btn {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .print-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .mode-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mode-tab {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+    border: none;
+    border-radius: 10px 10px 0 0;
+    padding: 12px 18px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mode-tab:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+  }
+
+  .mode-tab.active {
+    background: var(--bg);
+    color: var(--navy);
+  }
+
+  /* Main Container */
+  .main-container {
+    max-width: 1120px;
+    margin: 24px auto 60px auto;
+    padding: 0 20px;
+  }
+
+  .view-panel {
+    display: none;
+  }
+
+  .view-panel.active {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Controls Bar (Study Guide) */
+  .controls-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-pill {
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .filter-pill:hover {
+    border-color: var(--teal);
+  }
+
+  .filter-pill.active {
+    background: var(--teal);
+    color: #ffffff;
+    border-color: var(--teal);
+  }
+
+  .search-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    flex: 1 1 280px;
+    justify-content: flex-end;
+  }
+
+  .search-input {
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.92rem;
+    min-width: 220px;
+    flex: 1;
+    max-width: 320px;
+  }
+
+  .search-input:focus {
+    outline: 2px solid var(--teal);
+    border-color: var(--teal);
+  }
+
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    background: var(--surface-alt);
+  }
+
+  /* Study Guide Cards & Accordions */
+  .guide-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .guide-section.hidden {
+    display: none;
+  }
+
+  .section-header {
+    width: 100%;
+    background: var(--surface);
+    border: none;
+    padding: 18px 20px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid transparent;
+    transition: background 0.15s ease;
+  }
+
+  .section-header:hover {
+    background: var(--surface-alt);
+  }
+
+  .guide-section.open .section-header {
+    border-bottom-color: var(--border);
+    background: #f8fafc;
+  }
+
+  .section-title-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .unit-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+
+  .unit-badge.navy {
+    background: #e0e7ff;
+    color: var(--navy);
+  }
+
+  .unit-badge.amber {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+
+  .section-header h2 {
+    margin: 0;
+    font-size: 1.22rem;
+    color: var(--navy);
+  }
+
+  .chevron {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+    font-weight: bold;
+  }
+
+  .guide-section.open .chevron {
+    transform: rotate(180deg);
+  }
+
+  .section-body {
+    display: none;
+    padding: 20px 24px 24px 24px;
+    font-family: var(--font-serif);
+    font-size: 1.02rem;
+  }
+
+  .guide-section.open .section-body {
+    display: block;
+  }
+
+  .section-body h3 {
+    font-family: var(--font-sans);
+    color: var(--teal);
+    font-size: 1.08rem;
+    margin: 22px 0 8px 0;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+  }
+
+  .section-body h3:first-child {
+    margin-top: 0;
+  }
+
+  .section-body p {
+    margin: 0 0 12px 0;
+  }
+
+  .section-body ul {
+    margin: 0 0 14px 0;
+    padding-left: 22px;
+  }
+
+  .section-body li {
+    margin-bottom: 8px;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 14px 0 18px 0;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+  }
+
+  thead th {
+    background: var(--navy);
+    color: #ffffff;
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 700;
+  }
+
+  tbody td {
+    padding: 10px 12px;
+    border-top: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  tbody tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  /* Callout Boxes */
+  .callout {
+    font-family: var(--font-sans);
+    background: var(--teal-soft);
+    border-left: 4px solid var(--teal);
+    padding: 14px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0;
+    font-size: 0.95rem;
+  }
+
+  .callout.exam-tip {
+    background: var(--amber-soft);
+    border-left-color: var(--amber);
+  }
+
+  .callout strong.callout-label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--navy);
+    font-size: 0.96rem;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin: 12px 0;
+    font-family: var(--font-sans);
+  }
+
+  .mini-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 0.94rem;
+  }
+
+  .mini-card h4 {
+    margin: 0 0 6px 0;
+    color: var(--navy);
+    font-size: 1rem;
+  }
+
+  /* Interactive Flashcards */
+  .flashcard-shell {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .fc-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+
+  .fc-stats {
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 0.95rem;
+  }
+
+  .fc-stats span.mastered-pill {
+    background: var(--green-soft);
+    color: var(--green);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-left: 8px;
+    font-size: 0.85rem;
+  }
+
+  .flashcard-stage {
+    perspective: 1000px;
+    margin-bottom: 18px;
+  }
+
+  .flashcard {
+    width: 100%;
+    min-height: 290px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.2, 0.85, 0.3, 1);
+    cursor: pointer;
+  }
+
+  .flashcard.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .fc-face.back {
+    transform: rotateY(180deg);
+    background: #f8fafc;
+    border-color: var(--teal);
+  }
+
+  .fc-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--teal);
+  }
+
+  .fc-content {
+    text-align: center;
+    margin: auto 0;
+  }
+
+  .fc-front-text {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0 0 12px 0;
+  }
+
+  .fc-back-text {
+    font-size: 1.12rem;
+    color: var(--text);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .fc-hint {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    background: var(--surface-alt);
+    padding: 8px 12px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-top: 8px;
+  }
+
+  .fc-footer-tip {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .fc-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .btn-primary {
+    background: var(--navy);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: var(--navy-light);
+  }
+
+  .btn-teal {
+    background: var(--teal);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-teal:hover {
+    opacity: 0.92;
+  }
+
+  /* Practice Quiz */
+  .quiz-shell {
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .quiz-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+
+  .quiz-progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .quiz-progress-fill {
+    height: 100%;
+    background: var(--teal);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  .quiz-question {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 18px 0;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .quiz-option {
+    text-align: left;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 0.98rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-weight: 500;
+  }
+
+  .quiz-option:hover:not(:disabled) {
+    border-color: var(--navy);
+    background: #f8fafc;
+  }
+
+  .quiz-option.correct {
+    border-color: var(--green);
+    background: var(--green-soft);
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .quiz-option.incorrect {
+    border-color: var(--crimson);
+    background: var(--crimson-soft);
+    color: var(--crimson);
+  }
+
+  .quiz-rationale {
+    display: none;
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+  }
+
+  .quiz-rationale.show {
+    display: block;
+  }
+
+  .quiz-rationale.pass {
+    background: var(--green-soft);
+    border-left: 4px solid var(--green);
+    color: #14532d;
+  }
+
+  .quiz-rationale.fail {
+    background: var(--amber-soft);
+    border-left: 4px solid var(--amber);
+    color: #78350f;
+  }
+
+  .quiz-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* OS Scale Calculator */
+  .calc-shell {
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .form-group select,
+  .form-group input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+
+  .calc-result-box {
+    background: var(--teal-soft);
+    border: 2px solid var(--teal);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  .calc-result-main {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 4px 0;
+  }
+
+  .calc-result-sub {
+    font-size: 0.94rem;
+    color: var(--teal);
+    font-weight: 600;
+  }
+
+  /* Print Stylesheet */
+  @media print {
+    body {
+      background: #ffffff;
+      color: #000000;
+      font-size: 10.5pt;
+    }
+    .app-header {
+      background: none !important;
+      color: #000000 !important;
+      padding: 0 0 10px 0;
+      border-bottom: 2px solid #000000;
+    }
+    .app-header p.subtitle {
+      color: #333333 !important;
+    }
+    .kicker {
+      background: none;
+      color: #000000;
+      border: 1px solid #000000;
+    }
+    .mode-nav,
+    .print-btn,
+    .controls-bar,
+    .chevron,
+    #panel-flashcards,
+    #panel-quiz,
+    #panel-calculator {
+      display: none !important;
+    }
+    #panel-guide {
+      display: block !important;
+    }
+    .main-container {
+      margin: 12px 0;
+      padding: 0;
+      max-width: 100%;
+    }
+    .guide-section {
+      display: block !important;
+      border: none;
+      box-shadow: none;
+      margin-bottom: 14px;
+      page-break-inside: avoid;
+    }
+    .section-header {
+      padding: 6px 0;
+      border-bottom: 1.5px solid #16324f;
+    }
+    .section-body {
+      display: block !important;
+      padding: 10px 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div>
+        <span class="kicker">Scottish Qualifications Authority · National 5</span>
+        <h1>National 5 Geography Revision Hub &amp; Study Guide</h1>
+        <p class="subtitle">Complete specification notes, case studies, interactive flashcards, SQA practice quiz, and OS map scale calculator.</p>
+      </div>
+      <button class="print-btn" onclick="window.print()" title="Print or Save as PDF">
+        🖨️ Print Study Guide
+      </button>
+    </div>
+
+    <nav class="mode-nav" role="tablist" aria-label="Revision Modes">
+      <button class="mode-tab active" data-target="panel-guide" role="tab" aria-selected="true">📖 Study Guide</button>
+      <button class="mode-tab" data-target="panel-flashcards" role="tab" aria-selected="false">🗂️ Interactive Flashcards</button>
+      <button class="mode-tab" data-target="panel-quiz" role="tab" aria-selected="false">✅ Practice Quiz (15 Qs)</button>
+      <button class="mode-tab" data-target="panel-calculator" role="tab" aria-selected="false">🧭 OS Map Scale Calculator</button>
+    </nav>
+  </div>
+</header>
+
+<main class="main-container">
+
+  <!-- ==================== PANEL 1: STUDY GUIDE ==================== -->
+  <section id="panel-guide" class="view-panel active">
+    <div class="controls-bar">
+      <div class="filter-group" aria-label="Filter by Unit">
+        <button class="filter-pill active" data-unit="all">All Units</button>
+        <button class="filter-pill" data-unit="exam">Exam &amp; Command Words</button>
+        <button class="filter-pill" data-unit="physical">Unit 1: Physical</button>
+        <button class="filter-pill" data-unit="human">Unit 2: Human</button>
+        <button class="filter-pill" data-unit="global">Unit 3: Global Issues</button>
+      </div>
+      <div class="search-actions">
+        <input type="search" id="guide-search" class="search-input" placeholder="Search topics, case studies, processes..." aria-label="Search study guide">
+        <button class="btn-secondary" id="expand-all-btn">Expand All</button>
+        <button class="btn-secondary" id="collapse-all-btn">Collapse All</button>
+      </div>
+    </div>
+
+    <!-- Section: Course & Exam Breakdown -->
+    <article class="guide-section open" data-unit="exam">
+      <button class="section-header" aria-expanded="true">
+        <div class="section-title-wrap">
+          <span class="unit-badge navy">Course Structure</span>
+          <h2>1. Exam Blueprint &amp; SQA Command Words</h2>
+        </div>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="section-body">
+        <p>The SQA National 5 Geography qualification is graded out of <strong>100 marks</strong>: a single Question Paper worth <strong>80 marks (2 hours 20 minutes)</strong> and an Assignment worth <strong>20 marks (1-hour controlled write-up</strong> using two sides of A4 processed fieldwork/research data).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 28%;">Component / Section</th>
+                <th style="width: 14%;">Weighting</th>
+                <th style="width: 58%;">Mandatory &amp; Optional Content</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Section 1: Physical Environments</strong></td>
+                <td>30% (30 marks)</td>
+                <td>Weather (mandatory) + <strong>any two</strong> of the four landscape types (Glaciated Upland, Coastal Landscapes, Upland Limestone, Rivers &amp; Valleys) + OS Map interpretation.</td>
+              </tr>
+              <tr>
+                <td><strong>Section 2: Human Environments</strong></td>
+                <td>30% (30 marks)</td>
+                <td>All three topics mandatory: Contrasts in Development &amp; Population, Urban Landscapes (Developed &amp; Developing), and Rural Landscapes (Developed &amp; Developing).</td>
+              </tr>
+              <tr>
+                <td><strong>Section 3: Global Issues</strong></td>
+                <td>20% (20 marks)</td>
+                <td>Answer questions on <strong>any two</strong> of the six global issues (10 marks each): Climate Change, Environmental Hazards, Health, Natural Regions, Trade &amp; Globalisation, or Tourism.</td>
+              </tr>
+              <tr>
+                <td><strong>Assignment</strong></td>
+                <td>20% (20 marks)</td>
+                <td>Investigation assessing gathering techniques, data processing methods, analysis of findings, and conclusions.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout exam-tip">
+          <strong class="callout-label">SQA Mark-Winning Habits &amp; Command Words</strong>
+          <ul>
+            <li><strong>"Describe..."</strong> — State <em>what</em> you see (trends, highs/lows, figures from a graph/map, grid references). Never explain <em>why</em> in a pure describe question.</li>
+            <li><strong>"Explain..."</strong> — Give <em>reasons why</em> or <em>how</em> something happens. Use linking phrases like <em>"This means that..."</em>, <em>"As a result..."</em>, and <em>"Leading to..."</em> — each developed point earns <strong>1 mark</strong>.</li>
+            <li><strong>Formation Questions (4–6 marks):</strong> Always include <strong>annotated diagrams</strong> alongside named erosional/depositional processes (<em>abrasion, plucking, hydraulic action, carbonation, longshore drift</em>). Clear, well-labelled diagrams can earn up to full marks, while answers without diagrams are capped (typically at 3 marks).</li>
+            <li><strong>OS Map Evidence:</strong> Quote <strong>6-figure grid references</strong> and <strong>named map features</strong> (e.g., <em>"the Youth Hostel at 423187"</em> or <em>"steep slopes shown by closely spaced contours"</em>).</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Section: Unit 1 Weather & OS Maps -->
+    <article class="guide-section open" data-unit="physical">
+      <button class="section-header" aria-expanded="true">
+        <div class="section-title-wrap">
+          <span class="unit-badge">Unit 1 · Physical (Mandatory)</span>
+          <h2>2. UK Weather Systems &amp; Ordnance Survey Map Skills</h2>
+        </div>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="section-body">
+        <h3>Factors Affecting UK Weather</h3>
+        <ul>
+          <li><strong>Latitude:</strong> Solar radiation hits southern Britain at a steeper angle and passes through less atmosphere than in northern Scotland, making the south warmer.</li>
+          <li><strong>Relief (Altitude):</strong> Temperatures drop by roughly <strong>1°C per 100 m</strong> ascent. Moist air forced over western mountains cools, condenses, and produces heavy <em>relief rainfall</em>, leaving eastern areas in a drier <em>rain shadow</em>.</li>
+          <li><strong>Aspect:</strong> South-facing slopes receive more direct sunlight and warmth than shaded north-facing slopes.</li>
+          <li><strong>Distance from the Sea:</strong> Water heats up and cools down more slowly than land, giving coastal areas milder winters and cooler summers than inland regions.</li>
+        </ul>
+
+        <h3>Five UK Air Masses</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%;">Air Mass</th>
+                <th style="width: 30%;">Source Region &amp; Track</th>
+                <th style="width: 46%;">Typical UK Weather Brought</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tropical Maritime (Tm)</strong></td>
+                <td>Atlantic Ocean (Azores), SW wind</td>
+                <td>Warm, moist air; overcast skies, low cloud, drizzle, and mild temperatures year-round.</td>
+              </tr>
+              <tr>
+                <td><strong>Tropical Continental (Tc)</strong></td>
+                <td>North Africa / S. Europe, SE wind</td>
+                <td>Hot, dry air in summer; heatwaves, clear skies, and occasional convectional thunderstorms.</td>
+              </tr>
+              <tr>
+                <td><strong>Polar Maritime (Pm)</strong></td>
+                <td>Greenland / Arctic Sea over Atlantic, NW wind</td>
+                <td>Cool, moist, unstable air; bright sunny intervals mixed with heavy showers and winter hill snow.</td>
+              </tr>
+              <tr>
+                <td><strong>Polar Continental (Pc)</strong></td>
+                <td>Siberia / Eastern Europe, E wind</td>
+                <td>Cold, dry air; severe frosts and snow showers over eastern Britain in winter; warm and dry in summer.</td>
+              </tr>
+              <tr>
+                <td><strong>Arctic Maritime (Am)</strong></td>
+                <td>Arctic Ocean directly south, N wind</td>
+                <td>Very cold, wet air; heavy snow, hail, and strong northerly gales, especially in northern Scotland.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Anticyclones vs. Depressions &amp; Synoptic Charts</h3>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Anticyclones (High Pressure)</h4>
+            <p>Air sinks, warms, and prevents cloud condensation, leaving clear skies and light winds blowing <strong>clockwise</strong> around widely spaced isobars.</p>
+            <ul>
+              <li><strong>Summer:</strong> Hot, dry, sunny days (no clouds to block sun), cool nights, afternoon heat haze.</li>
+              <li><strong>Winter:</strong> Rapid overnight heat loss under clear skies causes severe air frost, freezing valley fog, and crisp cold days.</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>Depressions (Low Pressure)</h4>
+            <p>Warm Tm air meets cold Pm air along the Polar Front, rising and spiralling <strong>anticlockwise</strong> around tightly packed isobars (strong winds):</p>
+            <ul>
+              <li><strong>Warm Front (red semicircles):</strong> High cirrus thickens to nimbostratus; prolonged steady rain; temperatures rise afterward.</li>
+              <li><strong>Warm Sector:</strong> Mild SW winds, higher temperatures, overcast/drizzle.</li>
+              <li><strong>Cold Front (blue triangles):</strong> Undercuts warm air rapidly; cumulonimbus clouds, heavy downpours/hail, winds veer NW, sharp temperature drop.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Ordnance Survey (OS) Map Skills</h3>
+        <ul>
+          <li><strong>6-Figure Grid References:</strong> Read <em>eastings</em> (along the bottom) first, then <em>northings</em> (up the side), dividing each grid square into tenths (e.g., 423187).</li>
+          <li><strong>Scale Conversions:</strong> On a <strong>1:50,000</strong> Landranger map, <strong>2 cm = 1 km</strong> (1 cm = 500 m). On a <strong>1:25,000</strong> Explorer map, <strong>4 cm = 1 km</strong> (1 cm = 250 m).</li>
+          <li><strong>Contour Patterns:</strong> Closely spaced contours = steep slopes; widely spaced contours = gentle slopes; <strong>V-shape pointing uphill</strong> = river valley; <strong>V-shape pointing downhill</strong> = spur/ridge.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Section: Unit 1 Landscape Options -->
+    <article class="guide-section" data-unit="physical">
+      <button class="section-header" aria-expanded="false">
+        <div class="section-title-wrap">
+          <span class="unit-badge">Unit 1 · Physical (Choose 2)</span>
+          <h2>3. Landscape Types: Glaciation, Coasts, Limestone &amp; Rivers</h2>
+        </div>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="section-body">
+        <h3>Option A: Glaciated Upland (Case Study: Loch Lomond &amp; The Trossachs)</h3>
+        <ul>
+          <li><strong>Processes:</strong> <em>Freeze-thaw weathering</em> (water freezes in rock cracks above the ice, expands by ~9%, and shatters rock into scree); <em>Plucking</em> (meltwater freezes onto backwall/floor rock and tears loose blocks away as the glacier moves); <em>Abrasion</em> (angular rocks frozen into the base of the glacier scour and polish bedrock like sandpaper).</li>
+          <li><strong>Corrie, Arête &amp; Pyramidal Peak:</strong> Snow compacts into glacial ice in a north-facing hollow. <em>Rotational slip</em> deepens the hollow via plucking and abrasion, forming a steep backwall and a raised rock lip that traps a <strong>corrie loch (tarn)</strong> after melting (e.g., Red Tarn). Two corries eroding back-to-back form a sharp knife-edge ridge (<strong>arête</strong>, e.g., Striding Edge); three or more create a jagged <strong>pyramidal peak</strong>.</li>
+          <li><strong>U-Shaped Valley, Truncated Spurs &amp; Ribbon Lake:</strong> A valley glacier bulldozes straight through former interlocking spurs, leaving steep cliff-like valley sides (<strong>truncated spurs</strong>) and a wide flat floor. Over-deepening in softer rock bands forms a long narrow <strong>ribbon lake</strong> (e.g., Loch Lomond), while smaller tributary glaciers leave <strong>hanging valleys</strong> with waterfalls.</li>
+          <li><strong>Land Uses, Conflicts &amp; Solutions:</strong> Hill sheep farming (steep slopes/thin acidic soils), conifer forestry, HEP stations (steep relief, high rainfall, impermeable rock, e.g., Sloy HEP), and tourism. Conflicts include footpath erosion, litter, traffic congestion, and wash from speedboats eroding loch banks. Managed via National Park ranger patrols, speed limits and zoning on Loch Lomond, stone-pitched paths, and park-and-ride schemes.</li>
+        </ul>
+
+        <h3>Option B: Coastal Landscapes (Case Study: Dorset Coast)</h3>
+        <ul>
+          <li><strong>Erosional Processes:</strong> <em>Hydraulic action</em> (air compressed inside cliff cracks by breaking waves), <em>abrasion</em> (shingle hurled at cliffs), <em>attrition</em> (pebbles colliding and rounding), and <em>solution</em> (weak acids dissolving chalk/limestone).</li>
+          <li><strong>Headlands, Bays, Caves, Arches, Stacks &amp; Stumps:</strong> On discordant coastlines, soft clay erodes rapidly into sheltered <strong>bays</strong> with beaches, leaving resistant chalk/limestone jutting out as <strong>headlands</strong>. Waves widen faults in a headland into a <strong>cave</strong>, cut through to form an <strong>arch</strong> (e.g., Durdle Door), and roof collapse leaves an isolated <strong>stack</strong> (e.g., Old Harry), later worn down to a <strong>stump</strong>.</li>
+          <li><strong>Longshore Drift, Spits &amp; Bars:</strong> Prevailing winds drive waves up the beach at an angle (<em>swash</em>) and gravity pulls water straight back (<em>backwash</em>), transporting sediment along the shore. Where the coastline bends at a river estuary, sediment builds out into deeper water as a <strong>spit</strong>, curved at the tip by secondary winds (e.g., Spurn Head) with salt marshes behind. A spit growing right across a bay forms a <strong>bar</strong>, trapping a lagoon.</li>
+          <li><strong>Conflicts &amp; Management:</strong> Cliff-path erosion, litter, and traffic bottlenecks at Lulworth Cove managed via stone-pitched paths, designated car parks, wooden groynes trapping beach sand, and sea walls/gabions protecting coastal settlements.</li>
+        </ul>
+
+        <h3>Option C: Upland Limestone (Case Study: Yorkshire Dales)</h3>
+        <ul>
+          <li><strong>Carbonation:</strong> Carboniferous limestone is permeable (water passes through vertical <em>joints</em> and horizontal <em>bedding planes</em>) and dissolves when rainwater absorbs atmospheric CO<sub>2</sub> to form weak carbonic acid, reacting with calcium carbonate.</li>
+          <li><strong>Surface &amp; Underground Features:</strong> Glaciers scraped away topsoil, exposing flat slabs; rainwater dissolved vertical joints into deep grooves (<strong>grykes</strong>) separating rectangular blocks (<strong>clints</strong>) to form a <strong>limestone pavement</strong> (e.g., Malham Cove). Streams vanish underground down widened joints called <strong>swallow holes</strong> (e.g., Gaping Gill), hollowing out vast <strong>caverns</strong>. Dripping mineral-rich water evaporates to leave icicle-like <strong>stalactites</strong> on cavern roofs, stubby <strong>stalagmites</strong> on floors, and <strong>pillars</strong> where they meet.</li>
+        </ul>
+
+        <h3>Option D: Rivers &amp; Their Valleys (Case Study: River Tees)</h3>
+        <ul>
+          <li><strong>Upper Course (V-Shaped Valley &amp; Waterfall):</strong> Vertical erosion dominates. Hydraulic action and abrasion deepen the channel while freeze-thaw and soil creep wear back valley sides into a steep <strong>V-shaped valley</strong> with winding <strong>interlocking spurs</strong>. Where hard rock overlies soft rock, differential erosion undercuts the soft layer, creating an overhang that collapses repeatedly; the waterfall retreats upstream, leaving a steep-sided <strong>gorge</strong> (e.g., High Force).</li>
+          <li><strong>Middle &amp; Lower Course (Meanders, Ox-Bow Lakes &amp; Floodplains):</strong> Lateral erosion widens the valley. The fastest current (<em>thalweg</em>) swings toward the deeper outside bend, reducing friction and eroding a <strong>river cliff</strong>, while slower shallow water on the inside bend deposits sediment as a <strong>point bar (slip-off slope)</strong>. Continued erosion narrows the meander neck until a flood cuts straight through and deposition seals off the abandoned loop to form an <strong>ox-bow lake</strong>. Repeated flooding deposits fertile alluvium across flat <strong>floodplains</strong> and builds raised embankments (<strong>levees</strong>).</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Section: Unit 2 Human Environments -->
+    <article class="guide-section" data-unit="human">
+      <button class="section-header" aria-expanded="false">
+        <div class="section-title-wrap">
+          <span class="unit-badge navy">Unit 2 · Human (Mandatory)</span>
+          <h2>4. Population, Development, Urban &amp; Rural Landscapes</h2>
+        </div>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="section-body">
+        <h3>4.1 Contrasts in Development &amp; Population</h3>
+        <ul>
+          <li><strong>Development Indicators &amp; HDI:</strong> <em>Economic</em> indicators (GNI per capita, energy use) measure wealth but can mask inequality. <em>Social</em> indicators include life expectancy, literacy rate, infant mortality, and people per doctor. The <strong>Human Development Index (HDI)</strong> combines GNI per capita, life expectancy, and years of schooling into a score from 0 to 1, giving a fuller measure of quality of life.</li>
+          <li><strong>Population Distribution:</strong> Dense populations cluster in temperate climates, flat fertile river valleys, accessible ports, and industrial corridors with strong transport and jobs (e.g., Scotland's Central Belt, Ganges Valley). Sparse populations occur in steep mountainous terrain, cold/arid extremes, dense rainforest, and isolated areas with poor soils and few jobs (e.g., Scottish Highlands).</li>
+          <li><strong>Demographic Transition Model (DTM) &amp; Population Change:</strong>
+            <ul>
+              <li><em>Stage 1:</em> High fluctuating birth and death rates (remote tribes).</li>
+              <li><em>Stage 2:</em> Death rates fall rapidly due to clean water, sanitation, and basic healthcare while birth rates stay high, causing rapid natural population growth.</li>
+              <li><em>Stage 3:</em> Birth rates fall due to female education/careers, contraception, lower infant mortality, and rising costs of raising children.</li>
+              <li><em>Stage 4 &amp; 5:</em> Low birth and death rates (Stage 4, e.g., UK) leading to an <strong>ageing population</strong>, or birth rates dropping below death rates (Stage 5, e.g., Japan).</li>
+            </ul>
+          </li>
+          <li><strong>Managing Demographic Challenges:</strong> Rapid growth in developing countries strains schools, hospitals, and housing (managed via family planning, female education, and healthcare). Ageing populations in developed countries shrink the working-age tax base while raising pension and NHS costs (managed by raising the retirement age, promoting private pensions, and attracting skilled immigrants).</li>
+        </ul>
+
+        <h3>4.2 Urban Landscapes: Developed vs. Developing Cities</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%;">Urban Zone / Focus</th>
+                <th style="width: 38%;">Key Characteristics</th>
+                <th style="width: 38%;">Recent Changes &amp; Case Study Detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CBD (Central Business District)</strong></td>
+                <td>Highest land values, multi-storey offices/shops, grid street pattern, converging rail/bus hubs, low resident population.</td>
+                <td><em>Edinburgh / Glasgow:</em> Pedestrianisation (Buchanan Street), indoor malls (St James Quarter), CCTV, and bus gates to cut congestion.</td>
+              </tr>
+              <tr>
+                <td><strong>Inner City</strong></td>
+                <td>19th-century tenements/terraces, former factories/docks near rivers/canals, brownfield sites, little green space.</td>
+                <td><em>Glasgow Clyde Waterfront / Leith:</em> Derelict docks regenerated into modern flats, offices, leisure venues (SEC/Hydro), and walkways.</td>
+              </tr>
+              <tr>
+                <td><strong>Suburbs &amp; Rural-Urban Fringe</strong></td>
+                <td>Semi-detached/detached housing with gardens; cheaper greenfield land on city edge near ring roads/motorways.</td>
+                <td>Greenbelt laws curb urban sprawl; edge-of-town retail parks (Fort Kinnaird, Braehead) and business parks offer free parking and space.</td>
+              </tr>
+              <tr>
+                <td><strong>Developing City Squatter Settlements</strong></td>
+                <td><em>Case Study: Rio de Janeiro (Rocinha favela).</em> Steep hillsides; self-built scrap materials, open sewers, poor water/electricity, high crime.</td>
+                <td><em>Favela-Bairro Self-Help Schemes:</em> Legal land tenure, cheap bricks/cement, paved roads, sewage pipes, street lighting, and Pacifying Police Units (UPPs).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4.3 Rural Landscapes: Farming Changes</h3>
+        <ul>
+          <li><strong>Developed Farming Changes (UK/Scotland):</strong> <em>Farm diversification</em> (holiday cottages, farm shops, wind turbines, glamping) offsets low crop/livestock prices; <em>precision farming</em> (GPS-guided tractors and soil sensors) applies exact doses of fertiliser/pesticides, cutting waste and river runoff; <em>organic farming</em> avoids synthetic chemicals for premium prices; <em>government policies</em> fund tree planting, hedgerow conservation, and habitat protection.</li>
+          <li><strong>Developing Farming Changes (India / Brazil):</strong> The <em>Green Revolution</em> introduced High-Yielding Variety (HYV) seeds, irrigation, and chemical fertilisers—boosting food supply, though expensive inputs pushed poorer farmers into debt and runoff polluted rivers. <em>GM crops</em> improve pest/drought resistance, while <em>biofuels</em> (sugar cane ethanol in Brazil) create rural jobs and cut oil imports, though risking rainforest clearance and higher food prices.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Section: Unit 3 Global Issues -->
+    <article class="guide-section" data-unit="global">
+      <button class="section-header" aria-expanded="false">
+        <div class="section-title-wrap">
+          <span class="unit-badge amber">Unit 3 · Global Issues (Choose 2)</span>
+          <h2>5. All Six Global Issues: Causes, Impacts &amp; Management</h2>
+        </div>
+        <span class="chevron">▼</span>
+      </button>
+      <div class="section-body">
+        <h3>5.1 Climate Change</h3>
+        <ul>
+          <li><strong>Physical Causes:</strong> Major <em>volcanic eruptions</em> eject sulphur dioxide and ash into the stratosphere, forming aerosols that reflect incoming solar radiation for short-term cooling; <em>sunspot cycles</em> alter solar output; <em>Milankovitch cycles</em> change Earth's orbit and axial tilt over millennia.</li>
+          <li><strong>Human Causes:</strong> Burning fossil fuels (coal, oil, gas), deforestation (fewer trees absorb CO<sub>2</sub> while burning releases stored carbon), and intensive cattle/rice farming (methane).</li>
+          <li><strong>Effects &amp; Management:</strong> Sea-level rise floods low-lying deltas (Bangladesh) and erodes coastlines; extreme droughts, storms, and heatwaves cut crop yields and bleach coral reefs. Managed internationally (<em>Paris Agreement</em>), nationally (UK offshore wind/solar investment, EV subsidies, insulation grants), and locally (public transport, recycling, smart meters).</li>
+        </ul>
+
+        <h3>5.2 Environmental Hazards (Earthquakes, Volcanoes &amp; Tropical Storms)</h3>
+        <ul>
+          <li><strong>Causes:</strong> Mantle convection moves tectonic plates. At <em>destructive margins</em> (Pacific Ring of Fire), dense oceanic crust subducts beneath continental crust, melting to trigger explosive volcanoes and earthquakes; at <em>conservative margins</em> (San Andreas Fault), locked plates snap to cause earthquakes. <em>Tropical storms</em> form over oceans above 27°C between 5° and 20° latitude, spun by the Coriolis force.</li>
+          <li><strong>Case Study Comparison — Haiti (2010, Developing) vs. Japan (2011, Developed):</strong> In Haiti (magnitude 7.0), unreinforced concrete homes collapsed, killing 220,000+ people, destroying ports/hospitals, and rupturing water/sewage pipes to trigger cholera outbreaks; recovery relied on foreign aid. In Japan (magnitude 9.0 + tsunami), aseismic skyscrapers swayed safely and early-warning apps halted bullet trains, though the 15 m tsunami still killed ~18,500 people and damaged Fukushima nuclear plant; well-funded emergency services led rapid recovery.</li>
+        </ul>
+
+        <h3>5.3 Health</h3>
+        <ul>
+          <li><strong>Malaria (Developing):</strong> Transmitted by female <em>Anopheles</em> mosquitoes breeding in warm (16°C+), wet stagnant water. Causes fever, anaemia, and child deaths, reducing school attendance and farm labour. Controlled via insecticide-treated bed nets, draining stagnant water, larvicides, antimalarial drugs, and the RTS,S vaccine.</li>
+          <li><strong>HIV/AIDS (Sub-Saharan Africa):</strong> Spread via unprotected sex, contaminated needles, and mother-to-child transmission; depletes the working-age population and creates orphans. Managed through free condoms, education, testing, and antiretroviral therapy (ART).</li>
+          <li><strong>Heart Disease / CVD (Developed — UK):</strong> Linked to diets high in saturated fat/salt, smoking, inactivity, stress, and ageing. Managed via NHS stents/bypasses, statins, public smoking bans, sugar taxes, and fitness campaigns.</li>
+        </ul>
+
+        <h3>5.4 Natural Regions (Tundra &amp; Equatorial Rainforest)</h3>
+        <ul>
+          <li><strong>Tundra (Alaska / Siberia):</strong> Sub-zero winters, short summers, low precipitation, and permanently frozen subsoil (<em>permafrost</em>). Oil extraction (Trans-Alaska Pipeline) and tourism thaw permafrost, causing buildings/roads to subside and risking oil spills. Managed via elevated insulated pipelines, gravel building pads, and wildlife reserves.</li>
+          <li><strong>Tropical Rainforest (Amazon Basin):</strong> Hot (27°C) and wet (2,000+ mm/year) all year. Deforestation for cattle ranching, soya, logging, mining, and HEP dams causes soil erosion, biodiversity loss, indigenous displacement, and CO<sub>2</sub> emissions. Managed via selective logging, afforestation, debt-for-nature swaps, national parks, and eco-tourism.</li>
+        </ul>
+
+        <h3>5.5 Trade &amp; Globalisation</h3>
+        <p>Developed nations export high-value manufactured goods and services, while developing countries often depend on low-value primary commodities (coffee, cocoa, minerals) subject to sharp price swings and trade bloc tariffs on processed goods. <strong>Solutions:</strong> <em>Fairtrade</em> guarantees a fair minimum price covering sustainable production costs plus a social premium for local schools, clinics, and clean water; debt relief and economic diversification raise export earnings.</p>
+
+        <h3>5.6 Tourism</h3>
+        <ul>
+          <li><strong>Mass Tourism (Benidorm / Ibiza, Spain):</strong> Driven by cheap package flights and Mediterranean sunshine. Creates hotel/restaurant jobs and funds infrastructure, but causes seasonal unemployment, sea/beach pollution, water shortages, noise, and cultural erosion. Managed via tourist taxes, sewage treatment plants, and Blue Flag beach standards.</li>
+          <li><strong>Eco-Tourism (Costa Rica / Borneo):</strong> Small-scale visitor numbers, locally owned eco-lodges, local guides, and park fees reinvested directly into rainforest conservation and community welfare.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== PANEL 2: INTERACTIVE FLASHCARDS ==================== -->
+  <section id="panel-flashcards" class="view-panel">
+    <div class="flashcard-shell">
+      <div class="fc-toolbar">
+        <div class="fc-stats">
+          Card <span id="fc-index">1</span> of <span id="fc-total">18</span>
+          <span class="mastered-pill">Mastered: <span id="fc-mastered-count">0</span></span>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn-secondary" id="fc-shuffle-btn">🔀 Shuffle</button>
+          <button class="btn-secondary" id="fc-reset-btn">↺ Reset Progress</button>
+        </div>
+      </div>
+
+      <div class="flashcard-stage">
+        <div class="flashcard" id="flashcard-el" tabindex="0" role="button" aria-label="Flip flashcard">
+          <div class="fc-face front">
+            <div class="fc-meta">
+              <span id="fc-unit-front">Unit 1 · Physical</span>
+              <span id="fc-status-front">Unmastered</span>
+            </div>
+            <div class="fc-content">
+              <p class="fc-front-text" id="fc-front-text">Loading...</p>
+              <div class="fc-hint" id="fc-hint-text">Hint: ...</div>
+            </div>
+            <div class="fc-footer-tip">Click card or press Spacebar to flip</div>
+          </div>
+
+          <div class="fc-face back">
+            <div class="fc-meta">
+              <span id="fc-unit-back">Definition / Key Process</span>
+              <span>SQA Nat 5</span>
+            </div>
+            <div class="fc-content">
+              <p class="fc-back-text" id="fc-back-text">Loading...</p>
+            </div>
+            <div class="fc-footer-tip">Click card to flip back</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-controls">
+        <button class="btn-secondary" id="fc-prev-btn">← Previous</button>
+        <button class="btn-teal" id="fc-master-btn">✓ Mark as Mastered</button>
+        <button class="btn-primary" id="fc-next-btn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PANEL 3: PRACTICE QUIZ ==================== -->
+  <section id="panel-quiz" class="view-panel">
+    <div class="quiz-shell" id="quiz-container">
+      <div class="quiz-header">
+        <div>
+          <span class="unit-badge" id="quiz-topic-badge">Unit 1 · Physical</span>
+          <strong style="margin-left: 8px; color: var(--navy);">Question <span id="quiz-q-num">1</span> of <span id="quiz-q-total">15</span></strong>
+        </div>
+        <div style="font-weight: 700; color: var(--teal);">Score: <span id="quiz-score">0</span></div>
+      </div>
+
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+      </div>
+
+      <div id="quiz-active-area">
+        <p class="quiz-question" id="quiz-question-text">Loading question...</p>
+        <div class="quiz-options" id="quiz-options-list"></div>
+        <div class="quiz-rationale" id="quiz-rationale-box"></div>
+        <div class="quiz-footer">
+          <span style="font-size: 0.88rem; color: var(--text-muted);" id="quiz-prompt-hint">Select an answer to see the SQA marking rationale.</span>
+          <button class="btn-primary" id="quiz-next-btn" style="display: none;">Next Question →</button>
+        </div>
+      </div>
+
+      <div id="quiz-results-area" style="display: none; text-align: center; padding: 16px 0;">
+        <h2 style="color: var(--navy); margin-top: 0;">Quiz Complete!</h2>
+        <p style="font-size: 1.4rem; font-weight: 800; color: var(--teal);" id="quiz-final-score">You scored 0 / 15</p>
+        <p id="quiz-final-feedback" style="max-width: 560px; margin: 12px auto 22px auto; color: var(--text-muted);"></p>
+        <button class="btn-primary" id="quiz-restart-btn">Restart Practice Quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PANEL 4: OS SCALE CALCULATOR ==================== -->
+  <section id="panel-calculator" class="view-panel">
+    <div class="calc-shell">
+      <span class="unit-badge">Unit 1 · OS Map Skills Tool</span>
+      <h2 style="color: var(--navy); margin: 8px 0 6px 0;">Ordnance Survey Map Scale Calculator</h2>
+      <p style="color: var(--text-muted); margin-top: 0;">Enter the distance measured on your OS map in centimetres to convert it into real-world kilometres and metres.</p>
+
+      <div class="calc-grid">
+        <div class="form-group">
+          <label for="map-scale-select">OS Map Scale</label>
+          <select id="map-scale-select">
+            <option value="50000">1:50,000 (Landranger — 2 cm = 1 km)</option>
+            <option value="25000">1:25,000 (Explorer — 4 cm = 1 km)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="map-cm-input">Measured Map Distance (cm)</label>
+          <input type="number" id="map-cm-input" min="0" step="0.1" value="6.4" placeholder="e.g. 6.4">
+        </div>
+      </div>
+
+      <div class="calc-result-box">
+        <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; color: var(--teal);">Actual Ground Distance</div>
+        <div class="calc-result-main" id="calc-km-output">3.20 km (3,200 m)</div>
+        <div class="calc-result-sub" id="calc-formula-output">Formula: 6.4 cm ÷ 2 = 3.20 km</div>
+      </div>
+
+      <div class="callout" style="margin-top: 20px;">
+        <strong class="callout-label">SQA Exam Technique for Curved Distances</strong>
+        To measure a winding river, footpath, or B-road on an OS map: place the straight edge of a piece of paper at the starting point, mark it with a pencil, pivot the paper along each bend marking straight segments as you go, and lay the total length against the map's linear scale bar or convert using the rule above.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // ==================== 1. TAB NAVIGATION ====================
+  const modeTabs = document.querySelectorAll('.mode-tab');
+  const viewPanels = document.querySelectorAll('.view-panel');
+
+  modeTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      modeTabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      viewPanels.forEach(p => p.classList.remove('active'));
+
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      document.getElementById(tab.dataset.target).classList.add('active');
+    });
+  });
+
+  // ==================== 2. STUDY GUIDE ACCORDIONS, FILTER & SEARCH ====================
+  const guideSections = document.querySelectorAll('.guide-section');
+  const filterPills = document.querySelectorAll('.filter-pill');
+  const searchInput = document.getElementById('guide-search');
+
+  guideSections.forEach(sec => {
+    const header = sec.querySelector('.section-header');
+    header.addEventListener('click', () => {
+      const isOpen = sec.classList.toggle('open');
+      header.setAttribute('aria-expanded', isOpen);
+    });
+  });
+
+  document.getElementById('expand-all-btn').addEventListener('click', () => {
+    guideSections.forEach(sec => {
+      sec.classList.add('open');
+      sec.querySelector('.section-header').setAttribute('aria-expanded', 'true');
+    });
+  });
+
+  document.getElementById('collapse-all-btn').addEventListener('click', () => {
+    guideSections.forEach(sec => {
+      sec.classList.remove('open');
+      sec.querySelector('.section-header').setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  let activeUnit = 'all';
+
+  function applyGuideFilters() {
+    const term = searchInput.value.trim().toLowerCase();
+    guideSections.forEach(sec => {
+      const matchesUnit = activeUnit === 'all' || sec.dataset.unit === activeUnit;
+      const matchesText = term === '' || sec.textContent.toLowerCase().includes(term);
+      if (matchesUnit && matchesText) {
+        sec.classList.remove('hidden');
+        if (term !== '') {
+          sec.classList.add('open');
+          sec.querySelector('.section-header').setAttribute('aria-expanded', 'true');
+        }
+      } else {
+        sec.classList.add('hidden');
+      }
+    });
+  }
+
+  filterPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      filterPills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeUnit = pill.dataset.unit;
+      applyGuideFilters();
+    });
+  });
+
+  searchInput.addEventListener('input', applyGuideFilters);
+
+  // ==================== 3. INTERACTIVE FLASHCARDS ====================
+  const flashcardsData = [
+    { unit: "Unit 1 · Glaciation", front: "Glacial Plucking", hint: "Occurs in contact with ice on the backwall and valley floor.", back: "Meltwater freezes into cracks in the bedrock beneath or behind a glacier, and as the ice moves downhill it tears away loose blocks of rock." },
+    { unit: "Unit 1 · Glaciation", front: "Freeze-Thaw Weathering", hint: "Happens on exposed rock faces above the ice surface.", back: "Water enters cracks in rock above the glacier, freezes and expands by about 9% overnight, and repeatedly fractures the rock into scree." },
+    { unit: "Unit 1 · Glaciation", front: "Pyramidal Peak Formation", hint: "Think of multiple armchair hollows biting into one summit.", back: "Three or more corries erode back-to-back into the same mountain massif through plucking and abrasion, sharpening the central summit into a steep horn." },
+    { unit: "Unit 1 · Rivers", front: "Inside Bend of a Meander (Deposition)", hint: "Shallow water increases bed friction.", back: "The river channel is shallower on the inside bend, creating higher friction that slows the water down and reduces its energy to carry sediment, forming a point bar." },
+    { unit: "Unit 1 · Rivers", front: "Outside Bend of a Meander (Erosion)", hint: "Deep water reduces bed friction.", back: "The fastest current (thalweg) swings toward the deeper outside bank, increasing hydraulic action and abrasion to undercut a river cliff." },
+    { unit: "Unit 1 · Rivers", front: "Ox-Bow Lake Formation", hint: "Happens when a tightly curved meander neck is breached.", back: "Continued lateral erosion narrows the meander neck until a high-discharge flood cuts straight through, and river deposition seals off the abandoned loop." },
+    { unit: "Unit 1 · Coasts", front: "Longshore Drift", hint: "Zig-zag sediment transport building spits.", back: "Waves driven by prevailing winds carry sediment up the beach at an angle (swash) and pull it straight back down under gravity (backwash), moving material along the coast." },
+    { unit: "Unit 1 · Limestone", front: "Carbonation & Limestone Pavements", hint: "Clints are the blocks; grykes are the gaps.", back: "Rainwater absorbs atmospheric CO2 to form weak carbonic acid, dissolving calcium carbonate along vertical joints to widen deep grykes between flat clints." },
+    { unit: "Unit 1 · Weather", front: "Arctic Maritime (Am) Air Mass", hint: "Travels straight south over cold sea from the Arctic.", back: "Originates over the Arctic Ocean; brings very cold temperatures, strong northerly winds, and heavy snow showers to northern Scotland in winter." },
+    { unit: "Unit 1 · Weather", front: "Summer vs. Winter Anticyclone", hint: "Sinking air means clear skies and calm winds.", back: "Summer brings hot, sunny days and occasional heat thunderstorms; winter brings clear skies that allow rapid overnight heat loss, causing severe frost and freezing fog." },
+    { unit: "Unit 1 · OS Maps", front: "1:50,000 vs. 1:25,000 Scale Rule", hint: "Divide cm by 2 for 1:50k, or by 4 for 1:25k.", back: "On 1:50,000 maps, 2 cm = 1 km (1 cm = 500 m). On 1:25,000 maps, 4 cm = 1 km (1 cm = 250 m)." },
+    { unit: "Unit 1 · OS Maps", front: "V-Shaped Contours Pointing Uphill", hint: "Look for a blue stream line inside the V.", back: "Indicates a river valley or stream gully; closely spaced contours along the sides indicate steep valley slopes." },
+    { unit: "Unit 2 · Development", front: "Human Development Index (HDI)", hint: "Scored between 0 and 1.", back: "A composite indicator combining GNI per capita, life expectancy at birth, and expected/mean years of schooling—more reliable than wealth alone." },
+    { unit: "Unit 2 · Population", front: "Stage 2 vs. Stage 3 of the DTM", hint: "Stage 2 = falling deaths; Stage 3 = falling births.", back: "In Stage 2, death rates drop rapidly due to clean water and healthcare while births stay high (rapid growth). In Stage 3, birth rates fall due to female education and contraception." },
+    { unit: "Unit 2 · Urban", front: "Self-Help Schemes (Rio de Janeiro)", hint: "Used in the Favela-Bairro project.", back: "Authorities grant legal land ownership and provide bricks, cement, paved roads, and utilities so residents can upgrade their own shanty-town homes." },
+    { unit: "Unit 2 · Rural", front: "Farm Diversification & Precision Farming", hint: "Modern UK strategies to boost farm sustainability.", back: "Diversification adds non-crop income (holiday cottages, wind turbines, farm shops), while GPS precision farming applies exact fertiliser doses to cut waste and runoff." },
+    { unit: "Unit 3 · Climate Change", front: "How Volcanic Eruptions Cool the Climate", hint: "Acts like a stratospheric sunshade for 1–3 years.", back: "Sulphur dioxide and fine ash ejected into the stratosphere form sulphate aerosols that reflect incoming solar radiation back into space." },
+    { unit: "Unit 3 · Trade", front: "Fairtrade Minimum Price & Social Premium", hint: "Protects small-scale coffee/cocoa farmers.", back: "Guarantees a floor price covering sustainable production costs during market crashes, plus an extra premium invested in community schools, clinics, and clean water." }
+  ];
+
+  let fcOrder = flashcardsData.map((_, i) => i);
+  let fcCurrentPos = 0;
+  let masteredSet = new Set();
+
+  const flashcardEl = document.getElementById('flashcard-el');
+  const fcIndexEl = document.getElementById('fc-index');
+  const fcTotalEl = document.getElementById('fc-total');
+  const fcMasteredCountEl = document.getElementById('fc-mastered-count');
+  const fcUnitFrontEl = document.getElementById('fc-unit-front');
+  const fcStatusFrontEl = document.getElementById('fc-status-front');
+  const fcFrontTextEl = document.getElementById('fc-front-text');
+  const fcHintTextEl = document.getElementById('fc-hint-text');
+  const fcBackTextEl = document.getElementById('fc-back-text');
+  const fcMasterBtn = document.getElementById('fc-master-btn');
+
+  function renderFlashcard() {
+    flashcardEl.classList.remove('flipped');
+    const cardIdx = fcOrder[fcCurrentPos];
+    const card = flashcardsData[cardIdx];
+    const isMastered = masteredSet.has(cardIdx);
+
+    fcIndexEl.textContent = fcCurrentPos + 1;
+    fcTotalEl.textContent = fcOrder.length;
+    fcMasteredCountEl.textContent = masteredSet.size;
+
+    fcUnitFrontEl.textContent = card.unit;
+    fcStatusFrontEl.textContent = isMastered ? "✓ Mastered" : "Needs Review";
+    fcStatusFrontEl.style.color = isMastered ? "var(--green)" : "var(--amber)";
+    fcFrontTextEl.textContent = card.front;
+    fcHintTextEl.textContent = "Hint: " + card.hint;
+    fcBackTextEl.textContent = card.back;
+
+    fcMasterBtn.textContent = isMastered ? "✓ Mastered (Click to Unmark)" : "✓ Mark as Mastered";
+  }
+
+  flashcardEl.addEventListener('click', () => flashcardEl.classList.toggle('flipped'));
+  flashcardEl.addEventListener('keydown', e => {
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      flashcardEl.classList.toggle('flipped');
+    }
+  });
+
+  document.getElementById('fc-prev-btn').addEventListener('click', () => {
+    fcCurrentPos = (fcCurrentPos - 1 + fcOrder.length) % fcOrder.length;
+    renderFlashcard();
+  });
+
+  document.getElementById('fc-next-btn').addEventListener('click', () => {
+    fcCurrentPos = (fcCurrentPos + 1) % fcOrder.length;
+    renderFlashcard();
+  });
+
+  fcMasterBtn.addEventListener('click', () => {
+    const cardIdx = fcOrder[fcCurrentPos];
+    if (masteredSet.has(cardIdx)) {
+      masteredSet.delete(cardIdx);
+    } else {
+      masteredSet.add(cardIdx);
+    }
+    renderFlashcard();
+  });
+
+  document.getElementById('fc-shuffle-btn').addEventListener('click', () => {
+    for (let i = fcOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+    }
+    fcCurrentPos = 0;
+    renderFlashcard();
+  });
+
+  document.getElementById('fc-reset-btn').addEventListener('click', () => {
+    masteredSet.clear();
+    fcOrder = flashcardsData.map((_, i) => i);
+    fcCurrentPos = 0;
+    renderFlashcard();
+  });
+
+  renderFlashcard();
+
+  // ==================== 4. PRACTICE QUIZ ====================
+  const quizQuestions = [
+    {
+      topic: "Unit 1 · Weather",
+      q: "Which UK air mass originates over the Arctic Ocean and brings very cold temperatures with heavy snow showers to northern Scotland in winter?",
+      options: ["Tropical Maritime (Tm)", "Arctic Maritime (Am)", "Polar Continental (Pc)", "Tropical Continental (Tc)"],
+      correct: 1,
+      rationale: "Arctic Maritime (Am) air travels directly south across the Arctic Ocean, picking up moisture and bringing heavy snow and northerly gales to northern Scotland."
+    },
+    {
+      topic: "Unit 1 · Glaciation",
+      q: "During the formation of a corrie, how does glacial plucking steepen the backwall of the hollow?",
+      options: [
+        "Water freezes and expands in crevices above the ice surface, shattering exposed rock.",
+        "Meltwater freezes into cracks in the backwall rock, and as the glacier moves downhill it tears away loose rock blocks.",
+        "Fine rock flour suspended in meltwater streams dissolves the granite bedrock chemically.",
+        "Prevailing winds scour loose scree from the summit ridge into the valley below."
+      ],
+      correct: 1,
+      rationale: "Plucking occurs where ice is in contact with the rock: meltwater freezes onto loose blocks and pulls them out as the glacier moves via rotational slip."
+    },
+    {
+      topic: "Unit 1 · Glaciation",
+      q: "Which combination of conditions creates a pyramidal peak in a glaciated upland landscape?",
+      options: [
+        "Three or more corries erode back-to-back into the same mountain massif, sharpening the central summit.",
+        "Two adjacent glaciers truncate interlocking spurs along a straight U-shaped valley.",
+        "A tributary glacier joins a main valley glacier at a discordant rock boundary.",
+        "Meltwater deposits terminal moraine in a crescent across a valley floor."
+      ],
+      correct: 0,
+      rationale: "When three or more corries erode back-to-back into a single mountain peak, their steep headwalls meet to form a jagged pyramidal peak (horn)."
+    },
+    {
+      topic: "Unit 1 · Rivers",
+      q: "Why does deposition occur on the inside bend of a river meander?",
+      options: [
+        "Centrifugal force pushes the fastest current toward the inside bank.",
+        "Water flows more slowly in the shallower channel on the inside bend, reducing its energy to carry sediment.",
+        "Vegetation roots trap boulders exclusively on the outer cliff bank.",
+        "The river gradient steepens sharply on the inside of every bend."
+      ],
+      correct: 1,
+      rationale: "Shallow water on the inside bend creates higher friction, slowing the current so it loses energy and deposits sand and shingle as a point bar."
+    },
+    {
+      topic: "Unit 1 · OS Map Skills",
+      q: "On a 1:25,000 Ordnance Survey map, a coastal footpath measures 9.2 cm between two car parks. What is the real-world distance?",
+      options: ["4.6 km", "2.3 km", "9.2 km", "1.84 km"],
+      correct: 1,
+      rationale: "At 1:25,000 scale, 4 cm equals 1 km (1 cm = 250 m). Dividing 9.2 cm by 4 gives 2.3 km."
+    },
+    {
+      topic: "Unit 1 · OS Map Skills",
+      q: "What does a series of closely spaced contour lines arranged in a V-shape pointing uphill indicate on an OS map?",
+      options: [
+        "A flat coastal floodplain",
+        "A broad plateau with gentle slopes",
+        "A steep-sided river valley or stream gully",
+        "A projecting hill spur"
+      ],
+      correct: 2,
+      rationale: "Contours pointing uphill in a V-shape indicate a river valley (with a stream flowing down the centre), and close spacing shows steep sides."
+    },
+    {
+      topic: "Unit 1 · Weather",
+      q: "Which weather conditions are most typical across Scotland during a summer anticyclone?",
+      options: [
+        "Dense freezing valley fog, severe overnight air frost, and sub-zero daytime highs",
+        "Clear skies, light winds, high daytime temperatures, and occasional afternoon heat thunderstorms",
+        "Gale-force south-westerly winds and prolonged frontal rain from nimbostratus clouds",
+        "Heavy sleet and hail driven by unstable Arctic Maritime winds"
+      ],
+      correct: 1,
+      rationale: "Sinking high-pressure air in summer prevents cloud formation, giving clear skies, warm sunshine, light winds, and occasional late-afternoon convectional storms."
+    },
+    {
+      topic: "Unit 1 · Limestone",
+      q: "Which process widens vertical joints in an upland limestone pavement to create deep grykes?",
+      options: [
+        "Attrition, where pebbles collide in fast-flowing rivers",
+        "Carbonation, where slightly acidic rainwater dissolves calcium carbonate in the rock",
+        "Hydraulic action from breaking coastal waves",
+        "Rotational slip of valley ice"
+      ],
+      correct: 1,
+      rationale: "Rainwater absorbs CO2 to form weak carbonic acid, which chemically dissolves calcium carbonate along vertical joints via carbonation."
+    },
+    {
+      topic: "Unit 2 · Development",
+      q: "Why is the Human Development Index (HDI) considered a more reliable measure of development than GNI per capita alone?",
+      options: [
+        "HDI measures only total national military and industrial output.",
+        "HDI combines economic wealth with social indicators of health (life expectancy) and education.",
+        "HDI ignores wealth completely and ranks countries solely by population size.",
+        "HDI is calculated using annual rainfall and agricultural crop yields."
+      ],
+      correct: 1,
+      rationale: "HDI combines GNI per capita, life expectancy, and schooling years into one score (0–1), capturing both economic and social well-being."
+    },
+    {
+      topic: "Unit 2 · Population",
+      q: "Which socio-economic factor directly contributes to falling birth rates as a country enters Stage 3 of the Demographic Transition Model?",
+      options: [
+        "High infant mortality rates encouraging larger families",
+        "Increased access to female education, career opportunities, and reliable family planning",
+        "A sudden collapse in clean water and sanitation infrastructure",
+        "Government bans on urban migration"
+      ],
+      correct: 1,
+      rationale: "In Stage 3, improved female education, careers, contraception, and lower infant mortality lead couples to choose smaller families."
+    },
+    {
+      topic: "Unit 2 · Population",
+      q: "What is a major economic consequence of an ageing population in a developed country such as the UK?",
+      options: [
+        "A shrinking working-age tax base must fund rising state pension, healthcare, and social care costs.",
+        "Primary schools become severely overcrowded across rural villages.",
+        "Youth unemployment surges because retirees compete for entry-level apprenticeships.",
+        "Demand for specialist geriatric healthcare declines sharply."
+      ],
+      correct: 0,
+      rationale: "A higher dependency ratio means fewer working taxpayers support growing state pension, NHS, and social care budgets."
+    },
+    {
+      topic: "Unit 2 · Urban",
+      q: "Why have many large retail parks and business estates developed on the rural-urban fringe of British cities?",
+      options: [
+        "Land values are the highest in the entire metropolitan area.",
+        "Land is cheaper and more spacious than in the CBD, with easy access to ring roads and motorways.",
+        "Planning laws forbid retail parks from providing customer car parking.",
+        "All inner-city transport links have been permanently closed."
+      ],
+      correct: 1,
+      rationale: "Greenfield land on the rural-urban fringe is cheaper, offers room for single-storey stores and free parking, and sits beside major ring roads/motorways."
+    },
+    {
+      topic: "Unit 2 · Rural",
+      q: "How have precision farming technologies such as GPS-guided tractors helped UK arable farmers?",
+      options: [
+        "They eliminate the need for any crops to be harvested.",
+        "They apply fertilisers and pesticides accurately to specific soil zones, cutting chemical waste and river runoff.",
+        "They replace all arable land with commercial conifer plantations.",
+        "They guarantee fixed global wheat prices regardless of weather."
+      ],
+      correct: 1,
+      rationale: "GPS guidance and soil mapping prevent overlapping passes, lowering input costs for farmers while reducing excess fertiliser runoff into rivers."
+    },
+    {
+      topic: "Unit 3 · Climate Change",
+      q: "How do major volcanic eruptions contribute to short-term natural climate cooling?",
+      options: [
+        "Lava flows warm ocean currents across the Pacific.",
+        "Sulphur dioxide and ash ejected into the stratosphere reflect incoming solar radiation back into space.",
+        "Volcanic ash absorbs all atmospheric oxygen.",
+        "Eruptions tilt Earth's axis further away from the Sun."
+      ],
+      correct: 1,
+      rationale: "Stratospheric sulphate aerosols act like a reflective shield, bouncing incoming solar radiation back into space and cooling global temperatures for 1–3 years."
+    },
+    {
+      topic: "Unit 3 · Environmental Hazards",
+      q: "Why are rapid-onset earthquakes in developing countries often followed by secondary disease outbreaks such as cholera?",
+      options: [
+        "Seismic waves directly carry bacteria into the upper atmosphere.",
+        "Ruptured water pipes and sewage systems contaminate drinking water while survivors live in overcrowded camps.",
+        "Earthquakes cause immediate sub-zero blizzards across tropical regions.",
+        "Hospitals intentionally close clean water supplies after tremors."
+      ],
+      correct: 1,
+      rationale: "Damaged sanitation and water mains mix sewage with drinking water, spreading waterborne diseases like cholera in crowded emergency camps."
+    }
+  ];
+
+  let qIndex = 0;
+  let qScore = 0;
+  let qAnswered = false;
+
+  const qTopicBadge = document.getElementById('quiz-topic-badge');
+  const qNumEl = document.getElementById('quiz-q-num');
+  const qTotalEl = document.getElementById('quiz-q-total');
+  const qScoreEl = document.getElementById('quiz-score');
+  const qProgressFill = document.getElementById('quiz-progress-fill');
+  const qTextEl = document.getElementById('quiz-question-text');
+  const qOptionsList = document.getElementById('quiz-options-list');
+  const qRationaleBox = document.getElementById('quiz-rationale-box');
+  const qNextBtn = document.getElementById('quiz-next-btn');
+  const qPromptHint = document.getElementById('quiz-prompt-hint');
+  const qActiveArea = document.getElementById('quiz-active-area');
+  const qResultsArea = document.getElementById('quiz-results-area');
+
+  function loadQuizQuestion() {
+    qAnswered = false;
+    const item = quizQuestions[qIndex];
+    qTopicBadge.textContent = item.topic;
+    qNumEl.textContent = qIndex + 1;
+    qTotalEl.textContent = quizQuestions.length;
+    qScoreEl.textContent = qScore;
+    qProgressFill.style.width = ((qIndex / quizQuestions.length) * 100) + '%';
+
+    qTextEl.textContent = item.q;
+    qOptionsList.innerHTML = '';
+    qRationaleBox.className = 'quiz-rationale';
+    qRationaleBox.textContent = '';
+    qNextBtn.style.display = 'none';
+    qPromptHint.style.display = 'inline';
+
+    item.options.forEach((optText, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.textContent = optText;
+      btn.addEventListener('click', () => handleQuizAnswer(idx, btn));
+      qOptionsList.appendChild(btn);
+    });
+  }
+
+  function handleQuizAnswer(selectedIdx, selectedBtn) {
+    if (qAnswered) return;
+    qAnswered = true;
+    const item = quizQuestions[qIndex];
+    const allBtns = qOptionsList.querySelectorAll('.quiz-option');
+
+    allBtns.forEach((b, idx) => {
+      b.disabled = true;
+      if (idx === item.correct) {
+        b.classList.add('correct');
+      }
+    });
+
+    if (selectedIdx === item.correct) {
+      qScore++;
+      qScoreEl.textContent = qScore;
+      qRationaleBox.className = 'quiz-rationale show pass';
+      qRationaleBox.innerHTML = '<strong>✓ Correct!</strong> ' + item.rationale;
+    } else {
+      selectedBtn.classList.add('incorrect');
+      qRationaleBox.className = 'quiz-rationale show fail';
+      qRationaleBox.innerHTML = '<strong>✗ Not quite.</strong> ' + item.rationale;
+    }
+
+    qPromptHint.style.display = 'none';
+    qNextBtn.style.display = 'inline-block';
+    qNextBtn.textContent = (qIndex === quizQuestions.length - 1) ? 'View Final Score →' : 'Next Question →';
+  }
+
+  qNextBtn.addEventListener('click', () => {
+    qIndex++;
+    if (qIndex < quizQuestions.length) {
+      loadQuizQuestion();
+    } else {
+      qProgressFill.style.width = '100%';
+      qActiveArea.style.display = 'none';
+      qResultsArea.style.display = 'block';
+      document.getElementById('quiz-final-score').textContent = `You scored ${qScore} / ${quizQuestions.length} (${Math.round((qScore / quizQuestions.length) * 100)}%)`;
+      const feedbackEl = document.getElementById('quiz-final-feedback');
+      if (qScore >= 13) {
+        feedbackEl.textContent = "Outstanding Grade A performance! Your command of physical processes, human geography case studies, and OS map scales is exam-ready.";
+      } else if (qScore >= 10) {
+        feedbackEl.textContent = "Solid pass! Review any missed rationales in the Study Guide or Flashcards to push your score into the Grade A band.";
+      } else {
+        feedbackEl.textContent = "Good practice run! Use the Study Guide filters and Flashcards to revise glacial/river processes and OS scale rules, then try again.";
+      }
+    }
+  });
+
+  document.getElementById('quiz-restart-btn').addEventListener('click', () => {
+    qIndex = 0;
+    qScore = 0;
+    qResultsArea.style.display = 'none';
+    qActiveArea.style.display = 'block';
+    loadQuizQuestion();
+  });
+
+  loadQuizQuestion();
+
+  // ==================== 5. OS MAP SCALE CALCULATOR ====================
+  const scaleSelect = document.getElementById('map-scale-select');
+  const cmInput = document.getElementById('map-cm-input');
+  const kmOutput = document.getElementById('calc-km-output');
+  const formulaOutput = document.getElementById('calc-formula-output');
+
+  function updateScaleCalc() {
+    const scale = parseInt(scaleSelect.value, 10);
+    const cm = parseFloat(cmInput.value);
+    if (isNaN(cm) || cm < 0) {
+      kmOutput.textContent = "0.00 km (0 m)";
+      formulaOutput.textContent = "Enter a positive map measurement in centimetres.";
+      return;
+    }
+    const divisor = scale === 50000 ? 2 : 4;
+    const km = cm / divisor;
+    const metres = Math.round(km * 1000);
+    kmOutput.textContent = `${km.toFixed(2)} km (${metres.toLocaleString()} m)`;
+    formulaOutput.textContent = `Formula: ${cm} cm ÷ ${divisor} = ${km.toFixed(2)} km`;
+  }
+
+  scaleSelect.addEventListener('change', updateScaleCalc);
+  cmInput.addEventListener('input', updateScaleCalc);
+  updateScaleCalc();
+</script>
+</body>
+</html>
