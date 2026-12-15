@@ -990,7 +990,9 @@
     <section class="poster-section" id="events">
         <div class="container">
             <h2>Upcoming Nights</h2>
-            <img src="events.png?v=3" alt="Events Calendar" class="poster-image" loading="lazy">
+            <p style="color: var(--text-dim); max-width: 640px; margin: -24px auto 34px; font-size: 1.05rem;">
+                First Thursday of every month at <strong style="color: var(--text-main);">Los Hermanos Pícaros</strong>, South Queensferry — bring a record or just come for a listen.
+            </p>
             <div id="event-container">
                 <p>Spinning the decks... loading events.</p>
             </div>
@@ -1184,7 +1186,7 @@
             const playlistContainer = document.getElementById('playlist-container');
 
             try {
-                const response = await fetch('./data.json', { cache: 'no-cache' });
+                const response = await fetch(`./data.json?v=${Date.now()}`, { cache: 'no-store' });
                 if (!response.ok) throw new Error('data.json not found');
                 const data = await response.json();
 
@@ -1196,9 +1198,21 @@
                     .map(e => (e._date && isNaN(e._date)) ? { ...e, _date: null } : e)
                     .sort((a, b) => (a._date || Infinity) - (b._date || Infinity));
 
-                eventContainer.innerHTML = events.length
-                    ? events.map(renderEvent).join('')
-                    : `<div class="night-card"><h3>Next night coming soon</h3><p style="color: var(--text-dim);">Dates are announced in our <a href="#join">Facebook group</a> first — join to hear about the next one.</p></div>`;
+                const INITIAL_EVENT_COUNT = 3;
+                const renderEventsList = (showAll = false) => {
+                    if (!events.length) {
+                        eventContainer.innerHTML = `<div class="night-card"><h3>Next night coming soon</h3><p style="color: var(--text-dim);">Dates are announced in our <a href="#join">Facebook group</a> first — join to hear about the next one.</p></div>`;
+                        return;
+                    }
+                    const visible = showAll ? events : events.slice(0, INITIAL_EVENT_COUNT);
+                    const toggleBtn = events.length > INITIAL_EVENT_COUNT
+                        ? `<div style="margin-top: 24px;"><button type="button" id="toggle-all-events" class="btn btn-map" style="margin:0;">${showAll ? 'Show Fewer Dates' : `View All ${events.length} Upcoming Dates`}</button></div>`
+                        : '';
+                    eventContainer.innerHTML = visible.map(renderEvent).join('') + toggleBtn;
+                    const btn = document.getElementById('toggle-all-events');
+                    if (btn) btn.addEventListener('click', () => renderEventsList(!showAll));
+                };
+                renderEventsList(false);
 
                 playlistContainer.innerHTML = (data.playlists || []).map(pl => `
                     <a href="${esc(pl.url)}" class="btn btn-spotify" target="_blank" rel="noopener">${SPOTIFY_ICON}${esc(pl.name)}</a>
