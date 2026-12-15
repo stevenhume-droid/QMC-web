@@ -1159,11 +1159,17 @@
             const link = event.link
                 ? `<a href="${esc(event.link)}" class="btn btn-map" target="_blank" rel="noopener" style="margin:20px 0 0;">${esc(event.linkText || 'More info')}</a>`
                 : '';
+            const cardStyle = event.isSpecial
+                ? 'box-shadow: 0 0 25px rgba(139, 28, 28, 0.15); border-color: var(--brand-maroon);'
+                : (event.isTentative ? 'border-style: dashed; opacity: 0.92;' : '');
+            const tentativeBadge = event.isTentative
+                ? `<span style="display:inline-block;margin-left:10px;padding:2px 9px;border-radius:999px;font-size:0.75rem;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;background:rgba(139,28,28,0.12);color:var(--brand-maroon);border:1px solid rgba(139,28,28,0.35);vertical-align:middle;">Tentative</span>`
+                : '';
             return `
-                <div class="night-card" style="${event.isSpecial ? 'box-shadow: 0 0 25px rgba(139, 28, 28, 0.15); border-color: var(--brand-maroon);' : ''}">
+                <div class="night-card" style="${cardStyle}">
                     <div class="night-card-content">
                         <div>
-                            <div class="event-meta">${esc(dateText)}${event.endTime ? ` – ${esc(event.endTime)}` : ''}</div>
+                            <div class="event-meta">${esc(dateText)}${event.endTime ? ` – ${esc(event.endTime)}` : ''}${tentativeBadge}</div>
                             <h3>${esc(event.title)}</h3>
                             <p style="font-size: 1.1rem; font-weight: 500; color: var(--text-main);">@ ${esc(event.location)}</p>
                             ${event.tagline ? `<p class="genre-tagline">${esc(event.tagline)}</p>` : ''}
@@ -1198,7 +1204,7 @@
                     .map(e => (e._date && isNaN(e._date)) ? { ...e, _date: null } : e)
                     .sort((a, b) => (a._date || Infinity) - (b._date || Infinity));
 
-                const INITIAL_EVENT_COUNT = 3;
+                const INITIAL_EVENT_COUNT = 2;
                 const renderEventsList = (showAll = false) => {
                     if (!events.length) {
                         eventContainer.innerHTML = `<div class="night-card"><h3>Next night coming soon</h3><p style="color: var(--text-dim);">Dates are announced in our <a href="#join">Facebook group</a> first — join to hear about the next one.</p></div>`;

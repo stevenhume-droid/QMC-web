@@ -1,5 +1,5 @@
 {
-  "_help": "EVENTS: add one block per night. 'start' = YYYY-MM-DDTHH:MM (24h). Past events hide automatically the day after. Optional: tagline, subtext, image, isSpecial, link, linkText, endTime.",
+  "_help": "EVENTS: add one block per night. 'start' = YYYY-MM-DDTHH:MM (24h). Past events hide automatically the day after. Optional: tagline, subtext, image, isSpecial, isTentative, link, linkText, endTime.",
   "events": [
     {
       "start": "2026-11-05T19:00",
@@ -33,90 +33,100 @@
       "title": "QMC Social",
       "location": "Upstairs at Los Hermanos Pícaros",
       "description": "Our regular relaxed meet on the first Thursday of every month. Good company, good chat, and a chance to enjoy the Vinyl Menu. Bring a record along to play for the group!",
-      "subtext": "PS. If you’re into new vinyl hauls, favorite records, and gear talk, this is the night.",
+      "subtext": "Tentative date — check our Facebook group closer to the night for confirmation.",
       "image": "qmcsocial.jpg",
-      "isSpecial": false
+      "isSpecial": false,
+      "isTentative": true
     },
     {
       "start": "2027-04-01T19:00",
       "title": "QMC Social",
       "location": "Upstairs at Los Hermanos Pícaros",
       "description": "Our regular relaxed meet on the first Thursday of every month. Good company, good chat, and a chance to enjoy the Vinyl Menu. Bring a record along to play for the group!",
-      "subtext": "PS. If you’re into new vinyl hauls, favorite records, and gear talk, this is the night.",
+      "subtext": "Tentative date — check our Facebook group closer to the night for confirmation.",
       "image": "qmcsocial.jpg",
-      "isSpecial": false
+      "isSpecial": false,
+      "isTentative": true
     },
     {
       "start": "2027-05-06T19:00",
       "title": "QMC Social",
       "location": "Upstairs at Los Hermanos Pícaros",
       "description": "Our regular relaxed meet on the first Thursday of every month. Good company, good chat, and a chance to enjoy the Vinyl Menu. Bring a record along to play for the group!",
-      "subtext": "PS. If you’re into new vinyl hauls, favorite records, and gear talk, this is the night.",
+      "subtext": "Tentative date — check our Facebook group closer to the night for confirmation.",
       "image": "qmcsocial.jpg",
-      "isSpecial": false
+      "isSpecial": false,
+      "isTentative": true
     },
     {
       "start": "2027-06-03T19:00",
       "title": "QMC Social",
       "location": "Upstairs at Los Hermanos Pícaros",
       "description": "Our regular relaxed meet on the first Thursday of every month. Good company, good chat, and a chance to enjoy the Vinyl Menu. Bring a record along to play for the group!",
-      "subtext": "PS. If you’re into new vinyl hauls, favorite records, and gear talk, this is the night.",
+      "subtext": "Tentative date — check our Facebook group closer to the night for confirmation.",
       "image": "qmcsocial.jpg",
-      "isSpecial": false
+      "isSpecial": false,
+      "isTentative": true
     },
     {
       "start": "2027-07-01T19:00",
       "title": "QMC Social",
       "location": "Upstairs at Los Hermanos Pícaros",
       "description": "Our regular relaxed meet on the first Thursday of every month. Good company, good chat, and a chance to enjoy the Vinyl Menu. Bring a record along to play for the group!",
-      "subtext": "PS. If you’re into new vinyl hauls, favorite records, and gear talk, this is the night.",
+      "subtext": "Tentative date — check our Facebook group closer to the night for confirmation.",
       "image": "qmcsocial.jpg",
-      "isSpecial": false
+      "isSpecial": false,
+      "isTentative": true
     },
     {
       "start": "2027-08-05T19:00",
       "title": "QMC Social",
       "location": "Upstairs at Los Hermanos Pícaros",
       "description": "Our regular relaxed meet on the first Thursday of every month. Good company, good chat, and a chance to enjoy the Vinyl Menu. Bring a record along to play for the group!",
-      "subtext": "PS. If you’re into new vinyl hauls, favorite records, and gear talk, this is the night.",
+      "subtext": "Tentative date — check our Facebook group closer to the night for confirmation.",
       "image": "qmcsocial.jpg",
-      "isSpecial": false
+      "isSpecial": false,
+      "isTentative": true
     },
     {
       "start": "2027-09-02T19:00",
       "title": "QMC Social",
       "location": "Upstairs at Los Hermanos Pícaros",
       "description": "Our regular relaxed meet on the first Thursday of every month. Good company, good chat, and a chance to enjoy the Vinyl Menu. Bring a record along to play for the group!",
-      "subtext": "PS. If you’re into new vinyl hauls, favorite records, and gear talk, this is the night.",
+      "subtext": "Tentative date — check our Facebook group closer to the night for confirmation.",
       "image": "qmcsocial.jpg",
-      "isSpecial": false
+      "isSpecial": false,
+      "isTentative": true
     },
     {
       "start": "2027-10-07T19:00",
       "title": "QMC Social",
       "location": "Upstairs at Los Hermanos Pícaros",
       "description": "Our regular relaxed meet on the first Thursday of every month. Good company, good chat, and a chance to enjoy the Vinyl Menu. Bring a record along to play for the group!",
-      "subtext": "PS. If you’re into new vinyl hauls, favorite records, and gear talk, this is the night.",
+      "subtext": "Tentative date — check our Facebook group closer to the night for confirmation.",
       "image": "qmcsocial.jpg",
-      "isSpecial": false
+      "isSpecial": false,
+      "isTentative": true
     },
     {
       "start": "2027-11-04T19:00",
       "title": "QMC Social",
       "location": "Upstairs at Los Hermanos Pícaros",
       "description": "Our regular relaxed meet on the first Thursday of every month. Good company, good chat, and a chance to enjoy the Vinyl Menu. Bring a record along to play for the group!",
-      "subtext": "PS. If you’re into new vinyl hauls, favorite records, and gear talk, this is the night.",
+      "subtext": "Tentative date — check our Facebook group closer to the night for confirmation.",
       "image": "qmcsocial.jpg",
-      "isSpecial": false
+      "isSpecial": false,
+      "isTentative": true
     },
     {
       "start": "2027-12-02T19:00",
       "title": "QMC Social",
       "location": "Upstairs at Los Hermanos Pícaros",
       "description": "Our regular relaxed meet on the first Thursday of every month. Good company, good chat, and a chance to enjoy the Vinyl Menu. Bring a record along to play for the group!",
-      "subtext": "PS. If you’re into new vinyl hauls, favorite records, and gear talk, this is the night.",
+      "subtext": "Tentative date — check our Facebook group closer to the night for confirmation.",
       "image": "qmcsocial.jpg",
-      "isSpecial": false
+      "isSpecial": false,
+      "isTentative": true
     }
   ],
   "playlists": [
