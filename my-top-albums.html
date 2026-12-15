@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Top Albums — Queensferry Music Collective Vinyl Grid Builder</title>
-  <link rel="icon" type="image/png" href="qmc-logo.png">
+  <link rel="icon" type="image/png" href="qmc-logo.png?v=2">
   <script>
     if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
   </script>
@@ -259,17 +259,23 @@
     }
 
     .header-logo-badge {
-      width: 54px;
-      height: 54px;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
-      background: #f4f1ea;
-      padding: 4px;
+      background: transparent;
+      padding: 0;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.25s ease, padding 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    [data-theme="dark"] .header-logo-badge {
+      background: #f4f1ea;
+      padding: 6px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
       border: 1.5px solid rgba(160, 27, 36, 0.35);
-      flex-shrink: 0;
     }
 
     .header-logo-badge img {
@@ -621,8 +627,8 @@
     }
 
     .canvas-logo-badge {
-      width: 68px;
-      height: 68px;
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -633,7 +639,7 @@
 
     .canvas-logo-badge.on-dark {
       background: #f4f1ea;
-      padding: 5px;
+      padding: 7px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
       border: 1.5px solid rgba(160, 27, 36, 0.3);
     }
@@ -1285,7 +1291,7 @@
   <header>
     <div class="header-brand-row">
       <div class="header-logo-badge">
-        <img src="qmc-logo.png" alt="Queensferry Music Collective">
+        <img src="qmc-logo.png?v=2" alt="Queensferry Music Collective">
       </div>
       <h1>My Top <span id="heroCountSpan">5</span> Albums</h1>
     </div>
@@ -1399,7 +1405,7 @@
   <div class="canvas-preview" id="canvasPreview">
     <div class="canvas-header-wrap" id="canvasHeaderWrap">
       <div class="canvas-logo-badge on-dark" id="canvasLogoBadge">
-        <img src="qmc-logo.png" alt="Queensferry Music Collective">
+        <img src="qmc-logo.png?v=2" alt="Queensferry Music Collective">
       </div>
       <div class="canvas-header-text">
         <div class="canvas-header" id="canvasHeader" contenteditable="true" spellcheck="false" title="Click to edit heading directly"></div>
@@ -1523,7 +1529,7 @@
     const STORAGE_KEY = 'my_top_albums_custom_builder_v1';
     const DEFAULT_SUBTITLE = 'A QMC Community Choice!';
     const DEFAULT_BG_COLOR = '#ffffff';
-    const QMC_LOGO_PATH = 'qmc-logo.png';
+    const QMC_LOGO_PATH = 'qmc-logo.png?v=2';
 
     let state = {
       count: 5,
@@ -2454,17 +2460,17 @@
         const logoImg = state.showLogo ? await loadImage(QMC_LOGO_PATH) : null;
         const hasLogo = Boolean(logoImg);
         const stackLogoAbove = hasLogo && cols === 1 && (hasTitle || hasSubtitle);
-        const logoSize = cols === 1 ? 104 : 112;
-        const titleHeight = hasTitle ? 54 : 0;
-        const subtitleHeight = hasSubtitle ? 34 : 0;
+        const logoSize = cols === 1 ? 148 : 168;
+        const titleHeight = hasTitle ? 58 : 0;
+        const subtitleHeight = hasSubtitle ? 36 : 0;
         const textBlockHeight = titleHeight + subtitleHeight;
         let headerBlockHeight = 0;
         if (stackLogoAbove) {
-          headerBlockHeight = logoSize + 18 + textBlockHeight;
+          headerBlockHeight = logoSize + 20 + textBlockHeight;
         } else if (hasLogo || hasTitle || hasSubtitle) {
           headerBlockHeight = Math.max(hasLogo ? logoSize : 0, textBlockHeight);
         }
-        const headerBottomMargin = headerBlockHeight > 0 ? 30 : 0;
+        const headerBottomMargin = headerBlockHeight > 0 ? 32 : 0;
 
         const hasCaptions = state.showTitles;
         const capCols = cols <= 2 ? 1 : (count <= 5 ? 1 : (count <= 10 ? 2 : 3));
@@ -2482,6 +2488,8 @@
         canvas.width = canvasWidth;
         canvas.height = canvasHeight;
         const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
 
         // Background
         ctx.fillStyle = state.bgColor;
@@ -2492,6 +2500,30 @@
         const secondaryTextColor = isLight ? '#44444d' : 'rgba(255, 255, 255, 0.84)';
         const dividerColor = isLight ? 'rgba(18, 18, 20, 0.16)' : 'rgba(255, 255, 255, 0.24)';
 
+        // Multi-step mipmap downscaling so fine logo lines stay razor sharp in PNG export
+        const drawImageHighQuality = (targetCtx, srcImg, dx, dy, dw, dh) => {
+          let cur = srcImg;
+          let curW = srcImg.naturalWidth || srcImg.width;
+          let curH = srcImg.naturalHeight || srcImg.height;
+          while (curW * 0.5 > dw && curH * 0.5 > dh) {
+            const nextW = Math.max(dw, Math.round(curW * 0.5));
+            const nextH = Math.max(dh, Math.round(curH * 0.5));
+            const step = document.createElement('canvas');
+            step.width = nextW;
+            step.height = nextH;
+            const sctx = step.getContext('2d');
+            sctx.imageSmoothingEnabled = true;
+            sctx.imageSmoothingQuality = 'high';
+            sctx.drawImage(cur, 0, 0, curW, curH, 0, 0, nextW, nextH);
+            cur = step;
+            curW = nextW;
+            curH = nextH;
+          }
+          targetCtx.imageSmoothingEnabled = true;
+          targetCtx.imageSmoothingQuality = 'high';
+          targetCtx.drawImage(cur, 0, 0, curW, curH, dx, dy, dw, dh);
+        };
+
         // Helper to draw QMC Logo (warm-paper seal on dark backgrounds, crisp transparent on light)
         const drawQmcLogo = (cx, cy, size) => {
           const r = size / 2;
@@ -2501,22 +2533,22 @@
             ctx.arc(cx, cy, r, 0, Math.PI * 2);
             ctx.fillStyle = '#f4f1ea';
             ctx.fill();
-            ctx.lineWidth = 2;
+            ctx.lineWidth = 2.5;
             ctx.strokeStyle = 'rgba(160, 27, 36, 0.35)';
             ctx.stroke();
             ctx.restore();
-            const inset = 8;
-            ctx.drawImage(logoImg, cx - r + inset, cy - r + inset, size - inset * 2, size - inset * 2);
+            const inset = 11;
+            drawImageHighQuality(ctx, logoImg, cx - r + inset, cy - r + inset, size - inset * 2, size - inset * 2);
           } else {
-            ctx.drawImage(logoImg, cx - r, cy - r, size, size);
+            drawImageHighQuality(ctx, logoImg, cx - r, cy - r, size, size);
           }
         };
 
         // Draw QMC Logo, Heading & Subtitle
         let yOffset = pad;
         if (headerBlockHeight > 0) {
-          const titleFont = '800 44px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-          const subtitleFont = '600 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          const titleFont = '800 48px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          const subtitleFont = '600 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 
           if (stackLogoAbove) {
             drawQmcLogo(canvasWidth / 2, yOffset + logoSize / 2, logoSize);
