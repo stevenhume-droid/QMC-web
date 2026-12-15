@@ -701,6 +701,21 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
     }
 
+    .canvas-preview:not(.is-light) .slot {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .canvas-preview:not(.is-light) .slot:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      border-color: #ffffff;
+    }
+
+    .canvas-preview:not(.is-light) .slot-number,
+    .canvas-preview:not(.is-light) .slot-hint {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
     .slot.drag-over {
       outline: 3px solid var(--accent);
       transform: scale(0.97);
@@ -1273,6 +1288,7 @@
         <label for="bgColorPicker">Background:</label>
         <div class="swatches">
           <button type="button" class="swatch" style="background:#ffffff" data-color="#ffffff" title="QMC White"></button>
+          <button type="button" class="swatch" style="background:#a01b24" data-color="#a01b24" title="Forth Bridge Red"></button>
           <button type="button" class="swatch" style="background:#f4f1ea" data-color="#f4f1ea" title="Warm Paper"></button>
           <button type="button" class="swatch" style="background:#121214" data-color="#121214" title="Vinyl Black"></button>
           <button type="button" class="swatch" style="background:#172130" data-color="#172130" title="Midnight Navy"></button>
@@ -1693,9 +1709,9 @@
 
       const isLight = isLightColor(state.bgColor);
       canvasPreview.classList.toggle('is-light', isLight);
-      canvasHeader.style.color = isLight ? '#121214' : '#f4f4f6';
-      canvasSubtitle.style.color = isLight ? '#44444d' : '#a8a8b3';
-      captionList.style.color = isLight ? '#333338' : '#a0a0ab';
+      canvasHeader.style.color = isLight ? '#121214' : '#ffffff';
+      canvasSubtitle.style.color = isLight ? '#44444d' : 'rgba(255, 255, 255, 0.84)';
+      captionList.style.color = isLight ? '#333338' : 'rgba(255, 255, 255, 0.82)';
 
       canvasLogoBadge.classList.toggle('hidden', !state.showLogo);
       canvasLogoBadge.classList.toggle('on-light', isLight);
@@ -2374,9 +2390,9 @@
         ctx.fillRect(0, 0, canvasWidth, canvasHeight);
 
         const isLight = isLightColor(state.bgColor);
-        const primaryTextColor = isLight ? '#121214' : '#f4f4f6';
-        const secondaryTextColor = isLight ? '#44444d' : '#a8a8b3';
-        const dividerColor = isLight ? 'rgba(18, 18, 20, 0.16)' : 'rgba(255, 255, 255, 0.14)';
+        const primaryTextColor = isLight ? '#121214' : '#ffffff';
+        const secondaryTextColor = isLight ? '#44444d' : 'rgba(255, 255, 255, 0.84)';
+        const dividerColor = isLight ? 'rgba(18, 18, 20, 0.16)' : 'rgba(255, 255, 255, 0.24)';
 
         // Helper to draw QMC Logo (warm-paper seal on dark backgrounds, crisp transparent on light)
         const drawQmcLogo = (cx, cy, size) => {
