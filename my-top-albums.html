@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Top Albums — Custom Top 5 / 10 / 15 Vinyl Grid Builder</title>
+  <title>My Top Albums — Queensferry Music Collective Vinyl Grid Builder</title>
+  <link rel="icon" type="image/png" href="qmc-logo.png">
   <style>
     :root {
       --bg-dark: #121214;
@@ -44,13 +45,45 @@
       text-align: center;
       margin-bottom: 1.4rem;
       max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .header-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .header-logo-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #f4f1ea;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      border: 1.5px solid rgba(160, 27, 36, 0.35);
+      flex-shrink: 0;
+    }
+
+    .header-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     h1 {
       font-size: 2.1rem;
       font-weight: 800;
       letter-spacing: -0.5px;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0;
     }
 
     h1 span {
@@ -297,8 +330,58 @@
     }
 
     .canvas-header-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
       text-align: center;
-      margin-bottom: calc(var(--gap) + 4px);
+      margin-bottom: calc(var(--gap) + 6px);
+    }
+
+    .canvas-header-wrap.empty-all {
+      display: none;
+    }
+
+    .canvas-logo-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .canvas-logo-badge.on-dark {
+      background: #f4f1ea;
+      padding: 5px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+      border: 1.5px solid rgba(160, 27, 36, 0.3);
+    }
+
+    .canvas-logo-badge.on-light {
+      background: transparent;
+      padding: 0;
+    }
+
+    .canvas-logo-badge.hidden {
+      display: none;
+    }
+
+    .canvas-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .canvas-header-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
     }
 
     .canvas-header {
@@ -856,8 +939,13 @@
 <body>
 
   <header>
-    <h1>My Top <span id="heroCountSpan">5</span> Albums</h1>
-    <p>Pick your list size (Top 5, 10, 15, or custom), customize your heading for any year or genre, and export a high-res vinyl grid PNG.</p>
+    <div class="header-brand-row">
+      <div class="header-logo-badge">
+        <img src="qmc-logo.png" alt="Queensferry Music Collective">
+      </div>
+      <h1>My Top <span id="heroCountSpan">5</span> Albums</h1>
+    </div>
+    <p>Pick your list size (Top 5, 10, 15, or custom), customize your heading for any year or genre, and export a high-res QMC vinyl grid PNG.</p>
   </header>
 
   <div class="toolbar">
@@ -897,7 +985,7 @@
 
       <div class="control-group">
         <label for="gridSubtitle">Subtitle:</label>
-        <input type="text" id="gridSubtitle" placeholder="Optional handle / note..." maxlength="70">
+        <input type="text" id="gridSubtitle" placeholder="A QMC Community Choice!" maxlength="70">
       </div>
     </div>
 
@@ -905,6 +993,7 @@
     <div class="toolbar-row bordered">
       <div class="preset-strip" id="presetStrip">
         <span class="preset-label">Quick Titles:</span>
+        <button type="button" class="preset-chip" id="qmcDefaultBtn" title="Restore QMC Community Choice subtitle & logo" style="border-color:rgba(224,83,60,0.55);color:#f4f4f6;">QMC Default</button>
         <button type="button" class="preset-chip" data-template="My Top {N} Albums 2026"></button>
         <button type="button" class="preset-chip" data-template="Top {N} Albums of the Year"></button>
         <button type="button" class="preset-chip" data-template="My Top {N} Soul Albums Ever"></button>
@@ -943,6 +1032,11 @@
         Vinyl Sheen
       </label>
 
+      <label class="toggle-label">
+        <input type="checkbox" id="showLogoToggle" checked>
+        QMC Logo
+      </label>
+
       <button type="button" class="btn" id="copyListBtn" title="Copy numbered list text for social media">Copy Text</button>
       <button type="button" class="btn" id="clearBtn" title="Clear visible slots">Clear</button>
       <button type="button" class="btn btn-primary" id="exportBtn">Download PNG</button>
@@ -951,9 +1045,14 @@
 
   <!-- Live Poster Preview -->
   <div class="canvas-preview" id="canvasPreview">
-    <div class="canvas-header-wrap">
-      <div class="canvas-header" id="canvasHeader" contenteditable="true" spellcheck="false" title="Click to edit heading directly"></div>
-      <div class="canvas-subtitle" id="canvasSubtitle" contenteditable="true" spellcheck="false" title="Click to edit subtitle directly"></div>
+    <div class="canvas-header-wrap" id="canvasHeaderWrap">
+      <div class="canvas-logo-badge on-dark" id="canvasLogoBadge">
+        <img src="qmc-logo.png" alt="Queensferry Music Collective">
+      </div>
+      <div class="canvas-header-text">
+        <div class="canvas-header" id="canvasHeader" contenteditable="true" spellcheck="false" title="Click to edit heading directly"></div>
+        <div class="canvas-subtitle" id="canvasSubtitle" contenteditable="true" spellcheck="false" title="Click to edit subtitle directly"></div>
+      </div>
     </div>
     <div class="album-grid" id="albumGrid"></div>
     <div class="caption-list" id="captionList"></div>
@@ -1015,8 +1114,9 @@
       <!-- Discogs Tab -->
       <div class="tab-content" id="tabDiscogs">
         <div class="discogs-settings">
-          <span>Discogs Token (Optional):</span>
-          <input type="password" id="discogsTokenInput" placeholder="Paste user token for rate limits">
+          <span>Discogs Token (for cover art):</span>
+          <input type="password" id="discogsTokenInput" placeholder="Paste Discogs personal access token">
+          <a href="https://www.discogs.com/settings/developers" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-weight:600;">Get free token ↗</a>
         </div>
         <div class="search-box">
           <input type="text" id="discogsSearchInput" placeholder="Search master releases, artists, or pressings..." autocomplete="off">
@@ -1043,16 +1143,20 @@
   <script>
     const MAX_SLOTS = 25;
     const STORAGE_KEY = 'my_top_albums_custom_builder_v1';
+    const DEFAULT_SUBTITLE = 'A QMC Community Choice!';
+    const QMC_LOGO_PATH = 'qmc-logo.png';
 
     let state = {
       count: 5,
       cols: 5,
       title: 'My Top 5 Albums 2026',
-      subtitle: '',
+      subtitle: DEFAULT_SUBTITLE,
+      subtitleCustomized: false,
       bgColor: '#121214',
       showTitles: true,
       showNumbers: true,
       sleeveTexture: true,
+      showLogo: true,
       discogsToken: '',
       albums: Array(MAX_SLOTS).fill(null)
     };
@@ -1071,17 +1175,21 @@
     const layoutSelect = document.getElementById('layoutSelect');
     const gridTitleInput = document.getElementById('gridTitle');
     const gridSubtitleInput = document.getElementById('gridSubtitle');
-    const presetChips = document.querySelectorAll('.preset-chip');
+    const presetChips = document.querySelectorAll('.preset-chip[data-template]');
+    const qmcDefaultBtn = document.getElementById('qmcDefaultBtn');
     const bgColorPicker = document.getElementById('bgColorPicker');
     const swatches = document.querySelectorAll('.swatch');
     const showTitlesToggle = document.getElementById('showTitlesToggle');
     const showNumbersToggle = document.getElementById('showNumbersToggle');
     const sleeveTextureToggle = document.getElementById('sleeveTextureToggle');
+    const showLogoToggle = document.getElementById('showLogoToggle');
     const copyListBtn = document.getElementById('copyListBtn');
     const clearBtn = document.getElementById('clearBtn');
     const exportBtn = document.getElementById('exportBtn');
 
     const canvasPreview = document.getElementById('canvasPreview');
+    const canvasHeaderWrap = document.getElementById('canvasHeaderWrap');
+    const canvasLogoBadge = document.getElementById('canvasLogoBadge');
     const albumGrid = document.getElementById('albumGrid');
     const captionList = document.getElementById('captionList');
     const canvasHeader = document.getElementById('canvasHeader');
@@ -1252,6 +1360,19 @@
             state.albums = state.albums.slice(0, MAX_SLOTS);
           }
           state.count = Math.max(1, Math.min(MAX_SLOTS, Number(state.count) || 5));
+          if (parsed.subtitleCustomized === undefined && !parsed.subtitle) {
+            state.subtitle = DEFAULT_SUBTITLE;
+          }
+          if (parsed.showLogo === undefined) {
+            state.showLogo = true;
+          }
+        }
+        if (!state.discogsToken) {
+          const sharedToken = localStorage.getItem('qmc_discogs_user_token')
+            || localStorage.getItem('QMC_DISCOGS_TOKEN')
+            || localStorage.getItem('discogs_user_token')
+            || '';
+          if (sharedToken) state.discogsToken = sharedToken;
         }
       } catch (e) {
         console.warn('Could not load saved state:', e);
@@ -1285,6 +1406,7 @@
       showTitlesToggle.checked = Boolean(state.showTitles);
       showNumbersToggle.checked = Boolean(state.showNumbers);
       sleeveTextureToggle.checked = Boolean(state.sleeveTexture);
+      showLogoToggle.checked = Boolean(state.showLogo);
       if (state.discogsToken) discogsTokenInput.value = state.discogsToken;
 
       updatePresetChips();
@@ -1303,15 +1425,23 @@
       canvasSubtitle.style.color = isLight ? '#44444d' : '#a8a8b3';
       captionList.style.color = isLight ? '#333338' : '#a0a0ab';
 
+      canvasLogoBadge.classList.toggle('hidden', !state.showLogo);
+      canvasLogoBadge.classList.toggle('on-light', isLight);
+      canvasLogoBadge.classList.toggle('on-dark', !isLight);
+
       if (document.activeElement !== canvasHeader) {
         canvasHeader.textContent = state.title.trim();
       }
-      canvasHeader.classList.toggle('empty-hidden', !state.title.trim() && document.activeElement !== canvasHeader);
+      const hasHeading = Boolean(state.title.trim()) || document.activeElement === canvasHeader;
+      canvasHeader.classList.toggle('empty-hidden', !hasHeading);
 
       if (document.activeElement !== canvasSubtitle) {
         canvasSubtitle.textContent = state.subtitle.trim();
       }
-      canvasSubtitle.classList.toggle('visible', Boolean(state.subtitle.trim()));
+      const hasSub = Boolean(state.subtitle.trim()) || document.activeElement === canvasSubtitle;
+      canvasSubtitle.classList.toggle('visible', hasSub);
+
+      canvasHeaderWrap.classList.toggle('empty-all', !state.showLogo && !hasHeading && !hasSub);
 
       captionList.classList.toggle('visible', Boolean(state.showTitles));
 
@@ -1352,6 +1482,7 @@
 
           const img = document.createElement('img');
           img.alt = `${album.title} by ${album.artist}`;
+          img.referrerPolicy = 'no-referrer';
           img.crossOrigin = 'anonymous';
           img.onerror = () => {
             if (img.crossOrigin) {
@@ -1713,6 +1844,14 @@
       }
     }
 
+    function isValidDiscogsImage(url) {
+      if (!url || typeof url !== 'string') return false;
+      const lower = url.toLowerCase();
+      if (!lower.startsWith('http://') && !lower.startsWith('https://')) return false;
+      if (lower.includes('spacer.gif') || lower.includes('default-release')) return false;
+      return true;
+    }
+
     // Discogs API Search
     async function searchDiscogs(query) {
       const q = query.trim();
@@ -1722,30 +1861,66 @@
       discogsResults.innerHTML = `<div class="status-msg">Searching Discogs database for "${escapeHtml(q)}"...</div>`;
 
       try {
-        const apiUrl = `https://api.discogs.com/database/search?q=${encodeURIComponent(q)}&type=release&per_page=24`;
         const token = discogsTokenInput.value.trim();
-
-        const headers = {
-          'User-Agent': 'MyTopAlbumsBuilder/1.0 (+https://github.com)'
-        };
+        let apiUrl = `https://api.discogs.com/database/search?q=${encodeURIComponent(q)}&type=release&per_page=40`;
         if (token) {
-          headers['Authorization'] = `Discogs token=${token}`;
+          apiUrl += `&token=${encodeURIComponent(token)}`;
         }
 
-        const response = await fetch(apiUrl, { headers });
+        const response = await fetch(apiUrl, {
+          headers: { 'Accept': 'application/json' }
+        });
         if (!response.ok) {
           throw new Error(`Discogs API returned status ${response.status}`);
         }
 
         const data = await response.json();
-        if (!data.results || data.results.length === 0) {
-          discogsResults.innerHTML = `<div class="status-msg">No releases found on Discogs. Try adding a personal Discogs User Token if rate-limited.</div>`;
+        const rawResults = Array.isArray(data.results) ? data.results : [];
+        if (rawResults.length === 0) {
+          discogsResults.innerHTML = `<div class="status-msg">No releases found on Discogs. Try iTunes, MusicBrainz, or Deezer above.</div>`;
+          return;
+        }
+
+        // Filter out Discogs spacer.gif / missing thumbnails & deduplicate identical covers
+        const seenCovers = new Set();
+        const withCovers = [];
+        rawResults.forEach(item => {
+          const primary = isValidDiscogsImage(item.cover_image) ? item.cover_image : '';
+          const fallbackThumb = isValidDiscogsImage(item.thumb) ? item.thumb : '';
+          const bestCover = primary || fallbackThumb;
+          if (!bestCover || seenCovers.has(bestCover)) return;
+          seenCovers.add(bestCover);
+          withCovers.push({ item, primary: bestCover, fallbackThumb: (fallbackThumb && fallbackThumb !== bestCover) ? fallbackThumb : '' });
+        });
+
+        if (withCovers.length === 0) {
+          if (!token) {
+            discogsResults.innerHTML = `
+              <div class="status-msg">
+                Discogs hides cover thumbnails unless a free personal access token is entered above.<br><br>
+                Paste a token from <a href="https://www.discogs.com/settings/developers" target="_blank" rel="noopener" style="color:var(--accent);">discogs.com/settings/developers</a>, or switch to
+                <button type="button" class="btn" style="margin:0 4px;padding:0.25rem 0.6rem;font-size:0.78rem;" data-jump-tab="itunes">iTunes</button>
+                <button type="button" class="btn" style="margin:0 4px;padding:0.25rem 0.6rem;font-size:0.78rem;" data-jump-tab="musicbrainz">MusicBrainz</button>
+                <button type="button" class="btn" style="margin:0 4px;padding:0.25rem 0.6rem;font-size:0.78rem;" data-jump-tab="deezer">Deezer</button>
+              </div>
+            `;
+            discogsResults.querySelectorAll('[data-jump-tab]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const targetBtn = document.querySelector(`.source-tab[data-tab="${btn.dataset.jumpTab}"]`);
+                if (targetBtn) targetBtn.click();
+              });
+            });
+          } else {
+            discogsResults.innerHTML = `<div class="status-msg">Discogs matched releases, but none had cover artwork uploaded. Try MusicBrainz, Deezer, or iTunes above.</div>`;
+          }
           return;
         }
 
         discogsResults.innerHTML = '';
-        data.results.forEach(item => {
-          const coverUrl = item.cover_image || 'https://placehold.co/400x400/222227/9898a0?text=No+Cover';
+        let remainingCards = withCovers.length;
+        let loadedCovers = 0;
+
+        withCovers.forEach(({ item, primary, fallbackThumb }) => {
           const titleFull = item.title || 'Unknown Release';
           let artist = 'Various';
           let title = titleFull;
@@ -1758,24 +1933,61 @@
 
           const card = document.createElement('div');
           card.className = 'result-card';
-          card.innerHTML = `
-            <img src="${coverUrl}" alt="${escapeHtml(title)}" loading="lazy">
-            <div class="result-title">${escapeHtml(title)}</div>
-            <div class="result-artist">${escapeHtml(artist)}</div>
-          `;
+
+          const img = document.createElement('img');
+          img.alt = title;
+          img.loading = 'lazy';
+          img.referrerPolicy = 'no-referrer';
+          let triedThumb = false;
+
+          img.onload = () => {
+            if (img.naturalWidth <= 2 || img.naturalHeight <= 2) {
+              img.onerror();
+              return;
+            }
+            loadedCovers += 1;
+          };
+
+          img.onerror = () => {
+            if (!triedThumb && fallbackThumb) {
+              triedThumb = true;
+              img.src = fallbackThumb;
+            } else {
+              card.remove();
+              remainingCards -= 1;
+              if (remainingCards <= 0 && loadedCovers === 0) {
+                discogsResults.innerHTML = `<div class="status-msg">Discogs cover thumbnails could not be loaded. Try MusicBrainz, Deezer, or iTunes above.</div>`;
+              }
+            }
+          };
+
+          img.src = primary;
+
+          const titleEl = document.createElement('div');
+          titleEl.className = 'result-title';
+          titleEl.textContent = title;
+
+          const artistEl = document.createElement('div');
+          artistEl.className = 'result-artist';
+          const metaSuffix = item.year ? ` (${item.year})` : '';
+          artistEl.textContent = artist + metaSuffix;
+
+          card.appendChild(img);
+          card.appendChild(titleEl);
+          card.appendChild(artistEl);
 
           card.addEventListener('click', () => {
             selectAlbum({
               title,
               artist,
-              coverUrl
+              coverUrl: img.currentSrc || primary
             });
           });
 
           discogsResults.appendChild(card);
         });
       } catch (err) {
-        discogsResults.innerHTML = `<div class="status-msg">Discogs search error or rate limit reached. Tip: Add a free Discogs user token above.</div>`;
+        discogsResults.innerHTML = `<div class="status-msg">Discogs search error or rate limit reached. Tip: Add a free Discogs user token above, or switch to iTunes / MusicBrainz / Deezer.</div>`;
       }
     }
 
@@ -1853,9 +2065,20 @@
 
         const hasTitle = state.title.trim().length > 0;
         const hasSubtitle = state.subtitle.trim().length > 0;
-        const titleHeight = hasTitle ? 58 : 0;
+        const logoImg = state.showLogo ? await loadImage(QMC_LOGO_PATH) : null;
+        const hasLogo = Boolean(logoImg);
+        const stackLogoAbove = hasLogo && cols === 1 && (hasTitle || hasSubtitle);
+        const logoSize = cols === 1 ? 104 : 112;
+        const titleHeight = hasTitle ? 54 : 0;
         const subtitleHeight = hasSubtitle ? 34 : 0;
-        const headerBottomMargin = (hasTitle || hasSubtitle) ? 28 : 0;
+        const textBlockHeight = titleHeight + subtitleHeight;
+        let headerBlockHeight = 0;
+        if (stackLogoAbove) {
+          headerBlockHeight = logoSize + 18 + textBlockHeight;
+        } else if (hasLogo || hasTitle || hasSubtitle) {
+          headerBlockHeight = Math.max(hasLogo ? logoSize : 0, textBlockHeight);
+        }
+        const headerBottomMargin = headerBlockHeight > 0 ? 30 : 0;
 
         const hasCaptions = state.showTitles;
         const capCols = cols <= 2 ? 1 : (count <= 5 ? 1 : (count <= 10 ? 2 : 3));
@@ -1867,7 +2090,7 @@
         const minCanvasW = cols === 1 ? 600 : (cols === 2 ? 900 : 820);
         const canvasWidth = Math.max(minCanvasW, pad * 2 + gridContentWidth);
         const gridStartX = (canvasWidth - gridContentWidth) / 2;
-        const canvasHeight = pad * 2 + titleHeight + subtitleHeight + headerBottomMargin + rows * tileSize + (rows - 1) * gap + captionsHeight;
+        const canvasHeight = pad * 2 + headerBlockHeight + headerBottomMargin + rows * tileSize + (rows - 1) * gap + captionsHeight;
 
         const canvas = document.createElement('canvas');
         canvas.width = canvasWidth;
@@ -1883,25 +2106,114 @@
         const secondaryTextColor = isLight ? '#44444d' : '#a8a8b3';
         const dividerColor = isLight ? 'rgba(18, 18, 20, 0.16)' : 'rgba(255, 255, 255, 0.14)';
 
-        // Draw Heading & Optional Subtitle
+        // Helper to draw QMC Logo (warm-paper seal on dark backgrounds, crisp transparent on light)
+        const drawQmcLogo = (cx, cy, size) => {
+          const r = size / 2;
+          if (!isLight) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.fillStyle = '#f4f1ea';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = 'rgba(160, 27, 36, 0.35)';
+            ctx.stroke();
+            ctx.restore();
+            const inset = 8;
+            ctx.drawImage(logoImg, cx - r + inset, cy - r + inset, size - inset * 2, size - inset * 2);
+          } else {
+            ctx.drawImage(logoImg, cx - r, cy - r, size, size);
+          }
+        };
+
+        // Draw QMC Logo, Heading & Subtitle
         let yOffset = pad;
-        if (hasTitle) {
-          ctx.fillStyle = primaryTextColor;
-          ctx.font = '800 44px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'top';
-          ctx.fillText(truncateText(ctx, state.title.trim(), canvasWidth - pad * 2), canvasWidth / 2, yOffset);
-          yOffset += titleHeight;
+        if (headerBlockHeight > 0) {
+          const titleFont = '800 44px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          const subtitleFont = '600 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+
+          if (stackLogoAbove) {
+            drawQmcLogo(canvasWidth / 2, yOffset + logoSize / 2, logoSize);
+            let ty = yOffset + logoSize + 18;
+            if (hasTitle) {
+              ctx.fillStyle = primaryTextColor;
+              ctx.font = titleFont;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'top';
+              ctx.fillText(truncateText(ctx, state.title.trim(), canvasWidth - pad * 2), canvasWidth / 2, ty);
+              ty += titleHeight;
+            }
+            if (hasSubtitle) {
+              ctx.fillStyle = secondaryTextColor;
+              ctx.font = subtitleFont;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'top';
+              ctx.fillText(truncateText(ctx, state.subtitle.trim(), canvasWidth - pad * 2), canvasWidth / 2, ty);
+            }
+          } else if (hasLogo && (hasTitle || hasSubtitle)) {
+            const logoGap = 24;
+            const maxTextW = canvasWidth - pad * 2 - logoSize - logoGap;
+            let titleStr = '';
+            let subStr = '';
+            let titleW = 0;
+            let subW = 0;
+
+            if (hasTitle) {
+              ctx.font = titleFont;
+              titleStr = truncateText(ctx, state.title.trim(), maxTextW);
+              titleW = ctx.measureText(titleStr).width;
+            }
+            if (hasSubtitle) {
+              ctx.font = subtitleFont;
+              subStr = truncateText(ctx, state.subtitle.trim(), maxTextW);
+              subW = ctx.measureText(subStr).width;
+            }
+
+            const textColW = Math.max(titleW, subW);
+            const groupW = logoSize + logoGap + textColW;
+            const groupStartX = (canvasWidth - groupW) / 2;
+
+            drawQmcLogo(groupStartX + logoSize / 2, yOffset + headerBlockHeight / 2, logoSize);
+
+            const textCenterX = groupStartX + logoSize + logoGap + textColW / 2;
+            let ty = yOffset + (headerBlockHeight - textBlockHeight) / 2;
+            if (hasTitle) {
+              ctx.fillStyle = primaryTextColor;
+              ctx.font = titleFont;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'top';
+              ctx.fillText(titleStr, textCenterX, ty);
+              ty += titleHeight;
+            }
+            if (hasSubtitle) {
+              ctx.fillStyle = secondaryTextColor;
+              ctx.font = subtitleFont;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'top';
+              ctx.fillText(subStr, textCenterX, ty);
+            }
+          } else if (hasLogo) {
+            drawQmcLogo(canvasWidth / 2, yOffset + logoSize / 2, logoSize);
+          } else {
+            let ty = yOffset;
+            if (hasTitle) {
+              ctx.fillStyle = primaryTextColor;
+              ctx.font = titleFont;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'top';
+              ctx.fillText(truncateText(ctx, state.title.trim(), canvasWidth - pad * 2), canvasWidth / 2, ty);
+              ty += titleHeight;
+            }
+            if (hasSubtitle) {
+              ctx.fillStyle = secondaryTextColor;
+              ctx.font = subtitleFont;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'top';
+              ctx.fillText(truncateText(ctx, state.subtitle.trim(), canvasWidth - pad * 2), canvasWidth / 2, ty);
+            }
+          }
+          yOffset += headerBlockHeight + headerBottomMargin;
         }
-        if (hasSubtitle) {
-          ctx.fillStyle = secondaryTextColor;
-          ctx.font = '500 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'top';
-          ctx.fillText(truncateText(ctx, state.subtitle.trim(), canvasWidth - pad * 2), canvasWidth / 2, yOffset);
-          yOffset += subtitleHeight;
-        }
-        yOffset += headerBottomMargin;
 
         // Load images concurrently
         const loadedImages = await Promise.all(
@@ -2054,6 +2366,7 @@
       return new Promise((resolve) => {
         const img = new Image();
         img.crossOrigin = 'anonymous';
+        img.referrerPolicy = 'no-referrer';
         img.onload = () => resolve(img);
         img.onerror = () => resolve(null);
         img.src = url;
@@ -2112,6 +2425,7 @@
 
       gridSubtitleInput.addEventListener('input', (e) => {
         state.subtitle = e.target.value;
+        state.subtitleCustomized = true;
         saveState();
         applySettingsToUI();
       });
@@ -2135,6 +2449,7 @@
 
       canvasSubtitle.addEventListener('input', () => {
         state.subtitle = canvasSubtitle.textContent;
+        state.subtitleCustomized = true;
         gridSubtitleInput.value = state.subtitle;
         saveState();
       });
@@ -2144,6 +2459,19 @@
           e.preventDefault();
           canvasSubtitle.blur();
         }
+      });
+
+      // QMC Default Preset Button
+      qmcDefaultBtn.addEventListener('click', () => {
+        state.title = `My Top ${state.count} Albums 2026`;
+        state.subtitle = DEFAULT_SUBTITLE;
+        state.subtitleCustomized = false;
+        state.showLogo = true;
+        gridTitleInput.value = state.title;
+        gridSubtitleInput.value = state.subtitle;
+        saveState();
+        applySettingsToUI();
+        showToast('Applied QMC Community Choice default!');
       });
 
       // Quick Title Preset Chips
@@ -2192,6 +2520,12 @@
         state.sleeveTexture = e.target.checked;
         saveState();
         renderGrid();
+      });
+
+      showLogoToggle.addEventListener('change', (e) => {
+        state.showLogo = e.target.checked;
+        saveState();
+        applySettingsToUI();
       });
 
       discogsTokenInput.addEventListener('input', (e) => {
