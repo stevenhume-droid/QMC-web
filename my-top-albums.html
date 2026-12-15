@@ -2084,7 +2084,7 @@
           const card = document.createElement('div');
           card.className = 'result-card';
           card.innerHTML = `
-            <img src="${highResCover}" alt="${escapeHtml(item.collectionName)}" loading="lazy">
+            <img src="${highResCover}" alt="${escapeHtml(item.collectionName)}" crossorigin="anonymous" referrerpolicy="no-referrer" loading="lazy">
             <div class="result-title">${escapeHtml(item.collectionName)}</div>
             <div class="result-artist">${escapeHtml(item.artistName)}</div>
           `;
@@ -2651,7 +2651,7 @@
 
           const img = loadedImages[i];
           if (img) {
-            ctx.drawImage(img, x, y, tileSize, tileSize);
+            drawCoverTile(ctx, img, x, y, tileSize);
 
             if (state.sleeveTexture) {
               // Left spine crease sheen
@@ -2869,15 +2869,66 @@
       ctx.closePath();
     }
 
-    function loadImage(url) {
+    function drawCoverTile(ctx, img, dx, dy, size) {
+      const iw = img.naturalWidth || img.width || size;
+      const ih = img.naturalHeight || img.height || size;
+      const side = Math.min(iw, ih);
+      const sx = (iw - side) / 2;
+      const sy = (ih - side) / 2;
+      ctx.drawImage(img, sx, sy, side, side, dx, dy, size, size);
+    }
+
+    function loadSingleImage(src, useCors = true, timeoutMs = 9000) {
       return new Promise((resolve) => {
         const img = new Image();
-        img.crossOrigin = 'anonymous';
+        let done = false;
+        const finish = (val) => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          resolve(val);
+        };
+        const timer = setTimeout(() => finish(null), timeoutMs);
+        if (useCors) img.crossOrigin = 'anonymous';
         img.referrerPolicy = 'no-referrer';
-        img.onload = () => resolve(img);
-        img.onerror = () => resolve(null);
-        img.src = url;
+        img.onload = () => finish((img.naturalWidth > 1 && img.naturalHeight > 1) ? img : null);
+        img.onerror = () => finish(null);
+        img.src = src;
       });
+    }
+
+    async function loadImage(url) {
+      if (!url) return null;
+
+      // Data URIs (uploaded local covers) never need CORS
+      if (url.startsWith('data:') || url.startsWith('blob:')) {
+        return loadSingleImage(url, false);
+      }
+
+      // Relative same-origin asset (e.g. qmc-logo.png)
+      if (!/^https?:\/\//i.test(url)) {
+        return loadSingleImage(url, true);
+      }
+
+      // 1) Direct CORS load (fast path for iTunes & Cover Art Archive)
+      let img = await loadSingleImage(url, true, 6500);
+      if (img) return img;
+
+      // 2) Cache-busted direct CORS load (bypasses browser non-CORS image cache poison)
+      const bustUrl = url + (url.includes('?') ? '&' : '?') + '_cors=' + Date.now();
+      img = await loadSingleImage(bustUrl, true, 6500);
+      if (img) return img;
+
+      // 3) CORS-friendly image proxy (wsrv.nl) for CDNs without CORS headers (Deezer, Discogs, custom URLs)
+      const stripped = url.replace(/^https?:\/\//i, '');
+      const wsrvUrl = `https://wsrv.nl/?url=${encodeURIComponent(stripped)}&w=800&h=800&fit=cover&output=png`;
+      img = await loadSingleImage(wsrvUrl, true, 10000);
+      if (img) return img;
+
+      // 4) Secondary CORS proxy fallback
+      const altProxyUrl = `https://corsproxy.io/?url=${encodeURIComponent(url)}`;
+      img = await loadSingleImage(altProxyUrl, true, 9000);
+      return img;
     }
 
     function truncateText(ctx, text, maxWidth) {
