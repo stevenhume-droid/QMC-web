@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Queensferry Music Collective — a friendly community for music lovers, record collectors and hi-fi fans in South Queensferry. Vinyl nights, playlists and more.">
+    <meta name="description"
+        content="Queensferry Music Collective — a friendly community for music lovers, record collectors and hi-fi fans in South Queensferry. Vinyl nights, playlists and more.">
     <title>Queensferry Music Collective | South Queensferry, Scotland</title>
     <script>
         // Apply saved theme before paint to avoid a light-mode flash
@@ -12,9 +13,9 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
     <style>
-
         /* --- BRANDING & THEME VARIABLES --- */
         :root {
             /* Theme Base colors */
@@ -630,13 +631,29 @@
             animation: myqmc-pulse 3s ease-in-out infinite;
         }
 
-        .myqmc-grid span:nth-child(3n) { background: var(--brand-navy); animation-delay: 0.6s; }
-        .myqmc-grid span:nth-child(4n) { animation-delay: 1.2s; }
-        .myqmc-grid span:nth-child(5n+2) { animation-delay: 1.8s; }
+        .myqmc-grid span:nth-child(3n) {
+            background: var(--brand-navy);
+            animation-delay: 0.6s;
+        }
+
+        .myqmc-grid span:nth-child(4n) {
+            animation-delay: 1.2s;
+        }
+
+        .myqmc-grid span:nth-child(5n+2) {
+            animation-delay: 1.8s;
+        }
 
         @keyframes myqmc-pulse {
-            0%, 100% { opacity: 0.15; }
-            50% { opacity: 0.55; }
+
+            0%,
+            100% {
+                opacity: 0.15;
+            }
+
+            50% {
+                opacity: 0.55;
+            }
         }
 
         .nav-highlight {
@@ -651,8 +668,13 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .myqmc-grid span { animation: none; }
-            .radar-sweep-line { animation: none; }
+            .myqmc-grid span {
+                animation: none;
+            }
+
+            .radar-sweep-line {
+                animation: none;
+            }
         }
 
         /* --- CRATE RADAR PROMO --- */
@@ -732,9 +754,20 @@
             border: 1px dashed rgba(245, 158, 11, 0.25);
         }
 
-        .radar-ring.ring-1 { width: 75px; height: 75px; }
-        .radar-ring.ring-2 { width: 145px; height: 145px; }
-        .radar-ring.ring-3 { width: 215px; height: 215px; }
+        .radar-ring.ring-1 {
+            width: 75px;
+            height: 75px;
+        }
+
+        .radar-ring.ring-2 {
+            width: 145px;
+            height: 145px;
+        }
+
+        .radar-ring.ring-3 {
+            width: 215px;
+            height: 215px;
+        }
 
         .radar-sweep-line {
             position: absolute;
@@ -763,14 +796,50 @@
             box-shadow: 0 0 10px #10b981;
         }
 
-        .blip-1 { top: 38%; left: 72%; width: 8px; height: 8px; background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
-        .blip-2 { top: 22%; left: 45%; width: 7px; height: 7px; background: #f59e0b; box-shadow: 0 0 6px #f59e0b; }
-        .blip-3 { top: 58%; left: 24%; width: 8px; height: 8px; background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
-        .blip-4 { top: 68%; left: 78%; width: 7px; height: 7px; background: #f59e0b; box-shadow: 0 0 6px #f59e0b; }
+        .blip-1 {
+            top: 38%;
+            left: 72%;
+            width: 8px;
+            height: 8px;
+            background: #f59e0b;
+            box-shadow: 0 0 8px #f59e0b;
+        }
+
+        .blip-2 {
+            top: 22%;
+            left: 45%;
+            width: 7px;
+            height: 7px;
+            background: #f59e0b;
+            box-shadow: 0 0 6px #f59e0b;
+        }
+
+        .blip-3 {
+            top: 58%;
+            left: 24%;
+            width: 8px;
+            height: 8px;
+            background: #f59e0b;
+            box-shadow: 0 0 8px #f59e0b;
+        }
+
+        .blip-4 {
+            top: 68%;
+            left: 78%;
+            width: 7px;
+            height: 7px;
+            background: #f59e0b;
+            box-shadow: 0 0 6px #f59e0b;
+        }
 
         @keyframes radar-spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         @media (max-width: 768px) {
@@ -778,6 +847,7 @@
                 grid-template-columns: 1fr;
                 padding: 25px;
             }
+
             .radar-sweep-circle {
                 width: 190px;
                 height: 190px;
@@ -789,15 +859,17 @@
 
 <body>
 
-    <header id="home"><img src="header_new.png?v=2" alt="Queensferry Music Collective" class="hero-image" fetchpriority="high"></header>
+    <header id="home"><img src="header_new.png?v=2" alt="Queensferry Music Collective" class="hero-image"
+            fetchpriority="high"></header>
 
     <nav>
         <div class="container nav-flex">
             <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                    <line x1="3" y1="6" x2="21" y2="6"/>
-                    <line x1="3" y1="12" x2="21" y2="12"/>
-                    <line x1="3" y1="18" x2="21" y2="18"/>
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
                 </svg>
             </button>
             <ul id="nav-links">
@@ -805,7 +877,7 @@
                 <li><a href="#about">About</a></li>
                 <li><a href="#events">Upcoming</a></li>
                 <li><a href="#playlists">Music</a></li>
-                <li><a href="myqmc15.html" class="nav-highlight">MyQMC15</a></li>
+                <li><a href="my-top-albums.html" class="nav-highlight">My Top Albums</a></li>
                 <li><a href="record-shops/" class="nav-highlight">Vinyl Store Radar</a></li>
                 <li><a href="record-shops/crawl.html?v=2" class="nav-highlight">Crawl Planner</a></li>
                 <li><a href="catalogue/?v=2" class="nav-highlight">Music Media Archive</a></li>
@@ -920,10 +992,12 @@
         <div class="container">
             <div class="myqmc-promo">
                 <div>
-                    <h2>My QMC 15</h2>
-                    <p class="lead-text">The 15 albums that made you.</p>
-                    <p>Build your own poster of the records that shaped your taste. Search covers, sort them by genre, pick a theme, then download a PNG or share a link with the group.</p>
-                    <a href="myqmc15.html" class="btn btn-map" style="margin-left:0;">Create Your 15 →</a>
+                    <h2>My Top Albums</h2>
+                    <p class="lead-text">Your Top 5, 10, or 15 favourite records.</p>
+                    <p>Pick how many favourites you want to showcase, customize your own heading (e.g. <em>My Top 5
+                            Albums 2026</em> or <em>My Top 10 Soul Albums Ever</em>), search album sleeves, and download
+                        a high-res vinyl grid PNG to share with the group.</p>
+                    <a href="my-top-albums.html" class="btn btn-map" style="margin-left:0;">Create Your Top List →</a>
                 </div>
                 <div class="myqmc-grid" aria-hidden="true">
                     <span></span><span></span><span></span><span></span><span></span>
@@ -941,7 +1015,10 @@
                     <span class="promo-badge">LOCAL VINYL DIRECTORY</span>
                     <h2>25-Mile Vinyl Store Radar</h2>
                     <p class="lead-text">Independent record shops within 25 miles of South Queensferry (EH30).</p>
-                    <p>Discover 24 curated shops across Inverkeithing, Dunfermline, Glenrothes, Edinburgh, Linlithgow, Bathgate, Falkirk, Alloa, Stirling & Leith. Filter by 12" vinyl, 7" singles, CDs, cassettes, in-house record labels, listening decks, ultrasonic record cleaning, vinyl flattening, £1–£3 crates, and coffee lounges.</p>
+                    <p>Discover 24 curated shops across Inverkeithing, Dunfermline, Glenrothes, Edinburgh, Linlithgow,
+                        Bathgate, Falkirk, Alloa, Stirling & Leith. Filter by 12" vinyl, 7" singles, CDs, cassettes,
+                        in-house record labels, listening decks, ultrasonic record cleaning, vinyl flattening, £1–£3
+                        crates, and coffee lounges.</p>
                     <div class="radar-pills">
                         <span>📍 24 Curated Shops</span>
                         <span>💿 12" & 7" Vinyl</span>
@@ -952,8 +1029,10 @@
                         <span>🏷️ Record Label</span>
                     </div>
                     <div style="display:flex; flex-wrap:wrap; gap:12px;">
-                        <a href="record-shops/" class="btn btn-map" style="margin-left:0;">Launch Vinyl Store Radar →</a>
-                        <a href="record-shops/crawl.html?v=2" class="btn" style="margin-left:0;">Plan a Record Crawl →</a>
+                        <a href="record-shops/" class="btn btn-map" style="margin-left:0;">Launch Vinyl Store Radar
+                            →</a>
+                        <a href="record-shops/crawl.html?v=2" class="btn" style="margin-left:0;">Plan a Record Crawl
+                            →</a>
                     </div>
                 </div>
                 <div class="crateradar-visual" aria-hidden="true">
