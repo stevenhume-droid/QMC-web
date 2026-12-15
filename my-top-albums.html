@@ -293,7 +293,7 @@
       box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
       max-width: 980px;
       width: 100%;
-      transition: background-color 0.2s ease;
+      transition: background-color 0.2s ease, max-width 0.22s ease;
     }
 
     .canvas-header-wrap {
@@ -648,22 +648,24 @@
 
     .source-tabs {
       display: flex;
+      flex-wrap: wrap;
       background: #161619;
       border-bottom: 1px solid var(--border);
       padding: 0 1.25rem;
-      gap: 1.4rem;
+      gap: 1.15rem;
     }
 
     .source-tab {
       background: none;
       border: none;
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      padding: 0.78rem 0.2rem;
+      padding: 0.76rem 0.15rem;
       cursor: pointer;
       border-bottom: 2px solid transparent;
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
 
     .source-tab:hover {
@@ -958,7 +960,7 @@
   </div>
 
   <div class="helper-bar">
-    <span>Tip: Click any slot to search iTunes/Discogs • Drag filled sleeves to reorder • Click the poster heading to edit text directly.</span>
+    <span>Tip: Click any slot to search iTunes, MusicBrainz, Deezer, or Discogs • Drag filled sleeves to reorder • Click the poster heading to edit text directly.</span>
     <span id="filledStatus">0 / 5 selected</span>
   </div>
 
@@ -971,8 +973,10 @@
       </div>
 
       <div class="source-tabs">
-        <button class="source-tab active" data-tab="itunes">iTunes Search</button>
-        <button class="source-tab" data-tab="discogs">Discogs API Search</button>
+        <button class="source-tab active" data-tab="itunes">iTunes</button>
+        <button class="source-tab" data-tab="musicbrainz">MusicBrainz</button>
+        <button class="source-tab" data-tab="deezer">Deezer</button>
+        <button class="source-tab" data-tab="discogs">Discogs</button>
       </div>
 
       <!-- iTunes Tab -->
@@ -983,6 +987,28 @@
         </div>
         <div class="results-area" id="itunesResults">
           <div class="status-msg">Type an artist or album name above to search iTunes.</div>
+        </div>
+      </div>
+
+      <!-- MusicBrainz + Cover Art Archive Tab -->
+      <div class="tab-content" id="tabMusicbrainz">
+        <div class="search-box">
+          <input type="text" id="mbSearchInput" placeholder="Search artist or album on MusicBrainz..." autocomplete="off">
+          <button class="btn btn-primary" id="mbSearchBtn">Search</button>
+        </div>
+        <div class="results-area" id="mbResults">
+          <div class="status-msg">Search MusicBrainz &amp; Cover Art Archive — ideal for indie, vinyl, archival, and international releases (no API key required).</div>
+        </div>
+      </div>
+
+      <!-- Deezer Tab -->
+      <div class="tab-content" id="tabDeezer">
+        <div class="search-box">
+          <input type="text" id="deezerSearchInput" placeholder="Search artist or album on Deezer..." autocomplete="off">
+          <button class="btn btn-primary" id="deezerSearchBtn">Search</button>
+        </div>
+        <div class="results-area" id="deezerResults">
+          <div class="status-msg">Search Deezer for high-resolution album covers across soul, jazz, rock, electronic, and global catalogues.</div>
         </div>
       </div>
 
@@ -1032,6 +1058,8 @@
     };
 
     let activeSlotIndex = 0;
+    let activeSourceTab = 'itunes';
+    const lastSearchedByTab = { itunes: '', musicbrainz: '', deezer: '', discogs: '' };
     let draggedIndex = null;
     let searchTimeout = null;
     let toastTimer = null;
@@ -1053,6 +1081,7 @@
     const clearBtn = document.getElementById('clearBtn');
     const exportBtn = document.getElementById('exportBtn');
 
+    const canvasPreview = document.getElementById('canvasPreview');
     const albumGrid = document.getElementById('albumGrid');
     const captionList = document.getElementById('captionList');
     const canvasHeader = document.getElementById('canvasHeader');
@@ -1065,11 +1094,21 @@
     const closeModalBtn = document.getElementById('closeModalBtn');
     const sourceTabs = document.querySelectorAll('.source-tab');
     const tabItunes = document.getElementById('tabItunes');
+    const tabMusicbrainz = document.getElementById('tabMusicbrainz');
+    const tabDeezer = document.getElementById('tabDeezer');
     const tabDiscogs = document.getElementById('tabDiscogs');
 
     const itunesSearchInput = document.getElementById('itunesSearchInput');
     const itunesSearchBtn = document.getElementById('itunesSearchBtn');
     const itunesResults = document.getElementById('itunesResults');
+
+    const mbSearchInput = document.getElementById('mbSearchInput');
+    const mbSearchBtn = document.getElementById('mbSearchBtn');
+    const mbResults = document.getElementById('mbResults');
+
+    const deezerSearchInput = document.getElementById('deezerSearchInput');
+    const deezerSearchBtn = document.getElementById('deezerSearchBtn');
+    const deezerResults = document.getElementById('deezerResults');
 
     const discogsSearchInput = document.getElementById('discogsSearchInput');
     const discogsSearchBtn = document.getElementById('discogsSearchBtn');
@@ -1091,7 +1130,7 @@
       const map = {
         3: [
           { cols: 3, label: '3 × 1 (Row)' },
-          { cols: 1, label: '1 × 3 (Strip)' }
+          { cols: 1, label: '1 × 3 (Vertical)' }
         ],
         4: [
           { cols: 4, label: '4 × 1 (Row)' },
@@ -1100,37 +1139,40 @@
         5: [
           { cols: 5, label: '5 × 1 (Wide Row)' },
           { cols: 3, label: '3 + 2 (Centered)' },
-          { cols: 1, label: '1 × 5 (Vertical)' }
+          { cols: 2, label: '2 + 2 + 1 (Vertical)' },
+          { cols: 1, label: '1 × 5 (Vertical)' },
+          { cols: 2, value: 'switch:10:2', label: '2 × 5 (Vertical — Top 10)' }
         ],
         6: [
           { cols: 3, label: '3 × 2 (Landscape)' },
-          { cols: 2, label: '2 × 3 (Portrait)' },
+          { cols: 2, label: '2 × 3 (Vertical)' },
           { cols: 6, label: '6 × 1 (Wide Strip)' }
         ],
         8: [
           { cols: 4, label: '4 × 2 (Landscape)' },
-          { cols: 2, label: '2 × 4 (Portrait)' }
+          { cols: 2, label: '2 × 4 (Vertical)' }
         ],
         9: [
           { cols: 3, label: '3 × 3 (Classic Square)' }
         ],
         10: [
           { cols: 5, label: '5 × 2 (Landscape)' },
-          { cols: 2, label: '2 × 5 (Portrait)' },
+          { cols: 2, label: '2 × 5 (Vertical)' },
           { cols: 4, label: '4 + 4 + 2 (Centered)' }
         ],
         12: [
           { cols: 4, label: '4 × 3 (Landscape)' },
-          { cols: 3, label: '3 × 4 (Portrait)' },
+          { cols: 3, label: '3 × 4 (Vertical)' },
+          { cols: 2, label: '2 × 6 (Vertical)' },
           { cols: 6, label: '6 × 2 (Wide)' }
         ],
         15: [
           { cols: 5, label: '5 × 3 (Landscape)' },
-          { cols: 3, label: '3 × 5 (Portrait)' }
+          { cols: 3, label: '3 × 5 (Vertical)' }
         ],
         20: [
           { cols: 5, label: '5 × 4 (Landscape)' },
-          { cols: 4, label: '4 × 5 (Portrait)' }
+          { cols: 4, label: '4 × 5 (Vertical)' }
         ],
         25: [
           { cols: 5, label: '5 × 5 (Square)' }
@@ -1138,7 +1180,7 @@
       };
       return map[count] || [
         { cols: Math.min(5, count), label: `${Math.min(5, count)} Columns` },
-        { cols: Math.min(3, count), label: `${Math.min(3, count)} Columns` }
+        { cols: Math.min(2, count), label: `${Math.min(2, count)} Columns (Vertical)` }
       ];
     }
 
@@ -1147,15 +1189,15 @@
       layoutSelect.innerHTML = '';
       options.forEach(opt => {
         const el = document.createElement('option');
-        el.value = String(opt.cols);
+        el.value = opt.value || String(opt.cols);
         el.textContent = opt.label;
         layoutSelect.appendChild(el);
       });
 
-      const validCols = options.map(o => o.cols);
-      if (preferredCols && validCols.includes(preferredCols)) {
+      const directCols = options.filter(o => !o.value).map(o => o.cols);
+      if (preferredCols && directCols.includes(preferredCols)) {
         state.cols = preferredCols;
-      } else if (!validCols.includes(state.cols)) {
+      } else if (!directCols.includes(state.cols)) {
         state.cols = options[0].cols;
       }
       layoutSelect.value = String(state.cols);
@@ -1168,7 +1210,7 @@
       });
     }
 
-    function setFavouriteCount(newCount, syncTitleNumber = true) {
+    function setFavouriteCount(newCount, syncTitleNumber = true, preferredCols = null) {
       const prevCount = state.count;
       const clamped = Math.max(1, Math.min(MAX_SLOTS, Number(newCount) || 5));
       state.count = clamped;
@@ -1181,7 +1223,8 @@
         }
       }
 
-      populateLayoutDropdown(getLayoutOptionsForCount(clamped)[0].cols);
+      const targetCols = preferredCols || getLayoutOptionsForCount(clamped)[0].cols;
+      populateLayoutDropdown(targetCols);
       saveState();
       applySettingsToUI();
       renderGrid();
@@ -1249,7 +1292,10 @@
       document.documentElement.style.setProperty('--cols', state.cols);
       document.documentElement.style.setProperty('--canvas-bg', state.bgColor);
 
-      const capCols = state.count <= 5 ? 1 : (state.count <= 10 ? 2 : 3);
+      const previewMaxWidths = { 1: '380px', 2: '560px', 3: '740px' };
+      canvasPreview.style.maxWidth = previewMaxWidths[state.cols] || '980px';
+
+      const capCols = state.cols <= 2 ? 1 : (state.count <= 5 ? 1 : (state.count <= 10 ? 2 : 3));
       captionList.style.setProperty('--cap-cols', capCols);
 
       const isLight = isLightColor(state.bgColor);
@@ -1305,9 +1351,15 @@
           coverContainer.className = 'album-cover-container';
 
           const img = document.createElement('img');
-          img.src = album.coverUrl;
           img.alt = `${album.title} by ${album.artist}`;
           img.crossOrigin = 'anonymous';
+          img.onerror = () => {
+            if (img.crossOrigin) {
+              img.removeAttribute('crossorigin');
+              img.src = album.coverUrl;
+            }
+          };
+          img.src = album.coverUrl;
 
           const sleeveOverlay = document.createElement('div');
           sleeveOverlay.className = 'sleeve-overlay' + (state.sleeveTexture ? '' : ' disabled');
@@ -1414,22 +1466,71 @@
       });
     }
 
+    function getTabInput(tabKey) {
+      if (tabKey === 'musicbrainz') return mbSearchInput;
+      if (tabKey === 'deezer') return deezerSearchInput;
+      if (tabKey === 'discogs') return discogsSearchInput;
+      return itunesSearchInput;
+    }
+
     function openSearchModal(index) {
       activeSlotIndex = index;
       modalTitle.textContent = `Select Album for #${index + 1}`;
       searchModal.classList.add('open');
-      itunesSearchInput.focus();
-      itunesSearchInput.select();
+      const activeInput = getTabInput(activeSourceTab);
+      activeInput.focus();
+      activeInput.select();
     }
 
     function closeSearchModal() {
       searchModal.classList.remove('open');
     }
 
+    function jsonpFetch(url, timeoutMs = 10000) {
+      return new Promise((resolve, reject) => {
+        const cbName = '__albumJsonpCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+        const script = document.createElement('script');
+        let settled = false;
+
+        const cleanup = () => {
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+        };
+
+        const timer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          reject(new Error('JSONP request timed out'));
+        }, timeoutMs);
+
+        window[cbName] = (data) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          reject(new Error('JSONP script failed to load'));
+        };
+
+        const sep = url.includes('?') ? '&' : '?';
+        script.src = `${url}${sep}callback=${cbName}`;
+        document.body.appendChild(script);
+      });
+    }
+
     // iTunes Search
     async function searchItunes(query) {
       const q = query.trim();
       if (!q) return;
+      lastSearchedByTab.itunes = q;
 
       itunesResults.innerHTML = `<div class="status-msg">Searching iTunes for "${escapeHtml(q)}"...</div>`;
 
@@ -1439,7 +1540,7 @@
         const data = await response.json();
 
         if (!data.results || data.results.length === 0) {
-          itunesResults.innerHTML = `<div class="status-msg">No albums found on iTunes. Try another query.</div>`;
+          itunesResults.innerHTML = `<div class="status-msg">No albums found on iTunes. Try switching to MusicBrainz, Deezer, or Discogs above.</div>`;
           return;
         }
 
@@ -1472,10 +1573,151 @@
       }
     }
 
+    // MusicBrainz + Cover Art Archive Search (Open CORS, zero API key)
+    async function searchMusicBrainz(query) {
+      const q = query.trim();
+      if (!q) return;
+      lastSearchedByTab.musicbrainz = q;
+
+      mbResults.innerHTML = `<div class="status-msg">Searching MusicBrainz &amp; Cover Art Archive for "${escapeHtml(q)}"...</div>`;
+
+      try {
+        const url = `https://musicbrainz.org/ws/2/release-group/?query=${encodeURIComponent(q)}&fmt=json&limit=24`;
+        const response = await fetch(url, {
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!response.ok) {
+          throw new Error(`MusicBrainz returned status ${response.status}`);
+        }
+        const data = await response.json();
+        const groups = data['release-groups'] || [];
+
+        if (groups.length === 0) {
+          mbResults.innerHTML = `<div class="status-msg">No releases found on MusicBrainz. Try Deezer, iTunes, or Discogs.</div>`;
+          return;
+        }
+
+        mbResults.innerHTML = '';
+        let remainingCards = groups.length;
+        let loadedCovers = 0;
+
+        groups.forEach(rg => {
+          const title = rg.title || 'Unknown Album';
+          const artist = (rg['artist-credit'] && rg['artist-credit'].length > 0)
+            ? rg['artist-credit'].map(ac => ac.name + (ac.joinphrase || '')).join('').trim()
+            : 'Unknown Artist';
+          const year = rg['first-release-date'] ? rg['first-release-date'].slice(0, 4) : '';
+          const cover500 = `https://coverartarchive.org/release-group/${rg.id}/front-500`;
+          const cover250 = `https://coverartarchive.org/release-group/${rg.id}/front-250`;
+
+          const card = document.createElement('div');
+          card.className = 'result-card';
+
+          const img = document.createElement('img');
+          img.alt = title;
+          img.loading = 'lazy';
+          img.crossOrigin = 'anonymous';
+          let triedFallback = false;
+
+          img.onload = () => {
+            loadedCovers += 1;
+          };
+
+          img.onerror = () => {
+            if (!triedFallback) {
+              triedFallback = true;
+              img.src = cover250;
+            } else {
+              card.remove();
+              remainingCards -= 1;
+              if (remainingCards <= 0 && loadedCovers === 0) {
+                mbResults.innerHTML = `<div class="status-msg">MusicBrainz matched releases, but none had Cover Art Archive artwork. Try Deezer or iTunes above.</div>`;
+              }
+            }
+          };
+
+          img.src = cover500;
+
+          const titleEl = document.createElement('div');
+          titleEl.className = 'result-title';
+          titleEl.textContent = title;
+
+          const artistEl = document.createElement('div');
+          artistEl.className = 'result-artist';
+          artistEl.textContent = year ? `${artist} (${year})` : artist;
+
+          card.appendChild(img);
+          card.appendChild(titleEl);
+          card.appendChild(artistEl);
+
+          card.addEventListener('click', () => {
+            selectAlbum({
+              title,
+              artist,
+              coverUrl: img.currentSrc || cover500
+            });
+          });
+
+          mbResults.appendChild(card);
+        });
+      } catch (err) {
+        mbResults.innerHTML = `<div class="status-msg">Could not reach MusicBrainz (rate limit or network error). Try again in a moment or switch to Deezer / iTunes.</div>`;
+      }
+    }
+
+    // Deezer Search (JSONP, zero API key)
+    async function searchDeezer(query) {
+      const q = query.trim();
+      if (!q) return;
+      lastSearchedByTab.deezer = q;
+
+      deezerResults.innerHTML = `<div class="status-msg">Searching Deezer for "${escapeHtml(q)}"...</div>`;
+
+      try {
+        const url = `https://api.deezer.com/search/album?q=${encodeURIComponent(q)}&limit=24&output=jsonp`;
+        const data = await jsonpFetch(url);
+        const items = (data && Array.isArray(data.data)) ? data.data : [];
+
+        if (items.length === 0) {
+          deezerResults.innerHTML = `<div class="status-msg">No albums found on Deezer. Try iTunes, MusicBrainz, or Discogs.</div>`;
+          return;
+        }
+
+        deezerResults.innerHTML = '';
+        items.forEach(item => {
+          const coverUrl = item.cover_xl || item.cover_big || item.cover_medium || item.cover || '';
+          if (!coverUrl) return;
+          const title = item.title || 'Unknown Album';
+          const artist = (item.artist && item.artist.name) ? item.artist.name : 'Unknown Artist';
+
+          const card = document.createElement('div');
+          card.className = 'result-card';
+          card.innerHTML = `
+            <img src="${coverUrl}" alt="${escapeHtml(title)}" loading="lazy">
+            <div class="result-title">${escapeHtml(title)}</div>
+            <div class="result-artist">${escapeHtml(artist)}</div>
+          `;
+
+          card.addEventListener('click', () => {
+            selectAlbum({
+              title,
+              artist,
+              coverUrl
+            });
+          });
+
+          deezerResults.appendChild(card);
+        });
+      } catch (err) {
+        deezerResults.innerHTML = `<div class="status-msg">Error connecting to Deezer search. Try iTunes or MusicBrainz above.</div>`;
+      }
+    }
+
     // Discogs API Search
     async function searchDiscogs(query) {
       const q = query.trim();
       if (!q) return;
+      lastSearchedByTab.discogs = q;
 
       discogsResults.innerHTML = `<div class="status-msg">Searching Discogs database for "${escapeHtml(q)}"...</div>`;
 
@@ -1605,7 +1847,7 @@
         const count = state.count;
         const cols = Math.min(Number(state.cols) || 5, count);
         const rows = Math.ceil(count / cols);
-        const tileSize = cols <= 3 ? 420 : 360;
+        const tileSize = cols === 1 ? 460 : (cols <= 3 ? 400 : 360);
         const gap = 24;
         const pad = 56;
 
@@ -1616,13 +1858,14 @@
         const headerBottomMargin = (hasTitle || hasSubtitle) ? 28 : 0;
 
         const hasCaptions = state.showTitles;
-        const capCols = count <= 5 ? 1 : (count <= 10 ? 2 : 3);
+        const capCols = cols <= 2 ? 1 : (count <= 5 ? 1 : (count <= 10 ? 2 : 3));
         const captionRowHeight = 32;
         const captionRows = Math.ceil(count / capCols);
         const captionsHeight = hasCaptions ? (captionRows * captionRowHeight + 48) : 0;
 
         const gridContentWidth = cols * tileSize + (cols - 1) * gap;
-        const canvasWidth = Math.max(820, pad * 2 + gridContentWidth);
+        const minCanvasW = cols === 1 ? 600 : (cols === 2 ? 900 : 820);
+        const canvasWidth = Math.max(minCanvasW, pad * 2 + gridContentWidth);
         const gridStartX = (canvasWidth - gridContentWidth) / 2;
         const canvasHeight = pad * 2 + titleHeight + subtitleHeight + headerBottomMargin + rows * tileSize + (rows - 1) * gap + captionsHeight;
 
@@ -1785,7 +2028,7 @@
         link.click();
         showToast(`Downloaded ${link.download}`);
       } catch (err) {
-        alert('Could not generate PNG. Some external image URLs block cross-origin canvas export — try searching via iTunes or uploading the cover locally.');
+        alert('Could not generate PNG. Some external image URLs block cross-origin canvas export — try searching via iTunes or MusicBrainz, or uploading the cover locally.');
         console.error(err);
       } finally {
         exportBtn.disabled = false;
@@ -1848,7 +2091,14 @@
 
       // Layout dropdown
       layoutSelect.addEventListener('change', (e) => {
-        state.cols = Number(e.target.value);
+        const val = String(e.target.value);
+        if (val.startsWith('switch:')) {
+          const [, targetCountStr, targetColsStr] = val.split(':');
+          setFavouriteCount(Number(targetCountStr), true, Number(targetColsStr));
+          showToast(`Switched to Top ${targetCountStr} (${targetColsStr} × ${Math.ceil(Number(targetCountStr) / Number(targetColsStr))} Vertical)`);
+          return;
+        }
+        state.cols = Number(val);
         saveState();
         applySettingsToUI();
       });
@@ -1975,20 +2225,45 @@
         }
       });
 
-      // Source Tabs switching
+      // Source Tabs switching (carries over current query seamlessly)
+      const tabPanels = {
+        itunes: tabItunes,
+        musicbrainz: tabMusicbrainz,
+        deezer: tabDeezer,
+        discogs: tabDiscogs
+      };
+      const tabSearchers = {
+        itunes: searchItunes,
+        musicbrainz: searchMusicBrainz,
+        deezer: searchDeezer,
+        discogs: searchDiscogs
+      };
+
       sourceTabs.forEach(tab => {
         tab.addEventListener('click', () => {
+          const prevInput = getTabInput(activeSourceTab);
+          const carriedQuery = prevInput ? prevInput.value.trim() : '';
+
           sourceTabs.forEach(t => t.classList.remove('active'));
           tab.classList.add('active');
+          Object.values(tabPanels).forEach(panel => panel.classList.remove('active'));
+
           const targetTab = tab.dataset.tab;
-          if (targetTab === 'itunes') {
-            tabItunes.classList.add('active');
-            tabDiscogs.classList.remove('active');
-            itunesSearchInput.focus();
-          } else {
-            tabDiscogs.classList.add('active');
-            tabItunes.classList.remove('active');
-            discogsSearchInput.focus();
+          activeSourceTab = targetTab;
+          if (tabPanels[targetTab]) {
+            tabPanels[targetTab].classList.add('active');
+          }
+
+          const nextInput = getTabInput(targetTab);
+          if (nextInput) {
+            if (carriedQuery && nextInput.value.trim() !== carriedQuery) {
+              nextInput.value = carriedQuery;
+            }
+            nextInput.focus();
+            const qToRun = nextInput.value.trim();
+            if (qToRun && lastSearchedByTab[targetTab] !== qToRun && tabSearchers[targetTab]) {
+              tabSearchers[targetTab](qToRun);
+            }
           }
         });
       });
@@ -2001,6 +2276,22 @@
         clearTimeout(searchTimeout);
         if (itunesSearchInput.value.trim().length > 2) {
           searchTimeout = setTimeout(() => searchItunes(itunesSearchInput.value), 400);
+        }
+      });
+
+      mbSearchBtn.addEventListener('click', () => searchMusicBrainz(mbSearchInput.value));
+      mbSearchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') searchMusicBrainz(mbSearchInput.value);
+      });
+
+      deezerSearchBtn.addEventListener('click', () => searchDeezer(deezerSearchInput.value));
+      deezerSearchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') searchDeezer(deezerSearchInput.value);
+      });
+      deezerSearchInput.addEventListener('input', () => {
+        clearTimeout(searchTimeout);
+        if (deezerSearchInput.value.trim().length > 2) {
+          searchTimeout = setTimeout(() => searchDeezer(deezerSearchInput.value), 450);
         }
       });
 
