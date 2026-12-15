@@ -524,6 +524,71 @@
       border-color: var(--accent-hover);
     }
 
+    .btn-facebook {
+      background: #1877F2;
+      border-color: #1877F2;
+      color: #fff;
+    }
+
+    .btn-facebook:hover {
+      background: #1464cc;
+      border-color: #1464cc;
+      color: #fff;
+    }
+
+    /* Share to Facebook Modal */
+    .share-modal {
+      max-width: 480px;
+    }
+
+    .share-modal-body {
+      padding: 1.15rem 1.25rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      align-items: center;
+      text-align: center;
+      overflow-y: auto;
+    }
+
+    .share-preview-img {
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+      object-fit: contain;
+    }
+
+    .share-status-pill {
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .share-actions-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .share-actions-grid .btn {
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .share-actions-grid .btn-full {
+      grid-column: 1 / -1;
+      padding: 0.68rem 1rem;
+      font-size: 0.9rem;
+    }
+
     .btn:disabled {
       opacity: 0.5;
       cursor: not-allowed;
@@ -1321,6 +1386,12 @@
       <button type="button" class="btn" id="copyListBtn" title="Copy numbered list text for social media">Copy Text</button>
       <button type="button" class="btn" id="clearBtn" title="Clear visible slots">Clear</button>
       <button type="button" class="btn btn-primary" id="exportBtn">Download PNG</button>
+      <button type="button" class="btn btn-facebook" id="shareFbBtn" title="Share your poster to the QMC Facebook Group">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+        </svg>
+        Share to Facebook
+      </button>
     </div>
   </div>
 
@@ -1420,6 +1491,31 @@
     </div>
   </div>
 
+  <!-- Share to Facebook Modal (Desktop / Fallback) -->
+  <div class="modal-backdrop" id="fbShareModal">
+    <div class="modal share-modal">
+      <div class="modal-header">
+        <h2>Share to QMC Facebook</h2>
+        <button type="button" class="close-modal" id="closeFbShareModalBtn">&times;</button>
+      </div>
+      <div class="share-modal-body">
+        <img id="fbSharePreviewImg" class="share-preview-img" alt="Poster preview">
+        <div class="share-status-pill" id="fbShareStatus">Preparing your poster...</div>
+        <div class="share-actions-grid">
+          <a href="https://www.facebook.com/share/g/18iS5o58EB/?mibextid=wwXIfr" target="_blank" rel="noopener" class="btn btn-facebook btn-full" id="openQmcFbBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+            </svg>
+            Open QMC Facebook Group ↗
+          </a>
+          <button type="button" class="btn" id="fbCopyImgBtn">Copy Image (Ctrl+V)</button>
+          <button type="button" class="btn" id="fbCopyCaptionBtn">Copy Text List</button>
+          <button type="button" class="btn btn-full" id="fbDownloadAgainBtn">Download PNG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -1470,6 +1566,16 @@
     const copyListBtn = document.getElementById('copyListBtn');
     const clearBtn = document.getElementById('clearBtn');
     const exportBtn = document.getElementById('exportBtn');
+    const shareFbBtn = document.getElementById('shareFbBtn');
+
+    const fbShareModal = document.getElementById('fbShareModal');
+    const closeFbShareModalBtn = document.getElementById('closeFbShareModalBtn');
+    const fbSharePreviewImg = document.getElementById('fbSharePreviewImg');
+    const fbShareStatus = document.getElementById('fbShareStatus');
+    const fbCopyImgBtn = document.getElementById('fbCopyImgBtn');
+    const fbCopyCaptionBtn = document.getElementById('fbCopyCaptionBtn');
+    const fbDownloadAgainBtn = document.getElementById('fbDownloadAgainBtn');
+    let lastRenderedShare = null;
 
     const canvasPreview = document.getElementById('canvasPreview');
     const canvasHeaderWrap = document.getElementById('canvasHeaderWrap');
@@ -2286,7 +2392,7 @@
       closeSearchModal();
     }
 
-    function copyFormattedList() {
+    function getFormattedListText() {
       const visibleAlbums = state.albums.slice(0, state.count);
       const lines = [];
       if (state.title.trim()) lines.push(state.title.trim());
@@ -2295,8 +2401,11 @@
       visibleAlbums.forEach((album, idx) => {
         lines.push(album ? `${idx + 1}. ${album.artist} – ${album.title}` : `${idx + 1}. —`);
       });
+      return lines.join('\n');
+    }
 
-      const text = lines.join('\n');
+    function copyFormattedList() {
+      const text = getFormattedListText();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
           showToast('Album list copied to clipboard!');
@@ -2330,21 +2439,10 @@
       return (slug || `my-top-${fallbackCount}-albums`) + '.png';
     }
 
-    // High-Res HTML5 Canvas Export (Adapts dynamically to any count & layout)
-    async function exportGridToPNG() {
+    // High-Res HTML5 Canvas Renderer (Shared by Download PNG & Share to Facebook)
+    async function renderPosterCanvas() {
       const visibleAlbums = state.albums.slice(0, state.count);
-      const filledCount = visibleAlbums.filter(Boolean).length;
-      if (filledCount === 0) {
-        showToast('Add at least one album before downloading!');
-        return;
-      }
-
-      const originalText = exportBtn.textContent;
-      exportBtn.disabled = true;
-      exportBtn.textContent = 'Generating PNG...';
-
-      try {
-        const count = state.count;
+      const count = state.count;
         const cols = Math.min(Number(state.cols) || 5, count);
         const rows = Math.ceil(count / cols);
         const tileSize = cols === 1 ? 460 : (cols <= 3 ? 400 : 360);
@@ -2620,19 +2718,108 @@
           }
         }
 
-        // Trigger Download
+        const filename = slugifyFilename(state.title, state.count);
         const dataUrl = canvas.toDataURL('image/png');
-        const link = document.createElement('a');
-        link.download = slugifyFilename(state.title, state.count);
-        link.href = dataUrl;
-        link.click();
-        showToast(`Downloaded ${link.download}`);
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+        return { canvas, filename, dataUrl, blob };
+    }
+
+    function triggerDownloadDataUrl(dataUrl, filename) {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = dataUrl;
+      link.click();
+    }
+
+    async function exportGridToPNG() {
+      const visibleAlbums = state.albums.slice(0, state.count);
+      if (visibleAlbums.filter(Boolean).length === 0) {
+        showToast('Add at least one album before downloading!');
+        return;
+      }
+
+      const originalText = exportBtn.textContent;
+      exportBtn.disabled = true;
+      exportBtn.textContent = 'Generating PNG...';
+
+      try {
+        const { dataUrl, filename } = await renderPosterCanvas();
+        triggerDownloadDataUrl(dataUrl, filename);
+        showToast(`Downloaded ${filename}`);
       } catch (err) {
         alert('Could not generate PNG. Some external image URLs block cross-origin canvas export — try searching via iTunes or MusicBrainz, or uploading the cover locally.');
         console.error(err);
       } finally {
         exportBtn.disabled = false;
         exportBtn.textContent = originalText;
+      }
+    }
+
+    async function copyBlobImageToClipboard(blob) {
+      if (!blob || !navigator.clipboard || typeof ClipboardItem === 'undefined') return false;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function closeFbShareModal() {
+      fbShareModal.classList.remove('open');
+    }
+
+    async function shareToFacebook() {
+      const visibleAlbums = state.albums.slice(0, state.count);
+      if (visibleAlbums.filter(Boolean).length === 0) {
+        showToast('Add at least one album before sharing!');
+        return;
+      }
+
+      const originalHtml = shareFbBtn.innerHTML;
+      shareFbBtn.disabled = true;
+      shareFbBtn.textContent = 'Preparing...';
+
+      try {
+        const rendered = await renderPosterCanvas();
+        lastRenderedShare = rendered;
+        const captionText = getFormattedListText();
+
+        // 1) Mobile / native OS share sheet with PNG image attached (direct tap to Facebook!)
+        if (rendered.blob && typeof File !== 'undefined' && navigator.share && navigator.canShare) {
+          const shareFile = new File([rendered.blob], rendered.filename, { type: 'image/png' });
+          if (navigator.canShare({ files: [shareFile] })) {
+            try {
+              await navigator.share({
+                files: [shareFile],
+                title: state.title.trim() || `My Top ${state.count} Albums`,
+                text: captionText
+              });
+              showToast('Opened share sheet with your poster!');
+              return;
+            } catch (shareErr) {
+              if (shareErr && shareErr.name === 'AbortError') return;
+              // Fall through to desktop share dialog
+            }
+          }
+        }
+
+        // 2) Desktop / fallback flow: copy PNG to clipboard (for instant Ctrl+V in Facebook) + open Share dialog
+        fbSharePreviewImg.src = rendered.dataUrl;
+        const copiedImg = await copyBlobImageToClipboard(rendered.blob);
+        if (copiedImg) {
+          fbShareStatus.innerHTML = '<strong>Poster image copied to your clipboard!</strong><br>Click <strong>Open QMC Facebook Group</strong> below, click "Write something…" and press <strong>Ctrl+V</strong> (or Cmd+V) to attach your poster.';
+        } else {
+          triggerDownloadDataUrl(rendered.dataUrl, rendered.filename);
+          fbShareStatus.innerHTML = `<strong>Downloaded ${escapeHtml(rendered.filename)}!</strong><br>Click <strong>Open QMC Facebook Group</strong> below and attach the saved PNG from your Downloads folder.`;
+        }
+        fbShareModal.classList.add('open');
+      } catch (err) {
+        alert('Could not prepare poster image. Some external cover URLs block cross-origin canvas export — try iTunes, MusicBrainz, or uploading a local cover.');
+        console.error(err);
+      } finally {
+        shareFbBtn.disabled = false;
+        shareFbBtn.innerHTML = originalHtml;
       }
     }
 
@@ -2869,6 +3056,23 @@
       });
 
       exportBtn.addEventListener('click', exportGridToPNG);
+      shareFbBtn.addEventListener('click', shareToFacebook);
+
+      closeFbShareModalBtn.addEventListener('click', closeFbShareModal);
+      fbShareModal.addEventListener('click', (e) => {
+        if (e.target === fbShareModal) closeFbShareModal();
+      });
+      fbCopyImgBtn.addEventListener('click', async () => {
+        if (!lastRenderedShare || !lastRenderedShare.blob) return;
+        const ok = await copyBlobImageToClipboard(lastRenderedShare.blob);
+        showToast(ok ? 'Poster image copied! Press Ctrl+V in Facebook.' : 'Browser blocked image copy — use Download PNG below.');
+      });
+      fbCopyCaptionBtn.addEventListener('click', copyFormattedList);
+      fbDownloadAgainBtn.addEventListener('click', () => {
+        if (!lastRenderedShare) return;
+        triggerDownloadDataUrl(lastRenderedShare.dataUrl, lastRenderedShare.filename);
+        showToast(`Downloaded ${lastRenderedShare.filename}`);
+      });
 
       closeModalBtn.addEventListener('click', closeSearchModal);
       searchModal.addEventListener('click', (e) => {
@@ -2876,8 +3080,9 @@
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && searchModal.classList.contains('open')) {
-          closeSearchModal();
+        if (e.key === 'Escape') {
+          if (searchModal.classList.contains('open')) closeSearchModal();
+          if (fbShareModal.classList.contains('open')) closeFbShareModal();
         }
       });
 
