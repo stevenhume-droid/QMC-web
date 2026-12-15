@@ -956,6 +956,57 @@
       margin-right: 4px;
     }
 
+    /* Poster QR Footer */
+    .canvas-qr-footer {
+      margin-top: calc(var(--gap) + 6px);
+      padding-top: 14px;
+      border-top: 1px solid rgba(128, 128, 140, 0.25);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .canvas-qr-footer.visible {
+      display: flex;
+    }
+
+    .canvas-qr-text {
+      text-align: left;
+      min-width: 0;
+    }
+
+    .canvas-qr-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .canvas-qr-sub {
+      font-size: 0.74rem;
+      margin-top: 2px;
+      opacity: 0.82;
+    }
+
+    .canvas-qr-box {
+      width: 74px;
+      height: 74px;
+      background: #ffffff;
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid rgba(18, 18, 20, 0.14);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    .canvas-qr-box img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+    }
+
     .helper-bar {
       max-width: 980px;
       width: 100%;
@@ -1419,6 +1470,11 @@
         QMC Logo
       </label>
 
+      <label class="toggle-label">
+        <input type="checkbox" id="showQrToggle" checked>
+        QMC QR
+      </label>
+
       <button type="button" class="btn" id="copyListBtn" title="Copy numbered list text for social media">Copy Text</button>
       <button type="button" class="btn" id="clearBtn" title="Clear visible slots">Clear</button>
       <button type="button" class="btn btn-primary" id="exportBtn">Download PNG</button>
@@ -1444,6 +1500,15 @@
     </div>
     <div class="album-grid" id="albumGrid"></div>
     <div class="caption-list" id="captionList"></div>
+    <div class="canvas-qr-footer visible" id="canvasQrFooter">
+      <div class="canvas-qr-text">
+        <div class="canvas-qr-title" id="canvasQrTitle">Queensferry Music Collective</div>
+        <div class="canvas-qr-sub" id="canvasQrSub">Scan QR to join QMC &amp; create your own Top Albums</div>
+      </div>
+      <div class="canvas-qr-box">
+        <img src="qmc-qr.png?v=1" alt="Queensferry Music Collective QR Code">
+      </div>
+    </div>
   </div>
 
   <div class="helper-bar">
@@ -1570,6 +1635,7 @@
     const DEFAULT_SUBTITLE = 'A QMC Community Choice!';
     const DEFAULT_BG_COLOR = '#ffffff';
     const QMC_LOGO_PATH = 'qmc-logo.png?v=2';
+    const QMC_QR_PATH = 'qmc-qr.png?v=1';
 
     let state = {
       count: 5,
@@ -1583,6 +1649,7 @@
       showNumbers: true,
       sleeveTexture: true,
       showLogo: true,
+      showQr: true,
       discogsToken: '',
       albums: Array(MAX_SLOTS).fill(null)
     };
@@ -1609,6 +1676,7 @@
     const showNumbersToggle = document.getElementById('showNumbersToggle');
     const sleeveTextureToggle = document.getElementById('sleeveTextureToggle');
     const showLogoToggle = document.getElementById('showLogoToggle');
+    const showQrToggle = document.getElementById('showQrToggle');
     const copyListBtn = document.getElementById('copyListBtn');
     const clearBtn = document.getElementById('clearBtn');
     const exportBtn = document.getElementById('exportBtn');
@@ -1626,6 +1694,9 @@
     const canvasPreview = document.getElementById('canvasPreview');
     const canvasHeaderWrap = document.getElementById('canvasHeaderWrap');
     const canvasLogoBadge = document.getElementById('canvasLogoBadge');
+    const canvasQrFooter = document.getElementById('canvasQrFooter');
+    const canvasQrTitle = document.getElementById('canvasQrTitle');
+    const canvasQrSub = document.getElementById('canvasQrSub');
     const albumGrid = document.getElementById('albumGrid');
     const captionList = document.getElementById('captionList');
     const canvasHeader = document.getElementById('canvasHeader');
@@ -1805,6 +1876,9 @@
           if (parsed.showLogo === undefined) {
             state.showLogo = true;
           }
+          if (parsed.showQr === undefined) {
+            state.showQr = true;
+          }
         }
         if (!state.discogsToken) {
           const sharedToken = localStorage.getItem('qmc_discogs_user_token')
@@ -1846,6 +1920,7 @@
       showNumbersToggle.checked = Boolean(state.showNumbers);
       sleeveTextureToggle.checked = Boolean(state.sleeveTexture);
       showLogoToggle.checked = Boolean(state.showLogo);
+      showQrToggle.checked = Boolean(state.showQr);
       if (state.discogsToken) discogsTokenInput.value = state.discogsToken;
 
       updatePresetChips();
@@ -1884,6 +1959,10 @@
       canvasHeaderWrap.classList.toggle('empty-all', !state.showLogo && !hasHeading && !hasSub);
 
       captionList.classList.toggle('visible', Boolean(state.showTitles));
+
+      canvasQrFooter.classList.toggle('visible', Boolean(state.showQr));
+      canvasQrTitle.style.color = isLight ? '#121214' : '#ffffff';
+      canvasQrSub.style.color = isLight ? '#44444d' : 'rgba(255, 255, 255, 0.84)';
 
       document.title = state.title.trim()
         ? `${state.title.trim()} — Vinyl Grid Builder`
@@ -2497,8 +2576,12 @@
 
         const hasTitle = state.title.trim().length > 0;
         const hasSubtitle = state.subtitle.trim().length > 0;
-        const logoImg = state.showLogo ? await loadImage(QMC_LOGO_PATH) : null;
+        const [logoImg, qrImg] = await Promise.all([
+          state.showLogo ? loadImage(QMC_LOGO_PATH) : Promise.resolve(null),
+          state.showQr ? loadImage(QMC_QR_PATH) : Promise.resolve(null)
+        ]);
         const hasLogo = Boolean(logoImg);
+        const hasQr = Boolean(qrImg);
         const stackLogoAbove = hasLogo && cols === 1 && (hasTitle || hasSubtitle);
         const logoSize = cols === 1 ? 148 : 168;
         const titleHeight = hasTitle ? 58 : 0;
@@ -2517,12 +2600,13 @@
         const captionRowHeight = 32;
         const captionRows = Math.ceil(count / capCols);
         const captionsHeight = hasCaptions ? (captionRows * captionRowHeight + 48) : 0;
+        const qrFooterHeight = hasQr ? 172 : 0;
 
         const gridContentWidth = cols * tileSize + (cols - 1) * gap;
         const minCanvasW = cols === 1 ? 600 : (cols === 2 ? 900 : 820);
         const canvasWidth = Math.max(minCanvasW, pad * 2 + gridContentWidth);
         const gridStartX = (canvasWidth - gridContentWidth) / 2;
-        const canvasHeight = pad * 2 + headerBlockHeight + headerBottomMargin + rows * tileSize + (rows - 1) * gap + captionsHeight;
+        const canvasHeight = pad * 2 + headerBlockHeight + headerBottomMargin + rows * tileSize + (rows - 1) * gap + captionsHeight + qrFooterHeight;
 
         const canvas = document.createElement('canvas');
         canvas.width = canvasWidth;
@@ -2788,6 +2872,48 @@
             ctx.fillStyle = secondaryTextColor;
             ctx.fillText(truncateText(ctx, label, capColWidth - numW - 18), x + numW, y);
           }
+        }
+
+        // Draw QMC QR Code Footer (128x128 integer-scaled QR inside crisp white card)
+        if (hasQr) {
+          const qrDividerY = yOffset + rows * tileSize + (rows - 1) * gap + captionsHeight + 24;
+          ctx.strokeStyle = dividerColor;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(gridStartX, qrDividerY);
+          ctx.lineTo(gridStartX + gridContentWidth, qrDividerY);
+          ctx.stroke();
+
+          const qrImgSize = 128;
+          const qrPad = 6;
+          const qrBoxSize = qrImgSize + qrPad * 2;
+          const qrBoxX = gridStartX + gridContentWidth - qrBoxSize;
+          const qrBoxY = qrDividerY + 18;
+
+          ctx.save();
+          ctx.fillStyle = '#ffffff';
+          roundRect(ctx, qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 12);
+          ctx.fill();
+          ctx.strokeStyle = isLight ? 'rgba(18, 18, 20, 0.16)' : 'rgba(255, 255, 255, 0.25)';
+          ctx.lineWidth = 1.5;
+          roundRect(ctx, qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 12);
+          ctx.stroke();
+          ctx.restore();
+
+          drawImageHighQuality(ctx, qrImg, qrBoxX + qrPad, qrBoxY + qrPad, qrImgSize, qrImgSize);
+
+          const qrTextMaxW = gridContentWidth - qrBoxSize - 24;
+          const qrTextCenterY = qrBoxY + qrBoxSize / 2;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+
+          ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          ctx.fillStyle = primaryTextColor;
+          ctx.fillText(truncateText(ctx, 'QUEENSFERRY MUSIC COLLECTIVE', qrTextMaxW), gridStartX, qrTextCenterY - 15);
+
+          ctx.font = '500 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          ctx.fillStyle = secondaryTextColor;
+          ctx.fillText(truncateText(ctx, 'Scan QR to join QMC & build your own Top Albums', qrTextMaxW), gridStartX, qrTextCenterY + 15);
         }
 
         const filename = slugifyFilename(state.title, state.count);
@@ -3096,6 +3222,7 @@
         state.bgColor = DEFAULT_BG_COLOR;
         state.bgColorCustomized = false;
         state.showLogo = true;
+        state.showQr = true;
         gridTitleInput.value = state.title;
         gridSubtitleInput.value = state.subtitle;
         saveState();
@@ -3156,6 +3283,12 @@
 
       showLogoToggle.addEventListener('change', (e) => {
         state.showLogo = e.target.checked;
+        saveState();
+        applySettingsToUI();
+      });
+
+      showQrToggle.addEventListener('change', (e) => {
+        state.showQr = e.target.checked;
         saveState();
         applySettingsToUI();
       });
