@@ -989,6 +989,19 @@
       opacity: 0.82;
     }
 
+    .canvas-qr-link {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+
+    .canvas-qr-link:hover {
+      text-decoration: underline;
+    }
+
     .canvas-qr-box {
       width: 74px;
       height: 74px;
@@ -1504,6 +1517,7 @@
       <div class="canvas-qr-text">
         <div class="canvas-qr-title" id="canvasQrTitle">Queensferry Music Collective</div>
         <div class="canvas-qr-sub" id="canvasQrSub">Scan QR to join QMC &amp; create your own Top Albums</div>
+        <a href="https://qmcspins.me" target="_blank" rel="noopener" class="canvas-qr-link" id="canvasQrLink">qmcspins.me</a>
       </div>
       <div class="canvas-qr-box">
         <img src="qmc-qr.png?v=1" alt="Queensferry Music Collective QR Code">
@@ -1697,6 +1711,7 @@
     const canvasQrFooter = document.getElementById('canvasQrFooter');
     const canvasQrTitle = document.getElementById('canvasQrTitle');
     const canvasQrSub = document.getElementById('canvasQrSub');
+    const canvasQrLink = document.getElementById('canvasQrLink');
     const albumGrid = document.getElementById('albumGrid');
     const captionList = document.getElementById('captionList');
     const canvasHeader = document.getElementById('canvasHeader');
@@ -1963,6 +1978,7 @@
       canvasQrFooter.classList.toggle('visible', Boolean(state.showQr));
       canvasQrTitle.style.color = isLight ? '#121214' : '#ffffff';
       canvasQrSub.style.color = isLight ? '#44444d' : 'rgba(255, 255, 255, 0.84)';
+      canvasQrLink.style.color = isLight ? '#a01b24' : '#ffffff';
 
       document.title = state.title.trim()
         ? `${state.title.trim()} — Vinyl Grid Builder`
@@ -2526,6 +2542,8 @@
       visibleAlbums.forEach((album, idx) => {
         lines.push(album ? `${idx + 1}. ${album.artist} – ${album.title}` : `${idx + 1}. —`);
       });
+      lines.push('');
+      lines.push('Made at https://qmcspins.me');
       return lines.join('\n');
     }
 
@@ -2909,11 +2927,15 @@
 
           ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
           ctx.fillStyle = primaryTextColor;
-          ctx.fillText(truncateText(ctx, 'QUEENSFERRY MUSIC COLLECTIVE', qrTextMaxW), gridStartX, qrTextCenterY - 15);
+          ctx.fillText(truncateText(ctx, 'QUEENSFERRY MUSIC COLLECTIVE', qrTextMaxW), gridStartX, qrTextCenterY - 28);
 
-          ctx.font = '500 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          ctx.font = '500 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
           ctx.fillStyle = secondaryTextColor;
-          ctx.fillText(truncateText(ctx, 'Scan QR to join QMC & build your own Top Albums', qrTextMaxW), gridStartX, qrTextCenterY + 15);
+          ctx.fillText(truncateText(ctx, 'Scan QR to join QMC & build your own Top Albums', qrTextMaxW), gridStartX, qrTextCenterY);
+
+          ctx.font = '800 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          ctx.fillStyle = isLight ? '#a01b24' : '#ffffff';
+          ctx.fillText(truncateText(ctx, 'qmcspins.me', qrTextMaxW), gridStartX, qrTextCenterY + 28);
         }
 
         const filename = slugifyFilename(state.title, state.count);
