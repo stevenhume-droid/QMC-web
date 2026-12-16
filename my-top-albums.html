@@ -792,6 +792,215 @@
       color: rgba(255, 255, 255, 0.8);
     }
 
+    /* Commentary Mode Layouts (1 × N Vertical: Side-by-Side & Overlay) */
+    .album-grid.mode-side {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 16px;
+    }
+
+    .commentary-row {
+      display: grid;
+      grid-template-columns: 196px 1fr;
+      gap: 18px;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .commentary-row .slot {
+      width: 100%;
+    }
+
+    .commentary-cell {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(128, 128, 140, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      text-align: left;
+      min-width: 0;
+    }
+
+    .canvas-preview.is-light .commentary-cell {
+      background: rgba(18, 18, 20, 0.035);
+      border-color: rgba(18, 18, 20, 0.12);
+    }
+
+    .commentary-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .commentary-rank {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .commentary-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .commentary-artist {
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 9px;
+      opacity: 0.86;
+    }
+
+    .commentary-divider {
+      height: 1px;
+      width: 38px;
+      margin-bottom: 9px;
+      background: currentColor;
+      opacity: 0.24;
+    }
+
+    .commentary-input {
+      width: 100%;
+      flex: 1;
+      min-height: 82px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 5px 6px;
+      margin: -5px -6px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      line-height: 1.48;
+      color: inherit;
+      resize: vertical;
+      outline: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .commentary-input:hover {
+      background: rgba(128, 128, 140, 0.08);
+      border-color: rgba(128, 128, 140, 0.22);
+    }
+
+    .commentary-input:focus {
+      background: rgba(128, 128, 140, 0.12);
+      border-color: var(--accent);
+    }
+
+    .commentary-input::placeholder {
+      color: inherit;
+      opacity: 0.45;
+      font-style: italic;
+    }
+
+    /* Overlay Commentary on 1 × N Vertical Cover */
+    .album-grid.mode-overlay {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 16px;
+    }
+
+    .album-grid.mode-overlay .slot {
+      width: 100%;
+    }
+
+    .album-grid.mode-overlay .slot-overlay {
+      justify-content: flex-start;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 32%);
+      pointer-events: none;
+    }
+
+    .album-grid.mode-overlay .slot-overlay .remove-btn {
+      pointer-events: auto;
+    }
+
+    .album-grid.mode-overlay .slot-overlay .slot-meta {
+      display: none;
+    }
+
+    .slot-commentary-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 6;
+      padding: 36px 14px 12px;
+      background: linear-gradient(to top, rgba(8, 8, 12, 0.92) 0%, rgba(8, 8, 12, 0.78) 62%, rgba(8, 8, 12, 0) 100%);
+      color: #ffffff;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .overlay-album-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.22;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+    }
+
+    .overlay-album-artist {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 4px;
+    }
+
+    .commentary-overlay-input {
+      width: 100%;
+      min-height: 52px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      line-height: 1.38;
+      color: #ffffff;
+      resize: vertical;
+      outline: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .commentary-overlay-input:hover,
+    .commentary-overlay-input:focus {
+      background: rgba(0, 0, 0, 0.52);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .commentary-overlay-input::placeholder {
+      color: rgba(255, 255, 255, 0.65);
+      font-style: italic;
+    }
+
+    @media (max-width: 580px) {
+      .commentary-row {
+        grid-template-columns: 120px 1fr;
+        gap: 10px;
+      }
+      .commentary-cell {
+        padding: 10px 11px;
+      }
+      .commentary-title {
+        font-size: 0.88rem;
+      }
+      .commentary-input {
+        min-height: 62px;
+        font-size: 0.8rem;
+      }
+    }
+
     .slot.drag-over {
       outline: 3px solid var(--accent);
       transform: scale(0.97);
@@ -1457,6 +1666,15 @@
       </div>
 
       <div class="control-group">
+        <label for="commentaryModeSelect">Commentary:</label>
+        <select id="commentaryModeSelect" title="Add personal commentary next to or over each cover (uses 1 × N vertical layout)">
+          <option value="off">Off</option>
+          <option value="side">Side-by-Side</option>
+          <option value="overlay">Overlay on Cover</option>
+        </select>
+      </div>
+
+      <div class="control-group">
         <label for="gridTitle">Heading:</label>
         <input type="text" id="gridTitle" placeholder="e.g. My Top 5 Albums 2026" maxlength="70">
       </div>
@@ -1696,6 +1914,7 @@
     let state = {
       count: 5,
       cols: 5,
+      commentaryMode: 'off', // 'off' | 'side' | 'overlay'
       title: 'My Top 5 Albums 2026',
       subtitle: DEFAULT_SUBTITLE,
       subtitleCustomized: false,
@@ -1707,7 +1926,8 @@
       showLogo: true,
       showQr: true,
       discogsToken: '',
-      albums: Array(MAX_SLOTS).fill(null)
+      albums: Array(MAX_SLOTS).fill(null),
+      comments: Array(MAX_SLOTS).fill('')
     };
 
     let activeSlotIndex = 0;
@@ -1722,6 +1942,7 @@
     const countPills = document.querySelectorAll('.count-pill');
     const customCountSelect = document.getElementById('customCountSelect');
     const layoutSelect = document.getElementById('layoutSelect');
+    const commentaryModeSelect = document.getElementById('commentaryModeSelect');
     const gridTitleInput = document.getElementById('gridTitle');
     const gridSubtitleInput = document.getElementById('gridSubtitle');
     const presetChips = document.querySelectorAll('.preset-chip[data-template]');
@@ -1802,27 +2023,37 @@
       const map = {
         3: [
           { cols: 3, label: '3 × 1 (Row)' },
-          { cols: 1, label: '1 × 3 (Vertical)' }
+          { cols: 1, label: '1 × 3 (Vertical)' },
+          { cols: 1, value: 'commentary:side', label: '1 × 3 + Commentary (Side-by-Side)' },
+          { cols: 1, value: 'commentary:overlay', label: '1 × 3 + Commentary (Overlay)' }
         ],
         4: [
           { cols: 4, label: '4 × 1 (Row)' },
-          { cols: 2, label: '2 × 2 (Square)' }
+          { cols: 2, label: '2 × 2 (Square)' },
+          { cols: 1, value: 'commentary:side', label: '1 × 4 + Commentary (Side-by-Side)' },
+          { cols: 1, value: 'commentary:overlay', label: '1 × 4 + Commentary (Overlay)' }
         ],
         5: [
           { cols: 5, label: '5 × 1 (Wide Row)' },
           { cols: 3, label: '3 + 2 (Centered)' },
           { cols: 2, label: '2 + 2 + 1 (Vertical)' },
           { cols: 1, label: '1 × 5 (Vertical)' },
+          { cols: 1, value: 'commentary:side', label: '1 × 5 + Commentary (Side-by-Side)' },
+          { cols: 1, value: 'commentary:overlay', label: '1 × 5 + Commentary (Overlay)' },
           { cols: 2, value: 'switch:10:2', label: '2 × 5 (Vertical — Top 10)' }
         ],
         6: [
           { cols: 3, label: '3 × 2 (Landscape)' },
           { cols: 2, label: '2 × 3 (Vertical)' },
-          { cols: 6, label: '6 × 1 (Wide Strip)' }
+          { cols: 6, label: '6 × 1 (Wide Strip)' },
+          { cols: 1, value: 'commentary:side', label: '1 × 6 + Commentary (Side-by-Side)' },
+          { cols: 1, value: 'commentary:overlay', label: '1 × 6 + Commentary (Overlay)' }
         ],
         8: [
           { cols: 4, label: '4 × 2 (Landscape)' },
-          { cols: 2, label: '2 × 4 (Vertical)' }
+          { cols: 2, label: '2 × 4 (Vertical)' },
+          { cols: 1, value: 'commentary:side', label: '1 × 8 + Commentary (Side-by-Side)' },
+          { cols: 1, value: 'commentary:overlay', label: '1 × 8 + Commentary (Overlay)' }
         ],
         9: [
           { cols: 3, label: '3 × 3 (Classic Square)' }
@@ -1830,7 +2061,9 @@
         10: [
           { cols: 5, label: '5 × 2 (Landscape)' },
           { cols: 2, label: '2 × 5 (Vertical)' },
-          { cols: 4, label: '4 + 4 + 2 (Centered)' }
+          { cols: 4, label: '4 + 4 + 2 (Centered)' },
+          { cols: 1, value: 'commentary:side', label: '1 × 10 + Commentary (Side-by-Side)' },
+          { cols: 1, value: 'commentary:overlay', label: '1 × 10 + Commentary (Overlay)' }
         ],
         12: [
           { cols: 4, label: '4 × 3 (Landscape)' },
@@ -1852,8 +2085,22 @@
       };
       return map[count] || [
         { cols: Math.min(5, count), label: `${Math.min(5, count)} Columns` },
-        { cols: Math.min(2, count), label: `${Math.min(2, count)} Columns (Vertical)` }
+        { cols: Math.min(2, count), label: `${Math.min(2, count)} Columns (Vertical)` },
+        { cols: 1, value: 'commentary:side', label: `1 × ${count} + Commentary (Side-by-Side)` },
+        { cols: 1, value: 'commentary:overlay', label: `1 × ${count} + Commentary (Overlay)` }
       ];
+    }
+
+    function syncLayoutDropdownValue() {
+      if (state.commentaryMode === 'side' || state.commentaryMode === 'overlay') {
+        const targetVal = `commentary:${state.commentaryMode}`;
+        const hasOpt = Array.from(layoutSelect.options).some(o => o.value === targetVal);
+        if (hasOpt) {
+          layoutSelect.value = targetVal;
+          return;
+        }
+      }
+      layoutSelect.value = String(state.cols);
     }
 
     function populateLayoutDropdown(preferredCols = null) {
@@ -1866,13 +2113,23 @@
         layoutSelect.appendChild(el);
       });
 
+      if (state.commentaryMode === 'side' || state.commentaryMode === 'overlay') {
+        const hasCommentaryOpt = options.some(o => o.value === `commentary:${state.commentaryMode}`);
+        if (hasCommentaryOpt) {
+          state.cols = 1;
+          syncLayoutDropdownValue();
+          return;
+        }
+        state.commentaryMode = 'off';
+      }
+
       const directCols = options.filter(o => !o.value).map(o => o.cols);
       if (preferredCols && directCols.includes(preferredCols)) {
         state.cols = preferredCols;
       } else if (!directCols.includes(state.cols)) {
         state.cols = options[0].cols;
       }
-      layoutSelect.value = String(state.cols);
+      syncLayoutDropdownValue();
     }
 
     function updatePresetChips() {
@@ -1923,6 +2180,16 @@
           } else if (state.albums.length > MAX_SLOTS) {
             state.albums = state.albums.slice(0, MAX_SLOTS);
           }
+          if (!Array.isArray(state.comments)) {
+            state.comments = Array(MAX_SLOTS).fill('');
+          } else if (state.comments.length < MAX_SLOTS) {
+            state.comments = state.comments.concat(Array(MAX_SLOTS - state.comments.length).fill(''));
+          } else if (state.comments.length > MAX_SLOTS) {
+            state.comments = state.comments.slice(0, MAX_SLOTS);
+          }
+          if (!['off', 'side', 'overlay'].includes(state.commentaryMode)) {
+            state.commentaryMode = 'off';
+          }
           state.count = Math.max(1, Math.min(MAX_SLOTS, Number(state.count) || 5));
           if (parsed.subtitleCustomized === undefined && !parsed.subtitle) {
             state.subtitle = DEFAULT_SUBTITLE;
@@ -1965,7 +2232,8 @@
         pill.classList.toggle('active', Number(pill.dataset.count) === state.count);
       });
 
-      layoutSelect.value = String(state.cols);
+      syncLayoutDropdownValue();
+      commentaryModeSelect.value = state.commentaryMode || 'off';
       if (document.activeElement !== gridTitleInput) {
         gridTitleInput.value = state.title;
       }
@@ -1986,7 +2254,16 @@
       document.documentElement.style.setProperty('--canvas-bg', state.bgColor);
 
       const previewMaxWidths = { 1: '380px', 2: '560px', 3: '740px' };
-      canvasPreview.style.maxWidth = previewMaxWidths[state.cols] || '980px';
+      if (state.commentaryMode === 'side') {
+        canvasPreview.style.maxWidth = '760px';
+      } else if (state.commentaryMode === 'overlay') {
+        canvasPreview.style.maxWidth = '440px';
+      } else {
+        canvasPreview.style.maxWidth = previewMaxWidths[state.cols] || '980px';
+      }
+
+      albumGrid.classList.toggle('mode-side', state.commentaryMode === 'side');
+      albumGrid.classList.toggle('mode-overlay', state.commentaryMode === 'overlay');
 
       const capCols = state.cols <= 2 ? 1 : (state.count <= 5 ? 1 : (state.count <= 10 ? 2 : 3));
       captionList.style.setProperty('--cap-cols', capCols);
@@ -2124,9 +2401,41 @@
           `;
         }
 
+        // Overlay Commentary box on top of the cover (1 × N Overlay mode)
+        if (state.commentaryMode === 'overlay') {
+          const ovBox = document.createElement('div');
+          ovBox.className = 'slot-commentary-overlay';
+          ovBox.addEventListener('click', (e) => e.stopPropagation());
+
+          const ovTitle = document.createElement('div');
+          ovTitle.className = 'overlay-album-title';
+          ovTitle.textContent = album ? album.title : `Album #${idx + 1}`;
+
+          const ovArtist = document.createElement('div');
+          ovArtist.className = 'overlay-album-artist';
+          ovArtist.textContent = album ? album.artist : 'Click upper cover to select album';
+
+          const ovInput = document.createElement('textarea');
+          ovInput.className = 'commentary-overlay-input';
+          ovInput.maxLength = 220;
+          ovInput.rows = 2;
+          ovInput.placeholder = 'Write your commentary overlay...';
+          ovInput.value = state.comments[idx] || '';
+          ovInput.addEventListener('input', (e) => {
+            state.comments[idx] = e.target.value;
+            saveState();
+          });
+          ovInput.addEventListener('mousedown', (e) => e.stopPropagation());
+
+          ovBox.appendChild(ovTitle);
+          ovBox.appendChild(ovArtist);
+          ovBox.appendChild(ovInput);
+          slot.appendChild(ovBox);
+        }
+
         slot.addEventListener('click', () => openSearchModal(idx));
 
-        // Drag & Drop Reorder
+        // Drag & Drop Reorder (swaps both album & its commentary!)
         slot.addEventListener('dragstart', (e) => {
           if (!state.albums[idx]) {
             e.preventDefault();
@@ -2153,13 +2462,68 @@
             const temp = state.albums[draggedIndex];
             state.albums[draggedIndex] = state.albums[idx];
             state.albums[idx] = temp;
+
+            const tempComment = state.comments[draggedIndex] || '';
+            state.comments[draggedIndex] = state.comments[idx] || '';
+            state.comments[idx] = tempComment;
+
             draggedIndex = null;
             saveState();
             renderGrid();
           }
         });
 
-        albumGrid.appendChild(slot);
+        if (state.commentaryMode === 'side') {
+          const row = document.createElement('div');
+          row.className = 'commentary-row';
+          row.appendChild(slot);
+
+          const cell = document.createElement('div');
+          cell.className = 'commentary-cell';
+          cell.style.color = isLight ? '#121214' : '#ffffff';
+
+          const head = document.createElement('div');
+          head.className = 'commentary-head';
+          if (state.showNumbers) {
+            const rankSpan = document.createElement('span');
+            rankSpan.className = 'commentary-rank';
+            rankSpan.textContent = `#${idx + 1}`;
+            head.appendChild(rankSpan);
+          }
+
+          const titleDiv = document.createElement('div');
+          titleDiv.className = 'commentary-title';
+          titleDiv.textContent = album ? album.title : `Select Album #${idx + 1}`;
+          head.appendChild(titleDiv);
+
+          const artistDiv = document.createElement('div');
+          artistDiv.className = 'commentary-artist';
+          artistDiv.style.color = isLight ? '#a01b24' : 'rgba(255, 255, 255, 0.85)';
+          artistDiv.textContent = album ? album.artist : 'Click cover on the left to choose';
+
+          const rule = document.createElement('div');
+          rule.className = 'commentary-divider';
+
+          const ta = document.createElement('textarea');
+          ta.className = 'commentary-input';
+          ta.maxLength = 340;
+          ta.placeholder = 'Add your commentary, favourite track, or why this album makes your list...';
+          ta.value = state.comments[idx] || '';
+          ta.addEventListener('input', (e) => {
+            state.comments[idx] = e.target.value;
+            saveState();
+          });
+
+          cell.appendChild(head);
+          cell.appendChild(artistDiv);
+          cell.appendChild(rule);
+          cell.appendChild(ta);
+
+          row.appendChild(cell);
+          albumGrid.appendChild(row);
+        } else {
+          albumGrid.appendChild(slot);
+        }
 
         // Numbered Album List item
         const cap = document.createElement('div');
@@ -2583,6 +2947,10 @@
       if (lines.length > 0) lines.push('');
       visibleAlbums.forEach((album, idx) => {
         lines.push(album ? `${idx + 1}. ${album.artist} – ${album.title}` : `${idx + 1}. —`);
+        const note = (state.comments[idx] || '').trim();
+        if (state.commentaryMode !== 'off' && note) {
+          lines.push(`   “${note.replace(/\s+/g, ' ')}”`);
+        }
       });
       lines.push('');
       lines.push('Made at https://qmcspins.me');
@@ -2624,15 +2992,64 @@
       return (slug || `my-top-${fallbackCount}-albums`) + '.png';
     }
 
+    // Word-wrap helper for Canvas Commentary rendering
+    function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+      if (!text || !text.trim()) return [];
+      const paragraphs = String(text).replace(/\r/g, '').split('\n');
+      const lines = [];
+
+      for (const para of paragraphs) {
+        const words = para.trim().split(/\s+/).filter(Boolean);
+        if (words.length === 0) {
+          if (lines.length < maxLines) lines.push('');
+          continue;
+        }
+        let current = words[0];
+        for (let w = 1; w < words.length; w++) {
+          const test = current + ' ' + words[w];
+          if (ctx.measureText(test).width <= maxWidth) {
+            current = test;
+          } else {
+            lines.push(current);
+            current = words[w];
+            if (lines.length >= maxLines) break;
+          }
+        }
+        if (lines.length < maxLines && current) {
+          lines.push(current);
+        }
+        if (lines.length >= maxLines) break;
+      }
+
+      if (lines.length > maxLines) {
+        lines.length = maxLines;
+      }
+      // Ensure last line fits cleanly if single word was too wide
+      return lines.map((line, i) => {
+        if (ctx.measureText(line).width > maxWidth) {
+          return truncateText(ctx, line, maxWidth);
+        }
+        if (i === maxLines - 1 && paragraphs.join(' ').trim().length > lines.join(' ').trim().length + 4) {
+          return truncateText(ctx, line + '…', maxWidth);
+        }
+        return line;
+      });
+    }
+
     // High-Res HTML5 Canvas Renderer (Shared by Download PNG & Share to Facebook)
     async function renderPosterCanvas() {
       const visibleAlbums = state.albums.slice(0, state.count);
       const count = state.count;
-        const cols = Math.min(Number(state.cols) || 5, count);
+      const commentaryMode = state.commentaryMode || 'off';
+      const isSideMode = commentaryMode === 'side';
+      const isOverlayMode = commentaryMode === 'overlay';
+        const cols = (isSideMode || isOverlayMode) ? 1 : Math.min(Number(state.cols) || 5, count);
         const rows = Math.ceil(count / cols);
-        const tileSize = cols === 1 ? 460 : (cols <= 3 ? 400 : 360);
+        const tileSize = isSideMode ? 310 : (isOverlayMode ? 540 : (cols === 1 ? 460 : (cols <= 3 ? 400 : 360)));
         const gap = 24;
         const pad = 56;
+        const sideCellGap = 24;
+        const sideCellWidth = 594;
 
         const hasTitle = state.title.trim().length > 0;
         const hasSubtitle = state.subtitle.trim().length > 0;
@@ -2642,8 +3059,8 @@
         ]);
         const hasLogo = Boolean(logoImg);
         const hasQr = Boolean(qrImg);
-        const stackLogoAbove = hasLogo && cols === 1 && (hasTitle || hasSubtitle);
-        const logoSize = cols === 1 ? 148 : 168;
+        const stackLogoAbove = hasLogo && cols === 1 && !isSideMode && (hasTitle || hasSubtitle);
+        const logoSize = (cols === 1 && !isSideMode) ? 148 : 168;
         const titleHeight = hasTitle ? 58 : 0;
         const subtitleHeight = hasSubtitle ? 36 : 0;
         const textBlockHeight = titleHeight + subtitleHeight;
@@ -2656,14 +3073,16 @@
         const headerBottomMargin = headerBlockHeight > 0 ? 32 : 0;
 
         const hasCaptions = state.showTitles;
-        const capCols = cols <= 2 ? 1 : (count <= 5 ? 1 : (count <= 10 ? 2 : 3));
+        const capCols = isSideMode ? 2 : (cols <= 2 ? 1 : (count <= 5 ? 1 : (count <= 10 ? 2 : 3)));
         const captionRowHeight = 32;
         const captionRows = Math.ceil(count / capCols);
         const captionsHeight = hasCaptions ? (captionRows * captionRowHeight + 48) : 0;
         const qrFooterHeight = hasQr ? 172 : 0;
 
-        const gridContentWidth = cols * tileSize + (cols - 1) * gap;
-        const minCanvasW = cols === 1 ? 600 : (cols === 2 ? 900 : 820);
+        const gridContentWidth = isSideMode
+          ? (tileSize + sideCellGap + sideCellWidth)
+          : (cols * tileSize + (cols - 1) * gap);
+        const minCanvasW = isSideMode ? 1040 : (isOverlayMode ? 652 : (cols === 1 ? 600 : (cols === 2 ? 900 : 820)));
         const canvasWidth = Math.max(minCanvasW, pad * 2 + gridContentWidth);
         const gridStartX = (canvasWidth - gridContentWidth) / 2;
         const canvasHeight = pad * 2 + headerBlockHeight + headerBottomMargin + rows * tileSize + (rows - 1) * gap + captionsHeight + qrFooterHeight;
@@ -2822,12 +3241,14 @@
           visibleAlbums.map(album => (album && album.coverUrl) ? loadImage(album.coverUrl) : Promise.resolve(null))
         );
 
-        // Draw Album Slots (Center any partial final row, e.g. 3 + 2 layout for Top 5)
+        // Draw Album Slots (Center any partial final row, or Side-by-Side / Overlay commentary rows)
         for (let i = 0; i < count; i++) {
           const r = Math.floor(i / cols);
           const c = i % cols;
           const itemsInThisRow = (r === rows - 1 && count % cols !== 0) ? (count % cols) : cols;
-          const rowWidth = itemsInThisRow * tileSize + (itemsInThisRow - 1) * gap;
+          const rowWidth = isSideMode
+            ? gridContentWidth
+            : (itemsInThisRow * tileSize + (itemsInThisRow - 1) * gap);
           const rowStartX = (canvasWidth - rowWidth) / 2;
 
           const x = rowStartX + c * (tileSize + gap);
@@ -2893,6 +3314,120 @@
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(rankLabel, bx + badgeW / 2, by + badgeH / 2 + 1);
+          }
+
+          const album = visibleAlbums[i];
+          const noteText = (state.comments[i] || '').trim();
+
+          // Side-by-Side Commentary Card (right of cover)
+          if (isSideMode) {
+            const cellX = x + tileSize + sideCellGap;
+            const cellY = y;
+            const cellW = sideCellWidth;
+            const cellH = tileSize;
+            const cellPadX = 28;
+            const cellPadY = 24;
+            const innerW = cellW - cellPadX * 2;
+
+            ctx.save();
+            ctx.fillStyle = isLight ? 'rgba(18, 18, 20, 0.04)' : 'rgba(255, 255, 255, 0.08)';
+            roundRect(ctx, cellX, cellY, cellW, cellH, 12);
+            ctx.fill();
+            ctx.strokeStyle = isLight ? 'rgba(18, 18, 20, 0.12)' : 'rgba(255, 255, 255, 0.18)';
+            ctx.lineWidth = 1.5;
+            roundRect(ctx, cellX, cellY, cellW, cellH, 12);
+            ctx.stroke();
+            ctx.restore();
+
+            let cy = cellY + cellPadY;
+            const titleStr = album ? album.title : `Album #${i + 1}`;
+            const artistStr = album ? album.artist : '—';
+
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+
+            // Album Title (up to 2 lines)
+            ctx.font = '800 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillStyle = primaryTextColor;
+            const titleLines = wrapCanvasText(ctx, titleStr, innerW, 2);
+            titleLines.forEach(tl => {
+              ctx.fillText(tl, cellX + cellPadX, cy);
+              cy += 32;
+            });
+
+            // Artist
+            ctx.font = '600 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillStyle = isLight ? '#a01b24' : 'rgba(255, 255, 255, 0.88)';
+            ctx.fillText(truncateText(ctx, artistStr, innerW), cellX + cellPadX, cy + 2);
+            cy += 34;
+
+            // Subtle accent divider
+            ctx.fillStyle = isLight ? 'rgba(160, 27, 36, 0.35)' : 'rgba(255, 255, 255, 0.32)';
+            ctx.fillRect(cellX + cellPadX, cy, 48, 2.5);
+            cy += 16;
+
+            // Commentary Body
+            if (noteText) {
+              ctx.font = '400 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+              ctx.fillStyle = secondaryTextColor;
+              const availH = (cellY + cellH - cellPadY) - cy;
+              const maxBodyLines = Math.max(1, Math.floor(availH / 28));
+              const bodyLines = wrapCanvasText(ctx, noteText, innerW, maxBodyLines);
+              bodyLines.forEach(bl => {
+                ctx.fillText(bl, cellX + cellPadX, cy);
+                cy += 28;
+              });
+            }
+          }
+
+          // Overlay Commentary Scrim (lower band over cover)
+          if (isOverlayMode && (album || noteText)) {
+            const ovPadX = 24;
+            const ovPadBottom = 20;
+            const innerW = tileSize - ovPadX * 2;
+            const titleStr = album ? album.title : `Album #${i + 1}`;
+            const artistStr = album ? album.artist : '';
+
+            ctx.font = '400 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            const noteLines = noteText ? wrapCanvasText(ctx, noteText, innerW, 4) : [];
+
+            const noteBlockH = noteLines.length > 0 ? (noteLines.length * 26 + 8) : 0;
+            const metaBlockH = (titleStr ? 30 : 0) + (artistStr ? 24 : 0);
+            const scrimContentH = metaBlockH + noteBlockH + ovPadBottom + 48;
+            const scrimTop = y + tileSize - Math.min(tileSize * 0.62, Math.max(120, scrimContentH));
+
+            const scrimGrad = ctx.createLinearGradient(x, scrimTop, x, y + tileSize);
+            scrimGrad.addColorStop(0, 'rgba(8, 8, 12, 0)');
+            scrimGrad.addColorStop(0.28, 'rgba(8, 8, 12, 0.72)');
+            scrimGrad.addColorStop(1, 'rgba(8, 8, 12, 0.92)');
+            ctx.fillStyle = scrimGrad;
+            ctx.fillRect(x, scrimTop, tileSize, (y + tileSize) - scrimTop);
+
+            let oy = y + tileSize - ovPadBottom - noteBlockH - metaBlockH;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+
+            if (titleStr) {
+              ctx.font = '800 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+              ctx.fillStyle = '#ffffff';
+              ctx.fillText(truncateText(ctx, titleStr, innerW), x + ovPadX, oy);
+              oy += 30;
+            }
+            if (artistStr) {
+              ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.84)';
+              ctx.fillText(truncateText(ctx, artistStr, innerW), x + ovPadX, oy);
+              oy += 24;
+            }
+            if (noteLines.length > 0) {
+              oy += 6;
+              ctx.font = '400 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+              noteLines.forEach(nl => {
+                ctx.fillText(nl, x + ovPadX, oy);
+                oy += 26;
+              });
+            }
           }
         }
 
@@ -3224,13 +3759,43 @@
         const val = String(e.target.value);
         if (val.startsWith('switch:')) {
           const [, targetCountStr, targetColsStr] = val.split(':');
+          state.commentaryMode = 'off';
           setFavouriteCount(Number(targetCountStr), true, Number(targetColsStr));
           showToast(`Switched to Top ${targetCountStr} (${targetColsStr} × ${Math.ceil(Number(targetCountStr) / Number(targetColsStr))} Vertical)`);
           return;
         }
+        if (val.startsWith('commentary:')) {
+          const mode = val.split(':')[1];
+          state.commentaryMode = mode;
+          state.cols = 1;
+          saveState();
+          applySettingsToUI();
+          renderGrid();
+          showToast(mode === 'side' ? 'Switched to Side-by-Side Commentary!' : 'Switched to Overlay Commentary!');
+          return;
+        }
+        state.commentaryMode = 'off';
         state.cols = Number(val);
         saveState();
         applySettingsToUI();
+        renderGrid();
+      });
+
+      // Commentary mode selector (instant toggle between Off / Side-by-Side / Overlay)
+      commentaryModeSelect.addEventListener('change', (e) => {
+        const mode = e.target.value;
+        state.commentaryMode = mode;
+        if (mode === 'side' || mode === 'overlay') {
+          state.cols = 1;
+        } else {
+          const opts = getLayoutOptionsForCount(state.count).filter(o => !o.value);
+          if (opts.length && !opts.some(o => o.cols === state.cols)) {
+            state.cols = opts[0].cols;
+          }
+        }
+        saveState();
+        applySettingsToUI();
+        renderGrid();
       });
 
       // Heading & Subtitle inputs
@@ -3368,6 +3933,7 @@
         if (confirm(`Clear all ${state.count} visible album slots?`)) {
           for (let i = 0; i < state.count; i++) {
             state.albums[i] = null;
+            state.comments[i] = '';
           }
           saveState();
           renderGrid();
