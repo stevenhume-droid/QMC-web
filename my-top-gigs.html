@@ -376,6 +376,11 @@
       max-width: 100%;
     }
 
+    #memberNameInput {
+      width: 145px;
+      max-width: 100%;
+    }
+
     .count-pills {
       display: inline-flex;
       background: var(--bg-subtle);
@@ -672,6 +677,23 @@
     .canvas-subtitle:hover,
     .canvas-subtitle:focus {
       background: rgba(128, 128, 140, 0.14);
+    }
+
+    .canvas-member {
+      display: none;
+      margin-top: 0.32rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      opacity: 0.9;
+    }
+
+    .canvas-member.visible {
+      display: inline-block;
     }
 
     /* Gig Grid & Cards */
@@ -1612,7 +1634,7 @@
       .gig-edit-chip { font-size: 0.68rem; padding: 2px 7px; }
       .gig-commentary-input { min-height: 68px; font-size: 0.8rem; }
       .form-grid { grid-template-columns: 1fr; }
-      #gridTitle, #gridSubtitle { width: 100%; }
+      #gridTitle, #gridSubtitle, #memberNameInput { width: 100%; }
       .control-group { width: 100%; justify-content: space-between; }
     }
   </style>
@@ -1708,6 +1730,11 @@
           <label for="gridSubtitle">Subtitle:</label>
           <input type="text" id="gridSubtitle" placeholder="A QMC Community Choice!" maxlength="70">
         </div>
+
+        <div class="control-group">
+          <label for="memberNameInput">Member:</label>
+          <input type="text" id="memberNameInput" placeholder="e.g. Steve" maxlength="40">
+        </div>
       </div>
 
       <!-- Row 2: Quick Title Presets -->
@@ -1759,6 +1786,11 @@
           QMC QR
         </label>
 
+        <label class="toggle-label">
+          <input type="checkbox" id="showMemberToggle" checked>
+          Show Member
+        </label>
+
         <div class="control-group">
           <label for="exportSizeSelect">Export Size:</label>
           <select id="exportSizeSelect" title="Scale exported PNG cleanly for Instagram without cropping">
@@ -1796,6 +1828,7 @@
         <div class="canvas-header-text">
           <div class="canvas-header" id="canvasHeader" contenteditable="true" spellcheck="false" title="Click to edit heading directly"></div>
           <div class="canvas-subtitle" id="canvasSubtitle" contenteditable="true" spellcheck="false" title="Click to edit subtitle directly"></div>
+          <div class="canvas-member" id="canvasMemberLine"></div>
         </div>
       </div>
       <div class="gig-grid mode-side" id="gigGrid"></div>
@@ -1891,6 +1924,14 @@
           </div>
 
           <div class="form-field full">
+            <label for="gigSetlistInput">Setlist.fm Lookup (Reference &amp; Copy Text only — hidden from PNG)</label>
+            <div class="art-search-bar">
+              <input type="text" id="gigSetlistInput" placeholder="Optional setlist.fm URL, or click Find to check tracklist..." maxlength="300" autocomplete="off">
+              <button type="button" class="btn" id="findSetlistBtn" title="Search Setlist.fm for this gig">Find on Setlist.fm ↗</button>
+            </div>
+          </div>
+
+          <div class="form-field full">
             <label for="gigCommentInput">Your Commentary / Memory</label>
             <textarea id="gigCommentInput" rows="3" maxlength="340" placeholder="What made this night special? Atmosphere, sound, setlist moment..."></textarea>
           </div>
@@ -1957,6 +1998,7 @@
   <script>
     const MAX_SLOTS = 15;
     const STORAGE_KEY = 'qmc_my_top_gigs_builder_v1';
+    const SHARED_MEMBER_KEY = 'qmc_member_display_name';
     const DEFAULT_SUBTITLE = 'A QMC Community Choice!';
     const DEFAULT_BG_COLOR = '#ffffff';
     const QMC_LOGO_PATH = 'qmc-logo.png?v=2';
@@ -1967,6 +2009,8 @@
       layout: 'side', // 'side' | 'overlay' | 'grid:2' | 'grid:3' | 'grid:5'
       title: 'My Top 5 Gigs 2026',
       subtitle: DEFAULT_SUBTITLE,
+      memberName: '',
+      showMember: true,
       bgColor: DEFAULT_BG_COLOR,
       showTitles: false,
       showNumbers: true,
@@ -1990,6 +2034,7 @@
     const layoutSelect = document.getElementById('layoutSelect');
     const gridTitleInput = document.getElementById('gridTitle');
     const gridSubtitleInput = document.getElementById('gridSubtitle');
+    const memberNameInput = document.getElementById('memberNameInput');
     const presetChips = document.querySelectorAll('.preset-chip[data-template]');
     const qmcDefaultBtn = document.getElementById('qmcDefaultBtn');
     const bgColorPicker = document.getElementById('bgColorPicker');
@@ -1998,6 +2043,7 @@
     const showNumbersToggle = document.getElementById('showNumbersToggle');
     const showLogoToggle = document.getElementById('showLogoToggle');
     const showQrToggle = document.getElementById('showQrToggle');
+    const showMemberToggle = document.getElementById('showMemberToggle');
     const exportSizeSelect = document.getElementById('exportSizeSelect');
     const copyListBtn = document.getElementById('copyListBtn');
     const clearBtn = document.getElementById('clearBtn');
@@ -2010,6 +2056,7 @@
     const canvasLogoBadge = document.getElementById('canvasLogoBadge');
     const canvasHeader = document.getElementById('canvasHeader');
     const canvasSubtitle = document.getElementById('canvasSubtitle');
+    const canvasMemberLine = document.getElementById('canvasMemberLine');
     const gigGrid = document.getElementById('gigGrid');
     const captionList = document.getElementById('captionList');
     const canvasQrFooter = document.getElementById('canvasQrFooter');
@@ -2031,6 +2078,8 @@
     const gigDateInput = document.getElementById('gigDateInput');
     const gigDatePicker = document.getElementById('gigDatePicker');
     const gigHighlightInput = document.getElementById('gigHighlightInput');
+    const gigSetlistInput = document.getElementById('gigSetlistInput');
+    const findSetlistBtn = document.getElementById('findSetlistBtn');
     const gigCommentInput = document.getElementById('gigCommentInput');
     const gigPhotoPreview = document.getElementById('gigPhotoPreview');
     const gigLocalPhotoInput = document.getElementById('gigLocalPhotoInput');
@@ -2081,6 +2130,28 @@
       return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     }
 
+    function extractCityFromVenue(venue) {
+      const raw = (venue || '').trim();
+      if (!raw) return '';
+      if (raw.includes(',')) {
+        return raw.split(',').pop().trim();
+      }
+      return raw;
+    }
+
+    function buildSetlistSearchUrl(artist, venue) {
+      const city = extractCityFromVenue(venue);
+      const q = [artist, city].map(s => (s || '').trim()).filter(Boolean).join(' ');
+      return q ? `https://www.setlist.fm/search?query=${encodeURIComponent(q)}` : 'https://www.setlist.fm/';
+    }
+
+    function normalizeSetlistUrl(raw) {
+      const val = (raw || '').trim();
+      if (!val) return '';
+      if (/^https?:\/\//i.test(val)) return val;
+      return 'https://' + val;
+    }
+
     function formatIsoDateFriendly(iso) {
       if (!iso) return '';
       const parts = iso.split('-').map(Number);
@@ -2103,6 +2174,11 @@
             state.gigs = state.gigs.slice(0, MAX_SLOTS);
           }
           state.count = Math.max(1, Math.min(MAX_SLOTS, Number(state.count) || 5));
+          if (parsed.showMember === undefined) state.showMember = true;
+        }
+        if (!state.memberName) {
+          const sharedName = localStorage.getItem(SHARED_MEMBER_KEY) || '';
+          if (sharedName) state.memberName = sharedName;
         }
       } catch (e) {
         console.warn('Could not load saved gigs:', e);
@@ -2154,12 +2230,14 @@
 
       if (document.activeElement !== gridTitleInput) gridTitleInput.value = state.title;
       if (document.activeElement !== gridSubtitleInput) gridSubtitleInput.value = state.subtitle;
+      if (document.activeElement !== memberNameInput) memberNameInput.value = state.memberName || '';
 
       bgColorPicker.value = state.bgColor;
       showTitlesToggle.checked = Boolean(state.showTitles);
       showNumbersToggle.checked = Boolean(state.showNumbers);
       showLogoToggle.checked = Boolean(state.showLogo);
       showQrToggle.checked = Boolean(state.showQr);
+      showMemberToggle.checked = Boolean(state.showMember);
       exportSizeSelect.value = state.exportSize || 'auto';
 
       updatePresetChips();
@@ -2204,7 +2282,13 @@
       const hasSub = Boolean(state.subtitle.trim()) || document.activeElement === canvasSubtitle;
       canvasSubtitle.classList.toggle('visible', hasSub);
 
-      canvasHeaderWrap.classList.toggle('empty-all', !state.showLogo && !hasHeading && !hasSub);
+      const cleanMember = (state.memberName || '').trim();
+      const hasMember = Boolean(state.showMember && cleanMember);
+      canvasMemberLine.textContent = hasMember ? `Curated by ${cleanMember}` : '';
+      canvasMemberLine.style.color = isLight ? '#a01b24' : '#ffffff';
+      canvasMemberLine.classList.toggle('visible', hasMember);
+
+      canvasHeaderWrap.classList.toggle('empty-all', !state.showLogo && !hasHeading && !hasSub && !hasMember);
       captionList.classList.toggle('visible', Boolean(state.showTitles));
 
       canvasQrFooter.classList.toggle('visible', Boolean(state.showQr));
@@ -2523,6 +2607,7 @@
       gigDateInput.value = gig.date || '';
       gigDatePicker.value = '';
       gigHighlightInput.value = gig.highlight || '';
+      gigSetlistInput.value = gig.setlistUrl || '';
       gigCommentInput.value = gig.comment || '';
       gigPhotoUrlInput.value = (gig.photoUrl && !gig.photoUrl.startsWith('data:')) ? gig.photoUrl : '';
       artSearchInput.value = gig.artist || '';
@@ -2549,6 +2634,7 @@
         venue: gigVenueInput.value.trim(),
         date: gigDateInput.value.trim(),
         highlight: gigHighlightInput.value.trim(),
+        setlistUrl: normalizeSetlistUrl(gigSetlistInput.value),
         comment: gigCommentInput.value.trim(),
         photoUrl: modalDraftPhoto
       };
@@ -2688,6 +2774,7 @@
       const lines = [];
       if (state.title.trim()) lines.push(state.title.trim());
       if (state.subtitle.trim()) lines.push(state.subtitle.trim());
+      if (state.showMember && (state.memberName || '').trim()) lines.push(`Curated by ${state.memberName.trim()}`);
       if (lines.length > 0) lines.push('');
       visible.forEach((gig, idx) => {
         if (gig && gig.artist) {
@@ -2695,6 +2782,7 @@
           lines.push(`${idx + 1}. ${gig.artist}${meta ? ` — ${meta}` : ''}`);
           if (gig.highlight) lines.push(`   ★ ${gig.highlight}`);
           if (gig.comment && gig.comment.trim()) lines.push(`   “${gig.comment.trim().replace(/\s+/g, ' ')}”`);
+          if (gig.setlistUrl) lines.push(`   🎵 Setlist: ${gig.setlistUrl}`);
         } else {
           lines.push(`${idx + 1}. —`);
         }
@@ -2955,21 +3043,24 @@
 
       const hasTitle = state.title.trim().length > 0;
       const hasSubtitle = state.subtitle.trim().length > 0;
+      const memberLabel = (state.showMember && (state.memberName || '').trim()) ? `CURATED BY ${state.memberName.trim().toUpperCase()}` : '';
+      const hasMember = memberLabel.length > 0;
       const [logoImg, qrImg] = await Promise.all([
         state.showLogo ? loadImage(QMC_LOGO_PATH) : Promise.resolve(null),
         state.showQr ? loadImage(QMC_QR_PATH) : Promise.resolve(null)
       ]);
       const hasLogo = Boolean(logoImg);
       const hasQr = Boolean(qrImg);
-      const stackLogoAbove = hasLogo && isOverlayMode && (hasTitle || hasSubtitle);
+      const stackLogoAbove = hasLogo && isOverlayMode && (hasTitle || hasSubtitle || hasMember);
       const logoSize = isOverlayMode ? 148 : 168;
       const titleHeight = hasTitle ? 58 : 0;
-      const subtitleHeight = hasSubtitle ? 36 : 0;
-      const textBlockHeight = titleHeight + subtitleHeight;
+      const subtitleHeight = hasSubtitle ? 34 : 0;
+      const memberHeight = hasMember ? 34 : 0;
+      const textBlockHeight = titleHeight + subtitleHeight + memberHeight;
       let headerBlockHeight = 0;
       if (stackLogoAbove) {
         headerBlockHeight = logoSize + 20 + textBlockHeight;
-      } else if (hasLogo || hasTitle || hasSubtitle) {
+      } else if (hasLogo || hasTitle || hasSubtitle || hasMember) {
         headerBlockHeight = Math.max(hasLogo ? logoSize : 0, textBlockHeight);
       }
       const headerBottomMargin = headerBlockHeight > 0 ? 32 : 0;
@@ -3028,6 +3119,8 @@
       if (headerBlockHeight > 0) {
         const titleFont = '800 48px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
         const subtitleFont = '600 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        const memberFont = '800 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        const memberColor = isLight ? '#a01b24' : '#ffffff';
 
         if (stackLogoAbove) {
           drawQmcLogo(canvasWidth / 2, yOffset + logoSize / 2, logoSize);
@@ -3044,11 +3137,17 @@
             ctx.fillStyle = secondaryTextColor;
             ctx.font = subtitleFont;
             ctx.fillText(truncateText(ctx, state.subtitle.trim(), canvasWidth - pad * 2), canvasWidth / 2, ty);
+            ty += subtitleHeight;
           }
-        } else if (hasLogo && (hasTitle || hasSubtitle)) {
+          if (hasMember) {
+            ctx.fillStyle = memberColor;
+            ctx.font = memberFont;
+            ctx.fillText(truncateText(ctx, memberLabel, canvasWidth - pad * 2), canvasWidth / 2, ty + 4);
+          }
+        } else if (hasLogo && (hasTitle || hasSubtitle || hasMember)) {
           const logoGap = 24;
           const maxTextW = canvasWidth - pad * 2 - logoSize - logoGap;
-          let titleStr = '', subStr = '', titleW = 0, subW = 0;
+          let titleStr = '', subStr = '', memStr = '', titleW = 0, subW = 0, memW = 0;
           if (hasTitle) {
             ctx.font = titleFont;
             titleStr = truncateText(ctx, state.title.trim(), maxTextW);
@@ -3059,7 +3158,12 @@
             subStr = truncateText(ctx, state.subtitle.trim(), maxTextW);
             subW = ctx.measureText(subStr).width;
           }
-          const textColW = Math.max(titleW, subW);
+          if (hasMember) {
+            ctx.font = memberFont;
+            memStr = truncateText(ctx, memberLabel, maxTextW);
+            memW = ctx.measureText(memStr).width;
+          }
+          const textColW = Math.max(titleW, subW, memW);
           const groupW = logoSize + logoGap + textColW;
           const groupStartX = (canvasWidth - groupW) / 2;
           drawQmcLogo(groupStartX + logoSize / 2, yOffset + headerBlockHeight / 2, logoSize);
@@ -3078,6 +3182,12 @@
             ctx.fillStyle = secondaryTextColor;
             ctx.font = subtitleFont;
             ctx.fillText(subStr, textCenterX, ty);
+            ty += subtitleHeight;
+          }
+          if (hasMember) {
+            ctx.fillStyle = memberColor;
+            ctx.font = memberFont;
+            ctx.fillText(memStr, textCenterX, ty + 4);
           }
         } else if (hasLogo) {
           drawQmcLogo(canvasWidth / 2, yOffset + logoSize / 2, logoSize);
@@ -3095,6 +3205,12 @@
             ctx.fillStyle = secondaryTextColor;
             ctx.font = subtitleFont;
             ctx.fillText(truncateText(ctx, state.subtitle.trim(), canvasWidth - pad * 2), canvasWidth / 2, ty);
+            ty += subtitleHeight;
+          }
+          if (hasMember) {
+            ctx.fillStyle = memberColor;
+            ctx.font = memberFont;
+            ctx.fillText(truncateText(ctx, memberLabel, canvasWidth - pad * 2), canvasWidth / 2, ty + 4);
           }
         }
         yOffset += headerBlockHeight + headerBottomMargin;
@@ -3666,6 +3782,13 @@
         applySettingsToUI();
       });
 
+      memberNameInput.addEventListener('input', (e) => {
+        state.memberName = e.target.value;
+        try { localStorage.setItem(SHARED_MEMBER_KEY, state.memberName.trim()); } catch (_) {}
+        saveState();
+        applySettingsToUI();
+      });
+
       canvasHeader.addEventListener('input', () => {
         state.title = canvasHeader.textContent;
         gridTitleInput.value = state.title;
@@ -3723,6 +3846,7 @@
       showNumbersToggle.addEventListener('change', (e) => { state.showNumbers = e.target.checked; saveState(); renderGrid(); });
       showLogoToggle.addEventListener('change', (e) => { state.showLogo = e.target.checked; saveState(); applySettingsToUI(); });
       showQrToggle.addEventListener('change', (e) => { state.showQr = e.target.checked; saveState(); applySettingsToUI(); });
+      showMemberToggle.addEventListener('change', (e) => { state.showMember = e.target.checked; saveState(); applySettingsToUI(); });
       exportSizeSelect.addEventListener('change', (e) => { state.exportSize = e.target.value; saveState(); });
 
       copyListBtn.addEventListener('click', () => copyFormattedList(false));
@@ -3761,6 +3885,17 @@
 
       gigDatePicker.addEventListener('change', (e) => {
         if (e.target.value) gigDateInput.value = formatIsoDateFriendly(e.target.value);
+      });
+
+      findSetlistBtn.addEventListener('click', () => {
+        const artist = gigArtistInput.value.trim();
+        if (!artist) {
+          showToast('Enter an Artist name first to search Setlist.fm!');
+          gigArtistInput.focus();
+          return;
+        }
+        const url = buildSetlistSearchUrl(artist, gigVenueInput.value.trim());
+        window.open(url, '_blank', 'noopener');
       });
 
       document.querySelectorAll('.venue-chip').forEach(chip => {
