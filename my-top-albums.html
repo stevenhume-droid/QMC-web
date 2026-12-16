@@ -3543,6 +3543,11 @@
         return { canvas, filename, dataUrl, blob };
     }
 
+    function isIOSDevice() {
+      const ua = navigator.userAgent || '';
+      return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+
     function triggerDownloadDataUrl(dataUrl, filename) {
       const link = document.createElement('a');
       link.download = filename;
@@ -3550,10 +3555,38 @@
       link.click();
     }
 
+    function openIosPhotoSaveModal(rendered) {
+      lastRenderedShare = rendered;
+      activeSharePlatform = 'ios-photos';
+      shareModalHeading.textContent = 'Save Poster to Photos';
+      fbSharePreviewImg.src = rendered.dataUrl;
+
+      const canNativeShare = Boolean(
+        rendered.blob && typeof File !== 'undefined' && navigator.share && navigator.canShare &&
+        navigator.canShare({ files: [new File([rendered.blob], rendered.filename, { type: 'image/png' })] })
+      );
+
+      if (canNativeShare) {
+        openQmcFbBtn.href = '#';
+        openQmcFbBtn.removeAttribute('target');
+        openQmcFbBtn.className = 'btn btn-primary btn-full';
+        openQmcFbBtn.textContent = 'Save to Photos (Tap "Save Image")';
+        fbShareStatus.innerHTML = 'Tap <strong>Save to Photos</strong> below and choose <strong>"Save Image"</strong> — or <strong>press &amp; hold</strong> the poster image above and tap <strong>Add to Photos</strong>.';
+      } else {
+        openQmcFbBtn.href = rendered.dataUrl;
+        openQmcFbBtn.setAttribute('download', rendered.filename);
+        openQmcFbBtn.className = 'btn btn-primary btn-full';
+        openQmcFbBtn.textContent = 'Download to Files';
+        fbShareStatus.innerHTML = '<strong>Press &amp; hold</strong> the poster image above and tap <strong>Add to Photos</strong> (or Save to Photos).';
+      }
+      fbCopyCaptionBtn.textContent = 'Copy Text List';
+      fbShareModal.classList.add('open');
+    }
+
     async function exportGridToPNG() {
       const visibleAlbums = state.albums.slice(0, state.count);
       if (visibleAlbums.filter(Boolean).length === 0) {
-        showToast('Add at least one album before downloading!');
+        showToast('Add at least one album before saving!');
         return;
       }
 
@@ -3562,9 +3595,31 @@
       exportBtn.textContent = 'Generating PNG...';
 
       try {
-        const { dataUrl, filename } = await renderPosterCanvas();
-        triggerDownloadDataUrl(dataUrl, filename);
-        showToast(`Downloaded ${filename}`);
+        const rendered = await renderPosterCanvas();
+        lastRenderedShare = rendered;
+
+        // On iOS (iPhone / iPad), save directly to Apple Photos via image-only Web Share sheet ("Save Image"),
+        // with instant fallback to the Save-to-Photos modal (fresh tap + press-and-hold) if gesture expired or in-app browser
+        if (isIOSDevice()) {
+          if (rendered.blob && typeof File !== 'undefined' && navigator.share && navigator.canShare) {
+            const pngFile = new File([rendered.blob], rendered.filename, { type: 'image/png' });
+            if (navigator.canShare({ files: [pngFile] })) {
+              try {
+                await navigator.share({ files: [pngFile] });
+                showToast('Tap "Save Image" in the sheet to save to Photos!');
+                return;
+              } catch (shareErr) {
+                if (shareErr && shareErr.name === 'AbortError') return;
+                // Gesture timeout (NotAllowedError) or in-app browser -> show Save to Photos modal with fresh-tap button & press-and-hold preview
+              }
+            }
+          }
+          openIosPhotoSaveModal(rendered);
+          return;
+        }
+
+        triggerDownloadDataUrl(rendered.dataUrl, rendered.filename);
+        showToast(`Downloaded ${rendered.filename}`);
       } catch (err) {
         alert('Could not generate PNG. Some external image URLs block cross-origin canvas export — try searching via iTunes or MusicBrainz, or uploading the cover locally.');
         console.error(err);
@@ -3609,30 +3664,33 @@
         lastRenderedShare = rendered;
         const captionText = getFormattedListText(isIg);
 
-        // 1) Mobile / native OS share sheet with PNG image attached (direct tap to Instagram or Facebook!)
+        // 1) Mobile / native OS share sheet with PNG image attached (direct tap to Instagram, Facebook, or Save Image!)
         if (rendered.blob && typeof File !== 'undefined' && navigator.share && navigator.canShare) {
           const shareFile = new File([rendered.blob], rendered.filename, { type: 'image/png' });
           if (navigator.canShare({ files: [shareFile] })) {
             try {
-              if (isIg && navigator.clipboard && navigator.clipboard.writeText) {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(captionText).catch(() => {});
               }
-              await navigator.share({
-                files: [shareFile],
-                title: state.title.trim() || `My Top ${state.count} Albums`,
-                text: captionText
-              });
+              // On iOS, sharing ONLY { files } ensures "Save Image" and Instagram/Facebook appear cleanly in the share sheet
+              const sharePayload = isIOSDevice()
+                ? { files: [shareFile] }
+                : { files: [shareFile], title: state.title.trim() || `My Top ${state.count} Albums`, text: captionText };
+              await navigator.share(sharePayload);
               showToast(isIg ? 'Opened share sheet — pick Instagram & paste caption!' : 'Opened share sheet with your poster!');
               return;
             } catch (shareErr) {
               if (shareErr && shareErr.name === 'AbortError') return;
-              // Fall through to desktop share dialog
+              // Fall through to desktop/fallback share dialog
             }
           }
         }
 
         // 2) Desktop / fallback modal tailored to Facebook vs Instagram
         fbSharePreviewImg.src = rendered.dataUrl;
+        openQmcFbBtn.setAttribute('target', '_blank');
+        openQmcFbBtn.removeAttribute('download');
+        const iosHint = isIOSDevice() ? '<br><span style="opacity:0.8;">Tip: Press &amp; hold the poster image above to Add to Photos.</span>' : '';
         if (isIg) {
           shareModalHeading.textContent = 'Share to Instagram';
           openQmcFbBtn.href = 'https://www.instagram.com/qfmusiccollective/';
@@ -3640,11 +3698,11 @@
           openQmcFbBtn.textContent = 'Open Instagram (@qfmusiccollective) ↗';
           fbCopyCaptionBtn.textContent = 'Copy IG Caption';
 
-          triggerDownloadDataUrl(rendered.dataUrl, rendered.filename);
+          if (!isIOSDevice()) triggerDownloadDataUrl(rendered.dataUrl, rendered.filename);
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(captionText).catch(() => {});
           }
-          fbShareStatus.innerHTML = `<strong>Downloaded ${escapeHtml(rendered.filename)} &amp; copied your Instagram caption!</strong><br>Click <strong>Open Instagram</strong> (or upload from your phone), attach the PNG, paste your caption, and tag <strong>@qfmusiccollective</strong>.`;
+          fbShareStatus.innerHTML = `<strong>${isIOSDevice() ? 'Poster ready &amp; Instagram caption copied!' : `Downloaded ${escapeHtml(rendered.filename)} &amp; copied your Instagram caption!`}</strong><br>Click <strong>Open Instagram</strong>, attach the PNG, paste your caption, and tag <strong>@qfmusiccollective</strong>.${iosHint}`;
         } else {
           shareModalHeading.textContent = 'Share to QMC Facebook';
           openQmcFbBtn.href = 'https://www.facebook.com/share/g/18iS5o58EB/?mibextid=wwXIfr';
@@ -3654,10 +3712,10 @@
 
           const copiedImg = await copyBlobImageToClipboard(rendered.blob);
           if (copiedImg) {
-            fbShareStatus.innerHTML = '<strong>Poster image copied to your clipboard!</strong><br>Click <strong>Open QMC Facebook Group</strong> below, click "Write something…" and press <strong>Ctrl+V</strong> (or Cmd+V) to attach your poster.';
+            fbShareStatus.innerHTML = `<strong>Poster image copied to your clipboard!</strong><br>Click <strong>Open QMC Facebook Group</strong> below, click "Write something…" and press <strong>Ctrl+V</strong> (or Cmd+V) to attach your poster.${iosHint}`;
           } else {
-            triggerDownloadDataUrl(rendered.dataUrl, rendered.filename);
-            fbShareStatus.innerHTML = `<strong>Downloaded ${escapeHtml(rendered.filename)}!</strong><br>Click <strong>Open QMC Facebook Group</strong> below and attach the saved PNG from your Downloads folder.`;
+            if (!isIOSDevice()) triggerDownloadDataUrl(rendered.dataUrl, rendered.filename);
+            fbShareStatus.innerHTML = `<strong>${isIOSDevice() ? 'Poster ready to save!' : `Downloaded ${escapeHtml(rendered.filename)}!`}</strong><br>Click <strong>Open QMC Facebook Group</strong> below and attach your saved PNG.${iosHint}`;
           }
         }
         fbShareModal.classList.add('open');
@@ -3991,9 +4049,34 @@
         }
       });
 
+      if (isIOSDevice()) {
+        exportBtn.textContent = 'Save to Photos';
+        exportBtn.title = 'Save poster PNG to Apple Photos';
+        // Facebook's iOS share extension doesn't reliably accept web image shares into groups —
+        // hide Share to Facebook on iOS so users use Save to Photos cleanly instead.
+        shareFbBtn.style.display = 'none';
+        fbDownloadAgainBtn.textContent = 'Save to Photos / Files';
+      }
+
       exportBtn.addEventListener('click', exportGridToPNG);
       shareFbBtn.addEventListener('click', () => shareToSocial('facebook'));
       shareIgBtn.addEventListener('click', () => shareToSocial('instagram'));
+
+      openQmcFbBtn.addEventListener('click', async (e) => {
+        if (activeSharePlatform === 'ios-photos' && openQmcFbBtn.getAttribute('href') === '#') {
+          e.preventDefault();
+          if (!lastRenderedShare || !lastRenderedShare.blob) return;
+          try {
+            const pngFile = new File([lastRenderedShare.blob], lastRenderedShare.filename, { type: 'image/png' });
+            await navigator.share({ files: [pngFile] });
+            showToast('Tap "Save Image" to save to Photos!');
+          } catch (err) {
+            if (!err || err.name !== 'AbortError') {
+              showToast('Press & hold the poster image above → Add to Photos.');
+            }
+          }
+        }
+      });
 
       closeFbShareModalBtn.addEventListener('click', closeFbShareModal);
       fbShareModal.addEventListener('click', (e) => {
@@ -4002,11 +4085,22 @@
       fbCopyImgBtn.addEventListener('click', async () => {
         if (!lastRenderedShare || !lastRenderedShare.blob) return;
         const ok = await copyBlobImageToClipboard(lastRenderedShare.blob);
-        showToast(ok ? 'Poster image copied to clipboard!' : 'Browser blocked image copy — use Download PNG below.');
+        showToast(ok ? 'Poster image copied to clipboard!' : 'Browser blocked image copy — use Save/Download below.');
       });
       fbCopyCaptionBtn.addEventListener('click', () => copyFormattedList(activeSharePlatform === 'instagram'));
-      fbDownloadAgainBtn.addEventListener('click', () => {
+      fbDownloadAgainBtn.addEventListener('click', async () => {
         if (!lastRenderedShare) return;
+        if (isIOSDevice() && lastRenderedShare.blob && typeof File !== 'undefined' && navigator.share && navigator.canShare) {
+          const pngFile = new File([lastRenderedShare.blob], lastRenderedShare.filename, { type: 'image/png' });
+          if (navigator.canShare({ files: [pngFile] })) {
+            try {
+              await navigator.share({ files: [pngFile] });
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+        }
         triggerDownloadDataUrl(lastRenderedShare.dataUrl, lastRenderedShare.filename);
         showToast(`Downloaded ${lastRenderedShare.filename}`);
       });
