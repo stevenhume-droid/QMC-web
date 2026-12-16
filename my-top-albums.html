@@ -1752,6 +1752,16 @@
         QMC QR
       </label>
 
+      <div class="control-group">
+        <label for="exportSizeSelect">Export Size:</label>
+        <select id="exportSizeSelect" title="Scale exported PNG cleanly for Instagram without cropping">
+          <option value="auto">Auto (Natural)</option>
+          <option value="ig-portrait">IG Portrait 4:5 (1080×1350)</option>
+          <option value="ig-square">IG Square 1:1 (1080×1080)</option>
+          <option value="ig-story">IG Story 9:16 (1080×1920)</option>
+        </select>
+      </div>
+
       <button type="button" class="btn" id="copyListBtn" title="Copy numbered list text for social media">Copy Text</button>
       <button type="button" class="btn" id="clearBtn" title="Clear visible slots">Clear</button>
       <button type="button" class="btn btn-primary" id="exportBtn">Download PNG</button>
@@ -1940,6 +1950,7 @@
       sleeveTexture: true,
       showLogo: true,
       showQr: true,
+      exportSize: 'auto',
       discogsToken: '',
       albums: Array(MAX_SLOTS).fill(null),
       comments: Array(MAX_SLOTS).fill('')
@@ -1969,6 +1980,7 @@
     const sleeveTextureToggle = document.getElementById('sleeveTextureToggle');
     const showLogoToggle = document.getElementById('showLogoToggle');
     const showQrToggle = document.getElementById('showQrToggle');
+    const exportSizeSelect = document.getElementById('exportSizeSelect');
     const copyListBtn = document.getElementById('copyListBtn');
     const clearBtn = document.getElementById('clearBtn');
     const exportBtn = document.getElementById('exportBtn');
@@ -2221,6 +2233,9 @@
           if (parsed.showQr === undefined) {
             state.showQr = true;
           }
+          if (!['auto', 'ig-portrait', 'ig-square', 'ig-story'].includes(state.exportSize)) {
+            state.exportSize = 'auto';
+          }
         }
         if (!state.discogsToken) {
           const sharedToken = localStorage.getItem('qmc_discogs_user_token')
@@ -2264,6 +2279,7 @@
       sleeveTextureToggle.checked = Boolean(state.sleeveTexture);
       showLogoToggle.checked = Boolean(state.showLogo);
       showQrToggle.checked = Boolean(state.showQr);
+      exportSizeSelect.value = state.exportSize || 'auto';
       if (state.discogsToken) discogsTokenInput.value = state.discogsToken;
 
       updatePresetChips();
@@ -3058,8 +3074,14 @@
       });
     }
 
-    // High-Res HTML5 Canvas Renderer (Shared by Download PNG & Share to Facebook)
-    async function renderPosterCanvas() {
+    const EXPORT_SIZE_PRESETS = {
+      'ig-portrait': { width: 1080, height: 1350, padX: 28, padTop: 28, padBottom: 28, suffix: 'ig-4x5', label: '1080×1350' },
+      'ig-square':   { width: 1080, height: 1080, padX: 28, padTop: 28, padBottom: 28, suffix: 'ig-1x1', label: '1080×1080' },
+      'ig-story':    { width: 1080, height: 1920, padX: 34, padTop: 110, padBottom: 130, suffix: 'ig-9x16', label: '1080×1920' }
+    };
+
+    // High-Res HTML5 Canvas Renderer (Shared by Download PNG & Social Share)
+    async function renderPosterCanvas(overrideSize = null) {
       const visibleAlbums = state.albums.slice(0, state.count);
       const count = state.count;
       const commentaryMode = state.commentaryMode || 'off';
@@ -3537,10 +3559,47 @@
           ctx.fillText(truncateText(ctx, 'qmcspins.me', qrTextMaxW), gridStartX, qrTextCenterY + 28);
         }
 
-        const filename = slugifyFilename(state.title, state.count);
-        const dataUrl = canvas.toDataURL('image/png');
-        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-        return { canvas, filename, dataUrl, blob };
+        // Scale & frame seamlessly to Instagram-compatible dimensions when requested
+        let targetPresetKey = overrideSize || state.exportSize || 'auto';
+        if (targetPresetKey === 'ig-auto') {
+          // Pick Instagram Story 9:16 for tall vertical posters (> 4:5), otherwise Instagram Portrait 4:5
+          const ratio = canvas.height / canvas.width;
+          targetPresetKey = ratio > 1.38 ? 'ig-story' : 'ig-portrait';
+        }
+
+        let finalCanvas = canvas;
+        let sizeSuffix = '';
+        let sizeLabel = `${canvas.width}×${canvas.height}`;
+        const preset = EXPORT_SIZE_PRESETS[targetPresetKey];
+        if (preset) {
+          const framed = document.createElement('canvas');
+          framed.width = preset.width;
+          framed.height = preset.height;
+          const fctx = framed.getContext('2d');
+          fctx.imageSmoothingEnabled = true;
+          fctx.imageSmoothingQuality = 'high';
+          fctx.fillStyle = state.bgColor;
+          fctx.fillRect(0, 0, preset.width, preset.height);
+
+          const availW = preset.width - preset.padX * 2;
+          const availH = preset.height - preset.padTop - preset.padBottom;
+          const scale = Math.min(availW / canvas.width, availH / canvas.height);
+          const drawW = Math.round(canvas.width * scale);
+          const drawH = Math.round(canvas.height * scale);
+          const dx = Math.round((preset.width - drawW) / 2);
+          const dy = Math.round(preset.padTop + (availH - drawH) / 2);
+
+          drawImageHighQuality(fctx, canvas, dx, dy, drawW, drawH);
+          finalCanvas = framed;
+          sizeSuffix = `-${preset.suffix}`;
+          sizeLabel = preset.label;
+        }
+
+        const baseName = slugifyFilename(state.title, state.count).replace(/\.png$/i, '');
+        const filename = `${baseName}${sizeSuffix}.png`;
+        const dataUrl = finalCanvas.toDataURL('image/png');
+        const blob = await new Promise((resolve) => finalCanvas.toBlob(resolve, 'image/png'));
+        return { canvas: finalCanvas, filename, dataUrl, blob, sizeLabel };
     }
 
     function isIOSDevice() {
@@ -3595,7 +3654,8 @@
       exportBtn.textContent = 'Generating PNG...';
 
       try {
-        const rendered = await renderPosterCanvas();
+        const igOverride = (isIg && (!state.exportSize || state.exportSize === 'auto')) ? 'ig-auto' : null;
+        const rendered = await renderPosterCanvas(igOverride);
         lastRenderedShare = rendered;
 
         // On iOS (iPhone / iPad), save directly to Apple Photos via image-only Web Share sheet ("Save Image"),
@@ -3619,7 +3679,7 @@
         }
 
         triggerDownloadDataUrl(rendered.dataUrl, rendered.filename);
-        showToast(`Downloaded ${rendered.filename}`);
+        showToast(`Downloaded ${rendered.filename} (${rendered.sizeLabel})`);
       } catch (err) {
         alert('Could not generate PNG. Some external image URLs block cross-origin canvas export — try searching via iTunes or MusicBrainz, or uploading the cover locally.');
         console.error(err);
@@ -3660,7 +3720,8 @@
       triggerBtn.textContent = 'Preparing...';
 
       try {
-        const rendered = await renderPosterCanvas();
+        const igOverride = (isIg && (!state.exportSize || state.exportSize === 'auto')) ? 'ig-auto' : null;
+        const rendered = await renderPosterCanvas(igOverride);
         lastRenderedShare = rendered;
         const captionText = getFormattedListText(isIg);
 
@@ -4028,6 +4089,11 @@
         state.showQr = e.target.checked;
         saveState();
         applySettingsToUI();
+      });
+
+      exportSizeSelect.addEventListener('change', (e) => {
+        state.exportSize = e.target.value;
+        saveState();
       });
 
       discogsTokenInput.addEventListener('input', (e) => {
