@@ -547,6 +547,18 @@
       color: #fff;
     }
 
+    .btn-instagram {
+      background: linear-gradient(135deg, #833ab4 0%, #e1306c 55%, #f77737 100%);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-instagram:hover {
+      filter: brightness(1.07);
+      border-color: transparent;
+      color: #fff;
+    }
+
     /* Share to Facebook Modal */
     .share-modal {
       max-width: 480px;
@@ -1749,6 +1761,12 @@
         </svg>
         Share to Facebook
       </button>
+      <button type="button" class="btn btn-instagram" id="shareIgBtn" title="Share your poster to Instagram (@qfmusiccollective)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+        </svg>
+        Share to Instagram
+      </button>
     </div>
   </div>
 
@@ -1768,7 +1786,7 @@
     <div class="canvas-qr-footer visible" id="canvasQrFooter">
       <div class="canvas-qr-text">
         <div class="canvas-qr-title" id="canvasQrTitle">Queensferry Music Collective</div>
-        <div class="canvas-qr-sub" id="canvasQrSub">Scan QR to join QMC &amp; create your own Top Albums</div>
+        <div class="canvas-qr-sub" id="canvasQrSub">Scan QR to create your own Top Albums</div>
         <a href="https://qmcspins.me" target="_blank" rel="noopener" class="canvas-qr-link" id="canvasQrLink">qmcspins.me</a>
       </div>
       <div class="canvas-qr-box">
@@ -1876,11 +1894,11 @@
     </div>
   </div>
 
-  <!-- Share to Facebook Modal (Desktop / Fallback) -->
+  <!-- Share Modal (Facebook / Instagram Desktop & Fallback) -->
   <div class="modal-backdrop" id="fbShareModal">
     <div class="modal share-modal">
       <div class="modal-header">
-        <h2>Share to QMC Facebook</h2>
+        <h2 id="shareModalHeading">Share to QMC Facebook</h2>
         <button type="button" class="close-modal" id="closeFbShareModalBtn">&times;</button>
       </div>
       <div class="share-modal-body">
@@ -1888,9 +1906,6 @@
         <div class="share-status-pill" id="fbShareStatus">Preparing your poster...</div>
         <div class="share-actions-grid">
           <a href="https://www.facebook.com/share/g/18iS5o58EB/?mibextid=wwXIfr" target="_blank" rel="noopener" class="btn btn-facebook btn-full" id="openQmcFbBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-            </svg>
             Open QMC Facebook Group ↗
           </a>
           <button type="button" class="btn" id="fbCopyImgBtn">Copy Image (Ctrl+V)</button>
@@ -1958,8 +1973,11 @@
     const clearBtn = document.getElementById('clearBtn');
     const exportBtn = document.getElementById('exportBtn');
     const shareFbBtn = document.getElementById('shareFbBtn');
+    const shareIgBtn = document.getElementById('shareIgBtn');
 
     const fbShareModal = document.getElementById('fbShareModal');
+    const shareModalHeading = document.getElementById('shareModalHeading');
+    const openQmcFbBtn = document.getElementById('openQmcFbBtn');
     const closeFbShareModalBtn = document.getElementById('closeFbShareModalBtn');
     const fbSharePreviewImg = document.getElementById('fbSharePreviewImg');
     const fbShareStatus = document.getElementById('fbShareStatus');
@@ -2939,7 +2957,7 @@
       closeSearchModal();
     }
 
-    function getFormattedListText() {
+    function getFormattedListText(forInstagram = false) {
       const visibleAlbums = state.albums.slice(0, state.count);
       const lines = [];
       if (state.title.trim()) lines.push(state.title.trim());
@@ -2953,15 +2971,19 @@
         }
       });
       lines.push('');
-      lines.push('Made at https://qmcspins.me');
+      if (forInstagram) {
+        lines.push('Made at qmcspins.me • @qfmusiccollective #QueensferryMusicCollective #VinylCommunity #TopAlbums');
+      } else {
+        lines.push('Made at https://qmcspins.me');
+      }
       return lines.join('\n');
     }
 
-    function copyFormattedList() {
-      const text = getFormattedListText();
+    function copyFormattedList(forInstagram = false) {
+      const text = getFormattedListText(forInstagram);
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
-          showToast('Album list copied to clipboard!');
+          showToast(forInstagram ? 'Instagram caption copied!' : 'Album list copied to clipboard!');
         }).catch(() => fallbackCopyText(text));
       } else {
         fallbackCopyText(text);
@@ -3508,7 +3530,7 @@
 
           ctx.font = '500 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
           ctx.fillStyle = secondaryTextColor;
-          ctx.fillText(truncateText(ctx, 'Scan QR to join QMC & build your own Top Albums', qrTextMaxW), gridStartX, qrTextCenterY);
+          ctx.fillText(truncateText(ctx, 'Scan QR to create your own Top Albums', qrTextMaxW), gridStartX, qrTextCenterY);
 
           ctx.font = '800 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
           ctx.fillStyle = isLight ? '#a01b24' : '#ffffff';
@@ -3566,33 +3588,41 @@
       fbShareModal.classList.remove('open');
     }
 
-    async function shareToFacebook() {
+    let activeSharePlatform = 'facebook';
+
+    async function shareToSocial(platform = 'facebook') {
       const visibleAlbums = state.albums.slice(0, state.count);
       if (visibleAlbums.filter(Boolean).length === 0) {
         showToast('Add at least one album before sharing!');
         return;
       }
 
-      const originalHtml = shareFbBtn.innerHTML;
-      shareFbBtn.disabled = true;
-      shareFbBtn.textContent = 'Preparing...';
+      activeSharePlatform = platform;
+      const isIg = platform === 'instagram';
+      const triggerBtn = isIg ? shareIgBtn : shareFbBtn;
+      const originalHtml = triggerBtn.innerHTML;
+      triggerBtn.disabled = true;
+      triggerBtn.textContent = 'Preparing...';
 
       try {
         const rendered = await renderPosterCanvas();
         lastRenderedShare = rendered;
-        const captionText = getFormattedListText();
+        const captionText = getFormattedListText(isIg);
 
-        // 1) Mobile / native OS share sheet with PNG image attached (direct tap to Facebook!)
+        // 1) Mobile / native OS share sheet with PNG image attached (direct tap to Instagram or Facebook!)
         if (rendered.blob && typeof File !== 'undefined' && navigator.share && navigator.canShare) {
           const shareFile = new File([rendered.blob], rendered.filename, { type: 'image/png' });
           if (navigator.canShare({ files: [shareFile] })) {
             try {
+              if (isIg && navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(captionText).catch(() => {});
+              }
               await navigator.share({
                 files: [shareFile],
                 title: state.title.trim() || `My Top ${state.count} Albums`,
                 text: captionText
               });
-              showToast('Opened share sheet with your poster!');
+              showToast(isIg ? 'Opened share sheet — pick Instagram & paste caption!' : 'Opened share sheet with your poster!');
               return;
             } catch (shareErr) {
               if (shareErr && shareErr.name === 'AbortError') return;
@@ -3601,22 +3631,42 @@
           }
         }
 
-        // 2) Desktop / fallback flow: copy PNG to clipboard (for instant Ctrl+V in Facebook) + open Share dialog
+        // 2) Desktop / fallback modal tailored to Facebook vs Instagram
         fbSharePreviewImg.src = rendered.dataUrl;
-        const copiedImg = await copyBlobImageToClipboard(rendered.blob);
-        if (copiedImg) {
-          fbShareStatus.innerHTML = '<strong>Poster image copied to your clipboard!</strong><br>Click <strong>Open QMC Facebook Group</strong> below, click "Write something…" and press <strong>Ctrl+V</strong> (or Cmd+V) to attach your poster.';
-        } else {
+        if (isIg) {
+          shareModalHeading.textContent = 'Share to Instagram';
+          openQmcFbBtn.href = 'https://www.instagram.com/qfmusiccollective/';
+          openQmcFbBtn.className = 'btn btn-instagram btn-full';
+          openQmcFbBtn.textContent = 'Open Instagram (@qfmusiccollective) ↗';
+          fbCopyCaptionBtn.textContent = 'Copy IG Caption';
+
           triggerDownloadDataUrl(rendered.dataUrl, rendered.filename);
-          fbShareStatus.innerHTML = `<strong>Downloaded ${escapeHtml(rendered.filename)}!</strong><br>Click <strong>Open QMC Facebook Group</strong> below and attach the saved PNG from your Downloads folder.`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(captionText).catch(() => {});
+          }
+          fbShareStatus.innerHTML = `<strong>Downloaded ${escapeHtml(rendered.filename)} &amp; copied your Instagram caption!</strong><br>Click <strong>Open Instagram</strong> (or upload from your phone), attach the PNG, paste your caption, and tag <strong>@qfmusiccollective</strong>.`;
+        } else {
+          shareModalHeading.textContent = 'Share to QMC Facebook';
+          openQmcFbBtn.href = 'https://www.facebook.com/share/g/18iS5o58EB/?mibextid=wwXIfr';
+          openQmcFbBtn.className = 'btn btn-facebook btn-full';
+          openQmcFbBtn.textContent = 'Open QMC Facebook Group ↗';
+          fbCopyCaptionBtn.textContent = 'Copy Text List';
+
+          const copiedImg = await copyBlobImageToClipboard(rendered.blob);
+          if (copiedImg) {
+            fbShareStatus.innerHTML = '<strong>Poster image copied to your clipboard!</strong><br>Click <strong>Open QMC Facebook Group</strong> below, click "Write something…" and press <strong>Ctrl+V</strong> (or Cmd+V) to attach your poster.';
+          } else {
+            triggerDownloadDataUrl(rendered.dataUrl, rendered.filename);
+            fbShareStatus.innerHTML = `<strong>Downloaded ${escapeHtml(rendered.filename)}!</strong><br>Click <strong>Open QMC Facebook Group</strong> below and attach the saved PNG from your Downloads folder.`;
+          }
         }
         fbShareModal.classList.add('open');
       } catch (err) {
         alert('Could not prepare poster image. Some external cover URLs block cross-origin canvas export — try iTunes, MusicBrainz, or uploading a local cover.');
         console.error(err);
       } finally {
-        shareFbBtn.disabled = false;
-        shareFbBtn.innerHTML = originalHtml;
+        triggerBtn.disabled = false;
+        triggerBtn.innerHTML = originalHtml;
       }
     }
 
@@ -3927,7 +3977,7 @@
         saveState();
       });
 
-      copyListBtn.addEventListener('click', copyFormattedList);
+      copyListBtn.addEventListener('click', () => copyFormattedList(false));
 
       clearBtn.addEventListener('click', () => {
         if (confirm(`Clear all ${state.count} visible album slots?`)) {
@@ -3942,7 +3992,8 @@
       });
 
       exportBtn.addEventListener('click', exportGridToPNG);
-      shareFbBtn.addEventListener('click', shareToFacebook);
+      shareFbBtn.addEventListener('click', () => shareToSocial('facebook'));
+      shareIgBtn.addEventListener('click', () => shareToSocial('instagram'));
 
       closeFbShareModalBtn.addEventListener('click', closeFbShareModal);
       fbShareModal.addEventListener('click', (e) => {
@@ -3951,9 +4002,9 @@
       fbCopyImgBtn.addEventListener('click', async () => {
         if (!lastRenderedShare || !lastRenderedShare.blob) return;
         const ok = await copyBlobImageToClipboard(lastRenderedShare.blob);
-        showToast(ok ? 'Poster image copied! Press Ctrl+V in Facebook.' : 'Browser blocked image copy — use Download PNG below.');
+        showToast(ok ? 'Poster image copied to clipboard!' : 'Browser blocked image copy — use Download PNG below.');
       });
-      fbCopyCaptionBtn.addEventListener('click', copyFormattedList);
+      fbCopyCaptionBtn.addEventListener('click', () => copyFormattedList(activeSharePlatform === 'instagram'));
       fbDownloadAgainBtn.addEventListener('click', () => {
         if (!lastRenderedShare) return;
         triggerDownloadDataUrl(lastRenderedShare.dataUrl, lastRenderedShare.filename);
