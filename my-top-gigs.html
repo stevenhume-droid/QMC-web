@@ -1,0 +1,3771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Top Gigs — Queensferry Music Collective Gig Poster Builder</title>
+  <link rel="icon" type="image/png" href="qmc-logo.png?v=2">
+  <script>
+    if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Light Page Theme (Matches QMC Homepage) */
+      --bg-page: #f4f6f9;
+      --nav-bg: rgba(244, 246, 249, 0.92);
+      --bg-panel: #ffffff;
+      --bg-subtle: #f0f3f7;
+      --bg-slot: #eef1f6;
+      --bg-btn-hover: #e2e8f0;
+      --accent: #8b1c1c;
+      --accent-hover: #a62424;
+      --text-main: #0b162c;
+      --text-muted: #475569;
+      --border: rgba(11, 22, 44, 0.14);
+      --border-subtle: rgba(11, 22, 44, 0.08);
+      --chip-bg: #eef1f6;
+      --chip-text: #1e293b;
+      --swatch-ring: rgba(11, 22, 44, 0.25);
+      --panel-shadow: 0 8px 26px rgba(11, 22, 44, 0.07);
+      --preview-shadow: 0 14px 38px rgba(11, 22, 44, 0.12);
+      --facebook-blue: #1877F2;
+      --instagram-pink: #E1306C;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --cols: 1;
+      --gap: 16px;
+      --pad: 28px;
+      --canvas-bg: #ffffff;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b162c;
+      --nav-bg: rgba(11, 22, 44, 0.92);
+      --bg-panel: #122040;
+      --bg-subtle: #0e1a35;
+      --bg-slot: #192b52;
+      --bg-btn-hover: #213766;
+      --accent: #d32f2f;
+      --accent-hover: #e53935;
+      --text-main: #f4f6f9;
+      --text-muted: #94a3b8;
+      --border: rgba(244, 246, 249, 0.14);
+      --border-subtle: rgba(244, 246, 249, 0.09);
+      --chip-bg: #182a4e;
+      --chip-text: #e2e8f0;
+      --swatch-ring: rgba(255, 255, 255, 0.28);
+      --panel-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --preview-shadow: 0 18px 46px rgba(0, 0, 0, 0.48);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-hyphens: none;
+      -moz-hyphens: none;
+      hyphens: none;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 0 3rem;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* --- QMC SITE NAVIGATION --- */
+    .site-nav {
+      width: 100%;
+      background: var(--nav-bg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 15px 0;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .nav-inner {
+      width: 92%;
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .site-nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .site-nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 1.04rem;
+      letter-spacing: 1px;
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.25s ease;
+    }
+
+    .site-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a.nav-active {
+      color: var(--accent);
+    }
+
+    .site-nav a:hover::after,
+    .site-nav a.nav-active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .nav-social-link {
+      color: var(--facebook-blue);
+      display: flex;
+      align-items: center;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .nav-social-link::after {
+      display: none !important;
+    }
+
+    .nav-social-link:hover {
+      color: var(--accent);
+      transform: scale(1.12);
+    }
+
+    .nav-social-link.instagram {
+      color: var(--instagram-pink);
+    }
+
+    .theme-btn {
+      background: transparent;
+      border: 1.5px solid var(--text-main);
+      color: var(--text-main);
+      padding: 5px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 0.92rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .theme-btn:hover {
+      background-color: var(--text-main);
+      color: var(--bg-page);
+      transform: translateY(-1px);
+    }
+
+    .hamburger {
+      display: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      color: var(--text-main);
+    }
+
+    .hamburger svg {
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .hamburger {
+        display: block;
+      }
+
+      .site-nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--nav-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        flex-direction: column;
+        padding: 18px 5%;
+        gap: 14px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+      }
+
+      .site-nav ul.mobile-open {
+        display: flex;
+      }
+    }
+
+    .page-main {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.65rem 1rem 0;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 1.4rem;
+      max-width: 740px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .header-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .header-logo-badge {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: transparent;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.25s ease, padding 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    [data-theme="dark"] .header-logo-badge {
+      background: #f4f1ea;
+      padding: 6px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      border: 1.5px solid rgba(160, 27, 36, 0.35);
+    }
+
+    .header-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 0;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.45;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      margin-bottom: 1.75rem;
+      max-width: 980px;
+      width: 100%;
+      box-shadow: var(--panel-shadow);
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem 1.15rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toolbar-row.bordered {
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .control-group label {
+      white-space: nowrap;
+    }
+
+    .control-group input[type="text"],
+    .control-group select {
+      background: var(--bg-slot);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.48rem 0.72rem;
+      border-radius: 7px;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .control-group input[type="text"]:focus,
+    .control-group select:focus {
+      border-color: var(--accent);
+    }
+
+    #gridTitle {
+      width: 245px;
+      max-width: 100%;
+      font-weight: 600;
+    }
+
+    #gridSubtitle {
+      width: 195px;
+      max-width: 100%;
+    }
+
+    .count-pills {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .count-pill {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 0.38rem 0.78rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .count-pill:hover {
+      color: var(--text-main);
+      background: var(--bg-btn-hover);
+    }
+
+    .count-pill.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(139, 28, 28, 0.3);
+    }
+
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .preset-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      margin-right: 0.25rem;
+    }
+
+    .preset-chip {
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3rem 0.72rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--accent);
+      color: #fff;
+      background: var(--accent);
+    }
+
+    .preset-chip.qmc-featured {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .preset-chip.qmc-featured:hover {
+      color: #fff;
+      background: var(--accent);
+    }
+
+    .swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--swatch-ring);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .swatch:hover {
+      transform: scale(1.12);
+      border-color: var(--accent);
+    }
+
+    .control-group input[type="color"] {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      padding: 1px;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.83rem;
+      color: var(--text-main);
+    }
+
+    .toggle-label input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .btn {
+      background: var(--bg-slot);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.52rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: var(--bg-btn-hover);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-facebook {
+      background: #1877F2;
+      border-color: #1877F2;
+      color: #fff;
+    }
+
+    .btn-facebook:hover {
+      background: #1464cc;
+      border-color: #1464cc;
+      color: #fff;
+    }
+
+    .btn-instagram {
+      background: linear-gradient(135deg, #833ab4 0%, #e1306c 55%, #f77737 100%);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-instagram:hover {
+      filter: brightness(1.07);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Poster Preview */
+    .canvas-preview {
+      background-color: var(--canvas-bg);
+      padding: var(--pad);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--preview-shadow);
+      max-width: 780px;
+      width: 100%;
+      transition: background-color 0.2s ease, max-width 0.22s ease, box-shadow 0.3s ease;
+    }
+
+    .canvas-header-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+      margin-bottom: calc(var(--gap) + 6px);
+    }
+
+    .canvas-header-wrap.empty-all {
+      display: none;
+    }
+
+    .canvas-logo-badge {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .canvas-logo-badge.on-dark {
+      background: #f4f1ea;
+      padding: 7px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+      border: 1.5px solid rgba(160, 27, 36, 0.3);
+    }
+
+    .canvas-logo-badge.on-light {
+      background: transparent;
+      padding: 0;
+    }
+
+    .canvas-logo-badge.hidden {
+      display: none;
+    }
+
+    .canvas-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .canvas-header-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .canvas-header {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      outline: none;
+      border-radius: 6px;
+      padding: 2px 8px;
+      display: inline-block;
+      min-width: 120px;
+      transition: background 0.15s ease;
+      cursor: text;
+    }
+
+    .canvas-header:hover,
+    .canvas-header:focus {
+      background: rgba(128, 128, 140, 0.15);
+    }
+
+    .canvas-header.empty-hidden {
+      display: none;
+    }
+
+    .canvas-subtitle {
+      font-size: 0.88rem;
+      font-weight: 500;
+      opacity: 0.78;
+      margin-top: 0.25rem;
+      letter-spacing: 0.04em;
+      outline: none;
+      border-radius: 4px;
+      padding: 1px 6px;
+      display: none;
+      cursor: text;
+    }
+
+    .canvas-subtitle.visible {
+      display: block;
+    }
+
+    .canvas-subtitle:hover,
+    .canvas-subtitle:focus {
+      background: rgba(128, 128, 140, 0.14);
+    }
+
+    /* Gig Grid & Cards */
+    .gig-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--gap);
+      width: 100%;
+    }
+
+    .gig-grid.mode-side,
+    .gig-grid.mode-overlay {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 16px;
+    }
+
+    .gig-row {
+      display: grid;
+      grid-template-columns: 196px 1fr;
+      gap: 18px;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .slot {
+      position: relative;
+      width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+      aspect-ratio: 1 / 1;
+      border: 2px dashed rgba(18, 18, 20, 0.22);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+
+    .gig-row .slot,
+    .gig-grid.mode-overlay .slot {
+      width: 100%;
+    }
+
+    .canvas-preview.is-light .slot {
+      background-color: rgba(18, 18, 20, 0.045);
+      border-color: rgba(18, 18, 20, 0.22);
+    }
+
+    .canvas-preview.is-light .slot:hover {
+      border-color: var(--accent);
+      background-color: rgba(139, 28, 28, 0.06);
+    }
+
+    .canvas-preview:not(.is-light) .slot {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .canvas-preview:not(.is-light) .slot:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      border-color: #ffffff;
+    }
+
+    .slot.filled {
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background-color: #141418;
+      cursor: grab;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .slot.filled:active {
+      cursor: grabbing;
+    }
+
+    .slot.drag-over {
+      border: 2px solid var(--accent);
+      transform: scale(1.02);
+    }
+
+    .slot-number {
+      font-size: 1.5rem;
+      font-weight: 800;
+      opacity: 0.72;
+    }
+
+    .slot-hint {
+      font-size: 0.74rem;
+      margin-top: 0.25rem;
+      font-weight: 600;
+      opacity: 0.65;
+    }
+
+    .canvas-preview.is-light .slot-number,
+    .canvas-preview.is-light .slot-hint {
+      color: #555562;
+    }
+
+    .canvas-preview:not(.is-light) .slot-number,
+    .canvas-preview:not(.is-light) .slot-hint {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .gig-photo-wrap {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gig-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Auto-styled typographic gig poster tile when user enters gig details without uploading a photo */
+    .gig-stub-tile {
+      width: 100%;
+      height: 100%;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(circle at 25% 20%, #b8252f 0%, #7d151d 55%, #3d0a0f 100%);
+      color: #ffffff;
+      position: relative;
+    }
+
+    .gig-stub-tile::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.34);
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    .gig-stub-badge {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-bottom: 6px;
+    }
+
+    .gig-stub-artist {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .gig-stub-venue {
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-top: 8px;
+      opacity: 0.9;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .gig-stub-date {
+      font-size: 0.66rem;
+      font-weight: 700;
+      margin-top: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .rank-corner-badge {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      z-index: 4;
+      background: rgba(18, 18, 20, 0.82);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      pointer-events: none;
+    }
+
+    .slot-top-controls {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      z-index: 8;
+      display: flex;
+      gap: 5px;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .slot:hover .slot-top-controls {
+      opacity: 1;
+    }
+
+    .slot-mini-btn {
+      background: rgba(18, 18, 20, 0.84);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slot-mini-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .slot-mini-btn.danger {
+      width: 24px;
+      padding: 0;
+      background: rgba(224, 83, 60, 0.92);
+      border-color: transparent;
+      font-size: 0.92rem;
+    }
+
+    /* Grid Tile Bottom Scrim (for Photo Grid mode) */
+    .slot-grid-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 5;
+      padding: 26px 9px 8px;
+      background: linear-gradient(to top, rgba(8, 8, 12, 0.92) 0%, rgba(8, 8, 12, 0.62) 65%, rgba(8, 8, 12, 0) 100%);
+      color: #ffffff;
+      text-align: left;
+      pointer-events: none;
+    }
+
+    .slot-grid-artist {
+      font-size: 0.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slot-grid-sub {
+      font-size: 0.68rem;
+      color: rgba(255, 255, 255, 0.82);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    /* Side-by-Side Gig Card */
+    .gig-card-cell {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(128, 128, 140, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      text-align: left;
+      min-width: 0;
+    }
+
+    .canvas-preview.is-light .gig-card-cell {
+      background: rgba(18, 18, 20, 0.035);
+      border-color: rgba(18, 18, 20, 0.12);
+    }
+
+    .gig-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .gig-card-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .gig-rank-pill {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .gig-card-artist {
+      font-size: 1.06rem;
+      font-weight: 800;
+      line-height: 1.22;
+      word-break: break-word;
+    }
+
+    .gig-edit-chip {
+      background: transparent;
+      border: 1px solid rgba(128, 128, 140, 0.32);
+      color: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      opacity: 0.75;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .gig-edit-chip:hover {
+      opacity: 1;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .gig-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .gig-meta-venue {
+      font-weight: 700;
+    }
+
+    .gig-meta-date {
+      opacity: 0.8;
+    }
+
+    .gig-meta-highlight {
+      font-size: 0.75rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .gig-divider {
+      height: 1px;
+      width: 42px;
+      margin-bottom: 8px;
+      background: currentColor;
+      opacity: 0.24;
+    }
+
+    .gig-commentary-input {
+      width: 100%;
+      flex: 1;
+      min-height: 70px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 5px 6px;
+      margin: -5px -6px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      line-height: 1.46;
+      color: inherit;
+      resize: vertical;
+      outline: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .gig-commentary-input:hover {
+      background: rgba(128, 128, 140, 0.08);
+      border-color: rgba(128, 128, 140, 0.22);
+    }
+
+    .gig-commentary-input:focus {
+      background: rgba(128, 128, 140, 0.12);
+      border-color: var(--accent);
+    }
+
+    .gig-commentary-input::placeholder {
+      color: inherit;
+      opacity: 0.45;
+      font-style: italic;
+    }
+
+    /* Overlay Mode Commentary */
+    .slot-commentary-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 6;
+      padding: 36px 14px 12px;
+      background: linear-gradient(to top, rgba(8, 8, 12, 0.94) 0%, rgba(8, 8, 12, 0.78) 65%, rgba(8, 8, 12, 0) 100%);
+      color: #ffffff;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .overlay-gig-artist {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .overlay-gig-meta {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 4px;
+    }
+
+    .commentary-overlay-input {
+      width: 100%;
+      min-height: 50px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      line-height: 1.38;
+      color: #ffffff;
+      resize: vertical;
+      outline: none;
+    }
+
+    .commentary-overlay-input:focus {
+      background: rgba(0, 0, 0, 0.55);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .commentary-overlay-input::placeholder {
+      color: rgba(255, 255, 255, 0.65);
+      font-style: italic;
+    }
+
+    /* Numbered Gig List below grid */
+    .caption-list {
+      margin-top: calc(var(--gap) + 6px);
+      padding-top: 14px;
+      border-top: 1px solid rgba(128, 128, 140, 0.25);
+      display: none;
+      grid-template-columns: repeat(var(--cap-cols, 1), 1fr);
+      gap: 0.48rem 1.25rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .caption-list.visible {
+      display: grid;
+    }
+
+    .caption-item {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Poster QR Footer */
+    .canvas-qr-footer {
+      margin-top: calc(var(--gap) + 6px);
+      padding-top: 14px;
+      border-top: 1px solid rgba(128, 128, 140, 0.25);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .canvas-qr-footer.visible {
+      display: flex;
+    }
+
+    .canvas-qr-text {
+      text-align: left;
+      min-width: 0;
+    }
+
+    .canvas-qr-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .canvas-qr-sub {
+      font-size: 0.74rem;
+      margin-top: 2px;
+      opacity: 0.82;
+    }
+
+    .canvas-qr-link {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+
+    .canvas-qr-link:hover {
+      text-decoration: underline;
+    }
+
+    .canvas-qr-box {
+      width: 74px;
+      height: 74px;
+      background: #ffffff;
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid rgba(18, 18, 20, 0.14);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    .canvas-qr-box img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .helper-bar {
+      max-width: 980px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 0 0.25rem;
+    }
+
+    .site-footer {
+      width: 100%;
+      margin-top: 3rem;
+      padding: 2.25rem 1rem 0.5rem;
+      text-align: center;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .footer-social-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+      margin-top: 10px;
+    }
+
+    .footer-fb-link,
+    .footer-ig-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 1rem;
+      letter-spacing: 1.2px;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .footer-fb-link { color: var(--facebook-blue); }
+    .footer-ig-link { color: var(--instagram-pink); }
+
+    .footer-fb-link:hover,
+    .footer-ig-link:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 22, 44, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 660px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+    }
+
+    .share-modal {
+      max-width: 480px;
+    }
+
+    .modal-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 1.1rem 1.25rem 1.25rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      background: var(--bg-slot);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.58rem 0.78rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .venue-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.2rem;
+    }
+
+    .venue-chip {
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.2rem 0.62rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .venue-chip:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .photo-section {
+      border-top: 1px solid var(--border);
+      padding-top: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .photo-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .modal-thumb-preview {
+      width: 82px;
+      height: 82px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 4px;
+    }
+
+    .modal-thumb-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .art-search-bar {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .art-search-bar input {
+      flex: 1;
+      min-width: 170px;
+      background: var(--bg-slot);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.48rem 0.72rem;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .art-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 0.55rem;
+      max-height: 175px;
+      overflow-y: auto;
+    }
+
+    .art-result-item {
+      cursor: pointer;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: var(--bg-slot);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .art-result-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .art-result-item img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-footer {
+      padding: 0.85rem 1.25rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .share-modal-body {
+      padding: 1.15rem 1.25rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      align-items: center;
+      text-align: center;
+      overflow-y: auto;
+    }
+
+    .share-preview-img {
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+      object-fit: contain;
+    }
+
+    .share-status-pill {
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .share-actions-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .share-actions-grid .btn {
+      justify-content: center;
+    }
+
+    .share-actions-grid .btn-full {
+      grid-column: 1 / -1;
+      padding: 0.68rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-panel);
+      color: var(--text-main);
+      border: 1px solid var(--accent);
+      padding: 0.7rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 1.65rem; }
+      .canvas-preview { padding: 14px; }
+      .canvas-header { font-size: 1.25rem; }
+      .gig-row { grid-template-columns: 118px 1fr; gap: 10px; }
+      .gig-card-cell { padding: 10px 11px; }
+      .gig-card-artist { font-size: 0.9rem; }
+      .gig-commentary-input { min-height: 58px; font-size: 0.79rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      #gridTitle, #gridSubtitle { width: 100%; }
+      .control-group { width: 100%; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <button type="button" class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <ul id="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#events">Upcoming</a></li>
+        <li><a href="index.html#playlists">Music</a></li>
+        <li><a href="my-top-albums.html">My Top Albums</a></li>
+        <li><a href="my-top-gigs.html" class="nav-active">My Top Gigs</a></li>
+        <li><a href="record-shops/">Vinyl Store Radar</a></li>
+        <li><a href="record-shops/crawl.html?v=2">Crawl Planner</a></li>
+        <li><a href="index.html#join">Join</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="https://www.facebook.com/share/g/18iS5o58EB/?mibextid=wwXIfr" target="_blank" rel="noopener" class="nav-social-link" title="Join us on Facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/qfmusiccollective/" target="_blank" rel="noopener" class="nav-social-link instagram" title="Follow @qfmusiccollective on Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+          </svg>
+        </a>
+        <button type="button" class="theme-btn" id="theme-toggle" title="Toggle Light / Dark page theme">MODE 🌓</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <header>
+      <div class="header-brand-row">
+        <div class="header-logo-badge">
+          <img src="qmc-logo.png?v=2" alt="Queensferry Music Collective">
+        </div>
+        <h1>My Top <span id="heroCountSpan">5</span> Gigs</h1>
+      </div>
+      <p>Log your favourite live shows with Artist, Venue, Date, your own gig photo (or artist artwork), and personal commentary — then save or share a QMC poster.</p>
+    </header>
+
+    <div class="toolbar">
+      <!-- Row 1: Count, Layout, Heading & Subtitle -->
+      <div class="toolbar-row">
+        <div class="control-group">
+          <label>Gigs:</label>
+          <div class="count-pills" id="countPills" role="group" aria-label="Number of favourite gigs">
+            <button type="button" class="count-pill" data-count="3">Top 3</button>
+            <button type="button" class="count-pill active" data-count="5">Top 5</button>
+            <button type="button" class="count-pill" data-count="10">Top 10</button>
+          </div>
+          <select id="customCountSelect" title="More list sizes">
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5" selected>5</option>
+            <option value="6">6</option>
+            <option value="8">8</option>
+            <option value="10">10</option>
+            <option value="12">12</option>
+            <option value="15">15</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="layoutSelect">Style:</label>
+          <select id="layoutSelect">
+            <option value="side">List + Commentary (Side-by-Side)</option>
+            <option value="overlay">Vertical Photo Overlay</option>
+            <option value="grid:2">2-Column Photo Grid</option>
+            <option value="grid:3">3-Column Photo Grid</option>
+            <option value="grid:5">Wide Row / 5-Column Grid</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="gridTitle">Heading:</label>
+          <input type="text" id="gridTitle" placeholder="e.g. My Top 5 Gigs 2026" maxlength="70">
+        </div>
+
+        <div class="control-group">
+          <label for="gridSubtitle">Subtitle:</label>
+          <input type="text" id="gridSubtitle" placeholder="A QMC Community Choice!" maxlength="70">
+        </div>
+      </div>
+
+      <!-- Row 2: Quick Title Presets -->
+      <div class="toolbar-row bordered">
+        <div class="preset-strip" id="presetStrip">
+          <span class="preset-label">Quick Titles:</span>
+          <button type="button" class="preset-chip qmc-featured" id="qmcDefaultBtn" title="Restore QMC White default, subtitle, logo &amp; QR">QMC Default</button>
+          <button type="button" class="preset-chip" data-template="My Top {N} Gigs 2026"></button>
+          <button type="button" class="preset-chip" data-template="Top {N} Gigs of the Year"></button>
+          <button type="button" class="preset-chip" data-template="My Top {N} Gigs Ever"></button>
+          <button type="button" class="preset-chip" data-template="Best {N} Scottish Gigs"></button>
+          <button type="button" class="preset-chip" data-template="My Top {N} Festival Sets"></button>
+        </div>
+      </div>
+
+      <!-- Row 3: Background, Toggles, Export Size & Actions -->
+      <div class="toolbar-row bordered">
+        <div class="control-group">
+          <label for="bgColorPicker">Background:</label>
+          <div class="swatches">
+            <button type="button" class="swatch" style="background:#ffffff" data-color="#ffffff" title="QMC White"></button>
+            <button type="button" class="swatch" style="background:#a01b24" data-color="#a01b24" title="Forth Bridge Red"></button>
+            <button type="button" class="swatch" style="background:#f4f1ea" data-color="#f4f1ea" title="Warm Paper"></button>
+            <button type="button" class="swatch" style="background:#121214" data-color="#121214" title="Vinyl Black"></button>
+            <button type="button" class="swatch" style="background:#172130" data-color="#172130" title="Midnight Navy"></button>
+            <button type="button" class="swatch" style="background:#182920" data-color="#182920" title="Forest Pine"></button>
+            <button type="button" class="swatch" style="background:#261a14" data-color="#261a14" title="Walnut"></button>
+          </div>
+          <input type="color" id="bgColorPicker" value="#ffffff" title="Custom background colour">
+        </div>
+
+        <label class="toggle-label">
+          <input type="checkbox" id="showTitlesToggle">
+          Show Summary List
+        </label>
+
+        <label class="toggle-label">
+          <input type="checkbox" id="showNumbersToggle" checked>
+          Show # Ranks
+        </label>
+
+        <label class="toggle-label">
+          <input type="checkbox" id="showLogoToggle" checked>
+          QMC Logo
+        </label>
+
+        <label class="toggle-label">
+          <input type="checkbox" id="showQrToggle" checked>
+          QMC QR
+        </label>
+
+        <div class="control-group">
+          <label for="exportSizeSelect">Export Size:</label>
+          <select id="exportSizeSelect" title="Scale exported PNG cleanly for Instagram without cropping">
+            <option value="auto">Auto (Natural)</option>
+            <option value="ig-portrait">IG Portrait 4:5 (1080×1350)</option>
+            <option value="ig-square">IG Square 1:1 (1080×1080)</option>
+            <option value="ig-story">IG Story 9:16 (1080×1920)</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn" id="copyListBtn" title="Copy numbered gig list &amp; notes">Copy Text</button>
+        <button type="button" class="btn" id="clearBtn" title="Clear visible gig slots">Clear</button>
+        <button type="button" class="btn btn-primary" id="exportBtn">Download PNG</button>
+        <button type="button" class="btn btn-facebook" id="shareFbBtn" title="Share your poster to the QMC Facebook Group">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          </svg>
+          Share to Facebook
+        </button>
+        <button type="button" class="btn btn-instagram" id="shareIgBtn" title="Share your poster to Instagram (@qfmusiccollective)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+          </svg>
+          Share to Instagram
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Poster Preview -->
+    <div class="canvas-preview is-light" id="canvasPreview">
+      <div class="canvas-header-wrap" id="canvasHeaderWrap">
+        <div class="canvas-logo-badge on-light" id="canvasLogoBadge">
+          <img src="qmc-logo.png?v=2" alt="Queensferry Music Collective">
+        </div>
+        <div class="canvas-header-text">
+          <div class="canvas-header" id="canvasHeader" contenteditable="true" spellcheck="false" title="Click to edit heading directly"></div>
+          <div class="canvas-subtitle" id="canvasSubtitle" contenteditable="true" spellcheck="false" title="Click to edit subtitle directly"></div>
+        </div>
+      </div>
+      <div class="gig-grid mode-side" id="gigGrid"></div>
+      <div class="caption-list" id="captionList"></div>
+      <div class="canvas-qr-footer visible" id="canvasQrFooter">
+        <div class="canvas-qr-text">
+          <div class="canvas-qr-title" id="canvasQrTitle">Queensferry Music Collective</div>
+          <div class="canvas-qr-sub" id="canvasQrSub">Scan QR to create your own Top Gigs</div>
+          <a href="https://qmcspins.me" target="_blank" rel="noopener" class="canvas-qr-link" id="canvasQrLink">qmcspins.me</a>
+        </div>
+        <div class="canvas-qr-box">
+          <img src="qmc-qr.png?v=1" alt="Queensferry Music Collective QR Code">
+        </div>
+      </div>
+    </div>
+
+    <div class="helper-bar">
+      <span>Tip: Click any gig tile to add Artist, Venue, Date &amp; Photo • Drag tiles to reorder • Type commentary directly on the poster.</span>
+      <span id="filledStatus">0 / 5 added</span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 QUEENSFERRY MUSIC COLLECTIVE | SOUTH QUEENSFERRY, SCOTLAND</p>
+    <div class="footer-social-links">
+      <a href="https://www.facebook.com/share/g/18iS5o58EB/?mibextid=wwXIfr" target="_blank" rel="noopener" class="footer-fb-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+        </svg>
+        Join our Facebook Group
+      </a>
+      <a href="https://www.instagram.com/qfmusiccollective/" target="_blank" rel="noopener" class="footer-ig-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+        </svg>
+        Instagram @qfmusiccollective
+      </a>
+    </div>
+  </footer>
+
+  <!-- Add / Edit Gig Modal -->
+  <div class="modal-backdrop" id="gigModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="gigModalTitle">Add Gig #1</h2>
+        <button type="button" class="close-modal" id="closeGigModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-field full">
+            <label for="gigArtistInput">Artist / Band *</label>
+            <input type="text" id="gigArtistInput" placeholder="e.g. Fontaines D.C., Pulp, Bicep..." maxlength="80" autocomplete="off">
+          </div>
+
+          <div class="form-field">
+            <label for="gigVenueInput">Venue &amp; City</label>
+            <input type="text" id="gigVenueInput" placeholder="e.g. Barrowland Ballroom, Glasgow" maxlength="80" autocomplete="off">
+          </div>
+
+          <div class="form-field">
+            <label for="gigDateInput">Date</label>
+            <input type="text" id="gigDateInput" placeholder="e.g. 14 Nov 2026 (or pick below)" maxlength="40" autocomplete="off">
+            <input type="date" id="gigDatePicker" style="margin-top:4px;padding:0.35rem 0.6rem;font-size:0.8rem;">
+          </div>
+
+          <div class="form-field full">
+            <label>Quick Scottish Venues</label>
+            <div class="venue-chips" id="venueChips">
+              <button type="button" class="venue-chip" data-venue="Barrowland Ballroom, Glasgow">Barrowlands</button>
+              <button type="button" class="venue-chip" data-venue="Usher Hall, Edinburgh">Usher Hall</button>
+              <button type="button" class="venue-chip" data-venue="Queen's Hall, Edinburgh">Queen's Hall</button>
+              <button type="button" class="venue-chip" data-venue="Leith Theatre, Edinburgh">Leith Theatre</button>
+              <button type="button" class="venue-chip" data-venue="Summerhall, Edinburgh">Summerhall</button>
+              <button type="button" class="venue-chip" data-venue="The Liquid Room, Edinburgh">Liquid Room</button>
+              <button type="button" class="venue-chip" data-venue="Sneaky Pete's, Edinburgh">Sneaky Pete's</button>
+              <button type="button" class="venue-chip" data-venue="King Tut's, Glasgow">King Tut's</button>
+              <button type="button" class="venue-chip" data-venue="OVO Hydro, Glasgow">OVO Hydro</button>
+              <button type="button" class="venue-chip" data-venue="PJ Molloys, Dunfermline">PJ Molloys</button>
+            </div>
+          </div>
+
+          <div class="form-field full">
+            <label for="gigHighlightInput">Standout Track / Support Act (Optional)</label>
+            <input type="text" id="gigHighlightInput" placeholder="e.g. Standout: Common People • Support: Wet Leg" maxlength="90" autocomplete="off">
+          </div>
+
+          <div class="form-field full">
+            <label for="gigCommentInput">Your Commentary / Memory</label>
+            <textarea id="gigCommentInput" rows="3" maxlength="340" placeholder="What made this night special? Atmosphere, sound, setlist moment..."></textarea>
+          </div>
+        </div>
+
+        <div class="photo-section">
+          <label style="font-size:0.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">Gig Photo or Artist Artwork (Optional — leave blank for styled concert-poster tile)</label>
+          <div class="photo-preview-row">
+            <div class="modal-thumb-preview" id="gigPhotoPreview">Auto Ticket Tile</div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;flex:1;">
+              <label class="btn btn-primary" style="cursor:pointer;">
+                Upload Gig Photo
+                <input type="file" id="gigLocalPhotoInput" accept="image/*" style="display:none;">
+              </label>
+              <button type="button" class="btn" id="clearGigPhotoBtn">Use Poster Tile</button>
+            </div>
+          </div>
+
+          <div class="art-search-bar">
+            <input type="text" id="artSearchInput" placeholder="Or search artist / album artwork (iTunes &amp; Deezer)..." autocomplete="off">
+            <button type="button" class="btn" id="searchArtItunesBtn">iTunes Art</button>
+            <button type="button" class="btn" id="searchArtDeezerBtn">Deezer Art</button>
+          </div>
+          <div class="art-results" id="artResults"></div>
+
+          <div class="art-search-bar">
+            <input type="text" id="gigPhotoUrlInput" placeholder="Or paste an image URL...">
+            <button type="button" class="btn" id="applyPhotoUrlBtn">Use URL</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="removeGigBtn" style="color:var(--accent);">Remove Gig</button>
+        <div style="display:flex;gap:0.5rem;">
+          <button type="button" class="btn" id="cancelGigModalBtn">Cancel</button>
+          <button type="button" class="btn btn-primary" id="saveGigBtn">Save Gig</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share / iOS Save Modal -->
+  <div class="modal-backdrop" id="shareModal">
+    <div class="modal share-modal">
+      <div class="modal-header">
+        <h2 id="shareModalHeading">Share Poster</h2>
+        <button type="button" class="close-modal" id="closeShareModalBtn">&times;</button>
+      </div>
+      <div class="share-modal-body">
+        <img id="sharePreviewImg" class="share-preview-img" alt="Poster preview">
+        <div class="share-status-pill" id="shareStatus">Preparing your poster...</div>
+        <div class="share-actions-grid">
+          <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-full" id="sharePrimaryBtn">Open</a>
+          <button type="button" class="btn" id="shareCopyImgBtn">Copy Image (Ctrl+V)</button>
+          <button type="button" class="btn" id="shareCopyCaptionBtn">Copy Text List</button>
+          <button type="button" class="btn btn-full" id="shareDownloadAgainBtn">Download PNG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const MAX_SLOTS = 15;
+    const STORAGE_KEY = 'qmc_my_top_gigs_builder_v1';
+    const DEFAULT_SUBTITLE = 'A QMC Community Choice!';
+    const DEFAULT_BG_COLOR = '#ffffff';
+    const QMC_LOGO_PATH = 'qmc-logo.png?v=2';
+    const QMC_QR_PATH = 'qmc-qr.png?v=1';
+
+    let state = {
+      count: 5,
+      layout: 'side', // 'side' | 'overlay' | 'grid:2' | 'grid:3' | 'grid:5'
+      title: 'My Top 5 Gigs 2026',
+      subtitle: DEFAULT_SUBTITLE,
+      bgColor: DEFAULT_BG_COLOR,
+      showTitles: false,
+      showNumbers: true,
+      showLogo: true,
+      showQr: true,
+      exportSize: 'auto',
+      gigs: Array(MAX_SLOTS).fill(null)
+    };
+
+    let activeSlotIndex = 0;
+    let modalDraftPhoto = '';
+    let draggedIndex = null;
+    let toastTimer = null;
+    let lastRenderedShare = null;
+    let activeSharePlatform = 'facebook';
+
+    // DOM refs
+    const heroCountSpan = document.getElementById('heroCountSpan');
+    const countPills = document.querySelectorAll('.count-pill');
+    const customCountSelect = document.getElementById('customCountSelect');
+    const layoutSelect = document.getElementById('layoutSelect');
+    const gridTitleInput = document.getElementById('gridTitle');
+    const gridSubtitleInput = document.getElementById('gridSubtitle');
+    const presetChips = document.querySelectorAll('.preset-chip[data-template]');
+    const qmcDefaultBtn = document.getElementById('qmcDefaultBtn');
+    const bgColorPicker = document.getElementById('bgColorPicker');
+    const swatches = document.querySelectorAll('.swatch');
+    const showTitlesToggle = document.getElementById('showTitlesToggle');
+    const showNumbersToggle = document.getElementById('showNumbersToggle');
+    const showLogoToggle = document.getElementById('showLogoToggle');
+    const showQrToggle = document.getElementById('showQrToggle');
+    const exportSizeSelect = document.getElementById('exportSizeSelect');
+    const copyListBtn = document.getElementById('copyListBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const shareFbBtn = document.getElementById('shareFbBtn');
+    const shareIgBtn = document.getElementById('shareIgBtn');
+
+    const canvasPreview = document.getElementById('canvasPreview');
+    const canvasHeaderWrap = document.getElementById('canvasHeaderWrap');
+    const canvasLogoBadge = document.getElementById('canvasLogoBadge');
+    const canvasHeader = document.getElementById('canvasHeader');
+    const canvasSubtitle = document.getElementById('canvasSubtitle');
+    const gigGrid = document.getElementById('gigGrid');
+    const captionList = document.getElementById('captionList');
+    const canvasQrFooter = document.getElementById('canvasQrFooter');
+    const canvasQrTitle = document.getElementById('canvasQrTitle');
+    const canvasQrSub = document.getElementById('canvasQrSub');
+    const canvasQrLink = document.getElementById('canvasQrLink');
+    const filledStatus = document.getElementById('filledStatus');
+    const toastEl = document.getElementById('toast');
+
+    // Gig Modal refs
+    const gigModal = document.getElementById('gigModal');
+    const gigModalTitle = document.getElementById('gigModalTitle');
+    const closeGigModalBtn = document.getElementById('closeGigModalBtn');
+    const cancelGigModalBtn = document.getElementById('cancelGigModalBtn');
+    const saveGigBtn = document.getElementById('saveGigBtn');
+    const removeGigBtn = document.getElementById('removeGigBtn');
+    const gigArtistInput = document.getElementById('gigArtistInput');
+    const gigVenueInput = document.getElementById('gigVenueInput');
+    const gigDateInput = document.getElementById('gigDateInput');
+    const gigDatePicker = document.getElementById('gigDatePicker');
+    const gigHighlightInput = document.getElementById('gigHighlightInput');
+    const gigCommentInput = document.getElementById('gigCommentInput');
+    const gigPhotoPreview = document.getElementById('gigPhotoPreview');
+    const gigLocalPhotoInput = document.getElementById('gigLocalPhotoInput');
+    const clearGigPhotoBtn = document.getElementById('clearGigPhotoBtn');
+    const artSearchInput = document.getElementById('artSearchInput');
+    const searchArtItunesBtn = document.getElementById('searchArtItunesBtn');
+    const searchArtDeezerBtn = document.getElementById('searchArtDeezerBtn');
+    const artResults = document.getElementById('artResults');
+    const gigPhotoUrlInput = document.getElementById('gigPhotoUrlInput');
+    const applyPhotoUrlBtn = document.getElementById('applyPhotoUrlBtn');
+
+    // Share Modal refs
+    const shareModal = document.getElementById('shareModal');
+    const shareModalHeading = document.getElementById('shareModalHeading');
+    const closeShareModalBtn = document.getElementById('closeShareModalBtn');
+    const sharePreviewImg = document.getElementById('sharePreviewImg');
+    const shareStatus = document.getElementById('shareStatus');
+    const sharePrimaryBtn = document.getElementById('sharePrimaryBtn');
+    const shareCopyImgBtn = document.getElementById('shareCopyImgBtn');
+    const shareCopyCaptionBtn = document.getElementById('shareCopyCaptionBtn');
+    const shareDownloadAgainBtn = document.getElementById('shareDownloadAgainBtn');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function isLightColor(hex) {
+      const clean = (hex || '#ffffff').replace('#', '');
+      const rgb = parseInt(clean, 16);
+      const r = (rgb >> 16) & 0xff;
+      const g = (rgb >> 8) & 0xff;
+      const b = rgb & 0xff;
+      return (0.2126 * r + 0.7152 * g + 0.0722 * b) > 150;
+    }
+
+    function isIOSDevice() {
+      const ua = navigator.userAgent || '';
+      return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+
+    function formatIsoDateFriendly(iso) {
+      if (!iso) return '';
+      const parts = iso.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return iso;
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed };
+          if (!Array.isArray(state.gigs)) {
+            state.gigs = Array(MAX_SLOTS).fill(null);
+          } else if (state.gigs.length < MAX_SLOTS) {
+            state.gigs = state.gigs.concat(Array(MAX_SLOTS - state.gigs.length).fill(null));
+          } else if (state.gigs.length > MAX_SLOTS) {
+            state.gigs = state.gigs.slice(0, MAX_SLOTS);
+          }
+          state.count = Math.max(1, Math.min(MAX_SLOTS, Number(state.count) || 5));
+        }
+      } catch (e) {
+        console.warn('Could not load saved gigs:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save gigs (large uploaded photos may exceed storage):', e);
+      }
+    }
+
+    function updatePresetChips() {
+      presetChips.forEach(chip => {
+        chip.textContent = (chip.dataset.template || '').replace('{N}', String(state.count));
+      });
+    }
+
+    function setGigCount(newCount, syncTitleNumber = true) {
+      const prevCount = state.count;
+      const clamped = Math.max(1, Math.min(MAX_SLOTS, Number(newCount) || 5));
+      state.count = clamped;
+      if (syncTitleNumber && prevCount !== clamped && state.title) {
+        const numRegex = new RegExp(`\\b${prevCount}\\b`, 'g');
+        if (numRegex.test(state.title)) {
+          state.title = state.title.replace(numRegex, String(clamped));
+        }
+      }
+      saveState();
+      applySettingsToUI();
+      renderGrid();
+    }
+
+    function getGridCols() {
+      if (state.layout === 'side' || state.layout === 'overlay') return 1;
+      if (state.layout.startsWith('grid:')) {
+        return Math.min(state.count, Number(state.layout.split(':')[1]) || 2);
+      }
+      return 1;
+    }
+
+    function applySettingsToUI() {
+      heroCountSpan.textContent = String(state.count);
+      customCountSelect.value = String(state.count);
+      countPills.forEach(pill => pill.classList.toggle('active', Number(pill.dataset.count) === state.count));
+      layoutSelect.value = state.layout;
+
+      if (document.activeElement !== gridTitleInput) gridTitleInput.value = state.title;
+      if (document.activeElement !== gridSubtitleInput) gridSubtitleInput.value = state.subtitle;
+
+      bgColorPicker.value = state.bgColor;
+      showTitlesToggle.checked = Boolean(state.showTitles);
+      showNumbersToggle.checked = Boolean(state.showNumbers);
+      showLogoToggle.checked = Boolean(state.showLogo);
+      showQrToggle.checked = Boolean(state.showQr);
+      exportSizeSelect.value = state.exportSize || 'auto';
+
+      updatePresetChips();
+
+      const cols = getGridCols();
+      document.documentElement.style.setProperty('--cols', cols);
+      document.documentElement.style.setProperty('--canvas-bg', state.bgColor);
+
+      if (state.layout === 'side') {
+        canvasPreview.style.maxWidth = '780px';
+      } else if (state.layout === 'overlay') {
+        canvasPreview.style.maxWidth = '450px';
+      } else if (cols === 2) {
+        canvasPreview.style.maxWidth = '580px';
+      } else if (cols === 3) {
+        canvasPreview.style.maxWidth = '780px';
+      } else {
+        canvasPreview.style.maxWidth = '980px';
+      }
+
+      gigGrid.classList.toggle('mode-side', state.layout === 'side');
+      gigGrid.classList.toggle('mode-overlay', state.layout === 'overlay');
+
+      const capCols = (state.layout === 'overlay' || cols <= 2) ? 1 : (state.count <= 5 ? 1 : 2);
+      captionList.style.setProperty('--cap-cols', capCols);
+
+      const isLight = isLightColor(state.bgColor);
+      canvasPreview.classList.toggle('is-light', isLight);
+      canvasHeader.style.color = isLight ? '#121214' : '#ffffff';
+      canvasSubtitle.style.color = isLight ? '#44444d' : 'rgba(255, 255, 255, 0.84)';
+      captionList.style.color = isLight ? '#333338' : 'rgba(255, 255, 255, 0.82)';
+
+      canvasLogoBadge.classList.toggle('hidden', !state.showLogo);
+      canvasLogoBadge.classList.toggle('on-light', isLight);
+      canvasLogoBadge.classList.toggle('on-dark', !isLight);
+
+      if (document.activeElement !== canvasHeader) canvasHeader.textContent = state.title.trim();
+      const hasHeading = Boolean(state.title.trim()) || document.activeElement === canvasHeader;
+      canvasHeader.classList.toggle('empty-hidden', !hasHeading);
+
+      if (document.activeElement !== canvasSubtitle) canvasSubtitle.textContent = state.subtitle.trim();
+      const hasSub = Boolean(state.subtitle.trim()) || document.activeElement === canvasSubtitle;
+      canvasSubtitle.classList.toggle('visible', hasSub);
+
+      canvasHeaderWrap.classList.toggle('empty-all', !state.showLogo && !hasHeading && !hasSub);
+      captionList.classList.toggle('visible', Boolean(state.showTitles));
+
+      canvasQrFooter.classList.toggle('visible', Boolean(state.showQr));
+      canvasQrTitle.style.color = isLight ? '#121214' : '#ffffff';
+      canvasQrSub.style.color = isLight ? '#44444d' : 'rgba(255, 255, 255, 0.84)';
+      canvasQrLink.style.color = isLight ? '#a01b24' : '#ffffff';
+
+      document.title = state.title.trim()
+        ? `${state.title.trim()} — QMC Gig Poster Builder`
+        : `My Top ${state.count} Gigs — QMC Gig Poster Builder`;
+    }
+
+    function renderGrid() {
+      gigGrid.innerHTML = '';
+      captionList.innerHTML = '';
+
+      const isLight = isLightColor(state.bgColor);
+      const visibleGigs = state.gigs.slice(0, state.count);
+      const filledCount = visibleGigs.filter(g => g && g.artist).length;
+      filledStatus.textContent = `${filledCount} / ${state.count} added`;
+
+      visibleGigs.forEach((gig, idx) => {
+        const hasGig = Boolean(gig && gig.artist);
+        const slot = document.createElement('div');
+        slot.className = 'slot' + (hasGig ? ' filled' : '');
+        slot.dataset.index = idx;
+
+        if (hasGig) {
+          slot.draggable = true;
+
+          if (gig.photoUrl) {
+            const wrap = document.createElement('div');
+            wrap.className = 'gig-photo-wrap';
+            const img = document.createElement('img');
+            img.alt = gig.artist;
+            img.referrerPolicy = 'no-referrer';
+            img.crossOrigin = 'anonymous';
+            img.onerror = () => {
+              if (img.crossOrigin) {
+                img.removeAttribute('crossorigin');
+                img.src = gig.photoUrl;
+              }
+            };
+            img.src = gig.photoUrl;
+            wrap.appendChild(img);
+            slot.appendChild(wrap);
+          } else {
+            const stub = document.createElement('div');
+            stub.className = 'gig-stub-tile';
+            stub.innerHTML = `
+              <div class="gig-stub-badge">LIVE GIG #${idx + 1}</div>
+              <div class="gig-stub-artist">${escapeHtml(gig.artist)}</div>
+              ${gig.venue ? `<div class="gig-stub-venue">${escapeHtml(gig.venue)}</div>` : ''}
+              ${gig.date ? `<div class="gig-stub-date">${escapeHtml(gig.date)}</div>` : ''}
+            `;
+            slot.appendChild(stub);
+          }
+
+          if (state.showNumbers) {
+            const badge = document.createElement('span');
+            badge.className = 'rank-corner-badge';
+            badge.textContent = `#${idx + 1}`;
+            slot.appendChild(badge);
+          }
+
+          const topControls = document.createElement('div');
+          topControls.className = 'slot-top-controls';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'slot-mini-btn';
+          editBtn.textContent = 'Edit';
+          editBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openGigModal(idx);
+          });
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'slot-mini-btn danger';
+          removeBtn.innerHTML = '&times;';
+          removeBtn.title = 'Remove gig';
+          removeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.gigs[idx] = null;
+            saveState();
+            renderGrid();
+          });
+
+          topControls.appendChild(editBtn);
+          topControls.appendChild(removeBtn);
+          slot.appendChild(topControls);
+
+          // In Photo Grid mode (when photo exists), show Artist + Venue/Date caption scrim
+          if (state.layout.startsWith('grid:') && gig.photoUrl) {
+            const cap = document.createElement('div');
+            cap.className = 'slot-grid-caption';
+            const metaLine = [gig.venue, gig.date].filter(Boolean).join(' • ');
+            cap.innerHTML = `
+              <div class="slot-grid-artist">${escapeHtml(gig.artist)}</div>
+              ${metaLine ? `<div class="slot-grid-sub">${escapeHtml(metaLine)}</div>` : ''}
+            `;
+            slot.appendChild(cap);
+          }
+        } else {
+          slot.innerHTML = `
+            <div class="slot-number">#${idx + 1}</div>
+            <div class="slot-hint">+ Add Gig</div>
+          `;
+        }
+
+        // Overlay commentary bar on 1 × N Overlay layout
+        if (state.layout === 'overlay') {
+          const ov = document.createElement('div');
+          ov.className = 'slot-commentary-overlay';
+          ov.addEventListener('click', (e) => e.stopPropagation());
+
+          const ovArtist = document.createElement('div');
+          ovArtist.className = 'overlay-gig-artist';
+          ovArtist.textContent = hasGig ? gig.artist : `Gig #${idx + 1}`;
+
+          const ovMeta = document.createElement('div');
+          ovMeta.className = 'overlay-gig-meta';
+          const metaLine = hasGig ? [gig.venue, gig.date].filter(Boolean).join(' • ') : 'Click upper tile to add Artist, Venue & Date';
+          ovMeta.textContent = metaLine || 'Click upper tile to add Venue & Date';
+
+          const ovInput = document.createElement('textarea');
+          ovInput.className = 'commentary-overlay-input';
+          ovInput.rows = 2;
+          ovInput.maxLength = 220;
+          ovInput.placeholder = 'Write your gig commentary...';
+          ovInput.value = (gig && gig.comment) ? gig.comment : '';
+          ovInput.addEventListener('input', (e) => {
+            if (!state.gigs[idx]) {
+              state.gigs[idx] = { artist: '', venue: '', date: '', highlight: '', comment: '', photoUrl: '' };
+            }
+            state.gigs[idx].comment = e.target.value;
+            saveState();
+          });
+          ovInput.addEventListener('mousedown', (e) => e.stopPropagation());
+
+          ov.appendChild(ovArtist);
+          ov.appendChild(ovMeta);
+          ov.appendChild(ovInput);
+          slot.appendChild(ov);
+        }
+
+        slot.addEventListener('click', () => openGigModal(idx));
+
+        // Drag & Drop Reorder
+        slot.addEventListener('dragstart', (e) => {
+          if (!state.gigs[idx]) {
+            e.preventDefault();
+            return;
+          }
+          draggedIndex = idx;
+          e.dataTransfer.effectAllowed = 'move';
+        });
+
+        slot.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+          slot.classList.add('drag-over');
+        });
+
+        slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
+
+        slot.addEventListener('drop', (e) => {
+          e.preventDefault();
+          slot.classList.remove('drag-over');
+          if (draggedIndex !== null && draggedIndex !== idx) {
+            const tmp = state.gigs[draggedIndex];
+            state.gigs[draggedIndex] = state.gigs[idx];
+            state.gigs[idx] = tmp;
+            draggedIndex = null;
+            saveState();
+            renderGrid();
+          }
+        });
+
+        if (state.layout === 'side') {
+          const row = document.createElement('div');
+          row.className = 'gig-row';
+          row.appendChild(slot);
+
+          const cell = document.createElement('div');
+          cell.className = 'gig-card-cell';
+          cell.style.color = isLight ? '#121214' : '#ffffff';
+
+          const head = document.createElement('div');
+          head.className = 'gig-card-head';
+
+          const titleRow = document.createElement('div');
+          titleRow.className = 'gig-card-title-row';
+          if (state.showNumbers) {
+            const pill = document.createElement('span');
+            pill.className = 'gig-rank-pill';
+            pill.textContent = `#${idx + 1}`;
+            titleRow.appendChild(pill);
+          }
+
+          const artistEl = document.createElement('div');
+          artistEl.className = 'gig-card-artist';
+          artistEl.textContent = hasGig ? gig.artist : `Add Gig #${idx + 1}`;
+          titleRow.appendChild(artistEl);
+
+          const editChip = document.createElement('button');
+          editChip.type = 'button';
+          editChip.className = 'gig-edit-chip';
+          editChip.textContent = hasGig ? 'Edit Details' : '+ Add Gig';
+          editChip.addEventListener('click', () => openGigModal(idx));
+
+          head.appendChild(titleRow);
+          head.appendChild(editChip);
+          cell.appendChild(head);
+
+          const meta = document.createElement('div');
+          meta.className = 'gig-meta-pills';
+          if (hasGig) {
+            if (gig.venue) {
+              const v = document.createElement('span');
+              v.className = 'gig-meta-venue';
+              v.style.color = isLight ? '#a01b24' : '#ffffff';
+              v.textContent = `📍 ${gig.venue}`;
+              meta.appendChild(v);
+            }
+            if (gig.date) {
+              const d = document.createElement('span');
+              d.className = 'gig-meta-date';
+              d.textContent = `📅 ${gig.date}`;
+              meta.appendChild(d);
+            }
+            if (gig.highlight) {
+              const h = document.createElement('span');
+              h.className = 'gig-meta-highlight';
+              h.textContent = `★ ${gig.highlight}`;
+              meta.appendChild(h);
+            }
+            if (!gig.venue && !gig.date && !gig.highlight) {
+              meta.textContent = 'Click "Edit Details" to add Venue & Date';
+              meta.style.opacity = '0.6';
+            }
+          } else {
+            meta.textContent = 'Click the tile on the left to add Artist, Venue, Date & Photo';
+            meta.style.opacity = '0.6';
+          }
+          cell.appendChild(meta);
+
+          const rule = document.createElement('div');
+          rule.className = 'gig-divider';
+          cell.appendChild(rule);
+
+          const ta = document.createElement('textarea');
+          ta.className = 'gig-commentary-input';
+          ta.maxLength = 340;
+          ta.placeholder = 'Write your commentary, best song of the night, or gig memory...';
+          ta.value = (gig && gig.comment) ? gig.comment : '';
+          ta.addEventListener('input', (e) => {
+            if (!state.gigs[idx]) {
+              state.gigs[idx] = { artist: '', venue: '', date: '', highlight: '', comment: '', photoUrl: '' };
+            }
+            state.gigs[idx].comment = e.target.value;
+            saveState();
+          });
+          cell.appendChild(ta);
+
+          row.appendChild(cell);
+          gigGrid.appendChild(row);
+        } else {
+          gigGrid.appendChild(slot);
+        }
+
+        // Summary list item
+        const capItem = document.createElement('div');
+        capItem.className = 'caption-item';
+        const strongColor = isLight ? '#121214' : '#ffffff';
+        if (hasGig) {
+          const details = [gig.venue, gig.date].filter(Boolean).join(', ');
+          capItem.innerHTML = `<strong style="color:${strongColor}">${idx + 1}.</strong> ${escapeHtml(gig.artist)}${details ? ` — ${escapeHtml(details)}` : ''}`;
+        } else {
+          capItem.innerHTML = `<strong style="color:${strongColor}">${idx + 1}.</strong> —`;
+        }
+        captionList.appendChild(capItem);
+      });
+    }
+
+    // Gig Modal Helpers
+    function renderModalPhotoPreview(url) {
+      modalDraftPhoto = url || '';
+      if (modalDraftPhoto) {
+        gigPhotoPreview.innerHTML = `<img src="${escapeHtml(modalDraftPhoto)}" alt="Selected gig photo" referrerpolicy="no-referrer">`;
+      } else {
+        gigPhotoPreview.textContent = 'Auto Ticket Tile';
+      }
+    }
+
+    function openGigModal(index) {
+      activeSlotIndex = index;
+      const gig = state.gigs[index] || {};
+      gigModalTitle.textContent = gig.artist ? `Edit Gig #${index + 1}` : `Add Gig #${index + 1}`;
+      gigArtistInput.value = gig.artist || '';
+      gigVenueInput.value = gig.venue || '';
+      gigDateInput.value = gig.date || '';
+      gigDatePicker.value = '';
+      gigHighlightInput.value = gig.highlight || '';
+      gigCommentInput.value = gig.comment || '';
+      gigPhotoUrlInput.value = (gig.photoUrl && !gig.photoUrl.startsWith('data:')) ? gig.photoUrl : '';
+      artSearchInput.value = gig.artist || '';
+      artResults.innerHTML = '';
+      renderModalPhotoPreview(gig.photoUrl || '');
+      removeGigBtn.style.visibility = gig.artist ? 'visible' : 'hidden';
+      gigModal.classList.add('open');
+      gigArtistInput.focus();
+    }
+
+    function closeGigModal() {
+      gigModal.classList.remove('open');
+    }
+
+    function saveModalGig() {
+      const artist = gigArtistInput.value.trim();
+      if (!artist) {
+        showToast('Please enter an Artist or Band name!');
+        gigArtistInput.focus();
+        return;
+      }
+      state.gigs[activeSlotIndex] = {
+        artist,
+        venue: gigVenueInput.value.trim(),
+        date: gigDateInput.value.trim(),
+        highlight: gigHighlightInput.value.trim(),
+        comment: gigCommentInput.value.trim(),
+        photoUrl: modalDraftPhoto
+      };
+      saveState();
+      renderGrid();
+      closeGigModal();
+    }
+
+    // Artwork Search Helpers (iTunes & Deezer)
+    function jsonpFetch(url, timeoutMs = 10000) {
+      return new Promise((resolve, reject) => {
+        const cbName = '__gigJsonpCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+        const script = document.createElement('script');
+        let settled = false;
+        const cleanup = () => {
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+        };
+        const timer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          reject(new Error('JSONP timeout'));
+        }, timeoutMs);
+        window[cbName] = (data) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          resolve(data);
+        };
+        script.onerror = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          reject(new Error('JSONP failed'));
+        };
+        script.src = `${url}${url.includes('?') ? '&' : '?'}callback=${cbName}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    async function searchArtworkItunes() {
+      const q = (artSearchInput.value || gigArtistInput.value).trim();
+      if (!q) { showToast('Type an artist name first!'); return; }
+      artResults.innerHTML = '<div style="grid-column:1/-1;font-size:0.8rem;color:var(--text-muted);padding:0.5rem;">Searching iTunes...</div>';
+      try {
+        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=album&limit=12`);
+        const data = await res.json();
+        const items = data.results || [];
+        if (!items.length) {
+          artResults.innerHTML = '<div style="grid-column:1/-1;font-size:0.8rem;color:var(--text-muted);padding:0.5rem;">No artwork found. Try Deezer Art or upload your own photo.</div>';
+          return;
+        }
+        artResults.innerHTML = '';
+        items.forEach(item => {
+          const url = item.artworkUrl100 ? item.artworkUrl100.replace('100x100bb', '600x600bb') : '';
+          if (!url) return;
+          const div = document.createElement('div');
+          div.className = 'art-result-item';
+          div.title = `${item.artistName} — ${item.collectionName}`;
+          div.innerHTML = `<img src="${url}" crossorigin="anonymous" referrerpolicy="no-referrer" alt="${escapeHtml(item.collectionName)}" loading="lazy">`;
+          div.addEventListener('click', () => {
+            renderModalPhotoPreview(url);
+            if (!gigArtistInput.value.trim()) gigArtistInput.value = item.artistName || '';
+            showToast('Selected artist artwork!');
+          });
+          artResults.appendChild(div);
+        });
+      } catch (_) {
+        artResults.innerHTML = '<div style="grid-column:1/-1;font-size:0.8rem;color:var(--text-muted);padding:0.5rem;">iTunes search failed. Try Deezer Art or upload a photo.</div>';
+      }
+    }
+
+    async function searchArtworkDeezer() {
+      const q = (artSearchInput.value || gigArtistInput.value).trim();
+      if (!q) { showToast('Type an artist name first!'); return; }
+      artResults.innerHTML = '<div style="grid-column:1/-1;font-size:0.8rem;color:var(--text-muted);padding:0.5rem;">Searching Deezer...</div>';
+      try {
+        const data = await jsonpFetch(`https://api.deezer.com/search/artist?q=${encodeURIComponent(q)}&limit=12&output=jsonp`);
+        const items = (data && Array.isArray(data.data)) ? data.data : [];
+        if (!items.length) {
+          artResults.innerHTML = '<div style="grid-column:1/-1;font-size:0.8rem;color:var(--text-muted);padding:0.5rem;">No artist photos found on Deezer.</div>';
+          return;
+        }
+        artResults.innerHTML = '';
+        items.forEach(item => {
+          const url = item.picture_xl || item.picture_big || item.picture_medium || '';
+          if (!url) return;
+          const div = document.createElement('div');
+          div.className = 'art-result-item';
+          div.title = item.name || '';
+          div.innerHTML = `<img src="${url}" referrerpolicy="no-referrer" alt="${escapeHtml(item.name)}" loading="lazy">`;
+          div.addEventListener('click', () => {
+            renderModalPhotoPreview(url);
+            if (!gigArtistInput.value.trim()) gigArtistInput.value = item.name || '';
+            showToast('Selected Deezer artist photo!');
+          });
+          artResults.appendChild(div);
+        });
+      } catch (_) {
+        artResults.innerHTML = '<div style="grid-column:1/-1;font-size:0.8rem;color:var(--text-muted);padding:0.5rem;">Deezer search failed. Try iTunes Art or upload a photo.</div>';
+      }
+    }
+
+    // Resize uploaded phone camera photos so they save cleanly in localStorage & render fast
+    function compressUploadedPhoto(file, maxDim = 1000) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('File read failed'));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => resolve(ev.target.result);
+          img.onload = () => {
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const w = Math.round(img.width * scale);
+            const h = Math.round(img.height * scale);
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const cx = c.getContext('2d');
+            cx.imageSmoothingEnabled = true;
+            cx.imageSmoothingQuality = 'high';
+            cx.drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', 0.86));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Copy Text Formatter
+    function getFormattedListText(forInstagram = false) {
+      const visible = state.gigs.slice(0, state.count);
+      const lines = [];
+      if (state.title.trim()) lines.push(state.title.trim());
+      if (state.subtitle.trim()) lines.push(state.subtitle.trim());
+      if (lines.length > 0) lines.push('');
+      visible.forEach((gig, idx) => {
+        if (gig && gig.artist) {
+          const meta = [gig.venue, gig.date].filter(Boolean).join(' • ');
+          lines.push(`${idx + 1}. ${gig.artist}${meta ? ` — ${meta}` : ''}`);
+          if (gig.highlight) lines.push(`   ★ ${gig.highlight}`);
+          if (gig.comment && gig.comment.trim()) lines.push(`   “${gig.comment.trim().replace(/\s+/g, ' ')}”`);
+        } else {
+          lines.push(`${idx + 1}. —`);
+        }
+      });
+      lines.push('');
+      if (forInstagram) {
+        lines.push('Made at qmcspins.me • @qfmusiccollective #QueensferryMusicCollective #LiveMusic #GigsOfTheYear');
+      } else {
+        lines.push('Made at https://qmcspins.me');
+      }
+      return lines.join('\n');
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Gig list copied to clipboard!');
+      } catch (_) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyFormattedList(forInstagram = false) {
+      const text = getFormattedListText(forInstagram);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(forInstagram ? 'Instagram caption copied!' : 'Gig list copied to clipboard!');
+        }).catch(() => fallbackCopyText(text));
+      } else {
+        fallbackCopyText(text);
+      }
+    }
+
+    function slugifyFilename(str, fallbackCount) {
+      const slug = String(str || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      return (slug || `my-top-${fallbackCount}-gigs`) + '.png';
+    }
+
+    // Canvas Drawing Utilities
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function truncateText(ctx, text, maxWidth) {
+      if (ctx.measureText(text).width <= maxWidth) return text;
+      let t = text;
+      while (t.length > 0 && ctx.measureText(t + '…').width > maxWidth) {
+        t = t.slice(0, -1);
+      }
+      return t + '…';
+    }
+
+    function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+      if (!text || !text.trim()) return [];
+      const paragraphs = String(text).replace(/\r/g, '').split('\n');
+      const lines = [];
+      for (const para of paragraphs) {
+        const words = para.trim().split(/\s+/).filter(Boolean);
+        if (!words.length) {
+          if (lines.length < maxLines) lines.push('');
+          continue;
+        }
+        let cur = words[0];
+        for (let i = 1; i < words.length; i++) {
+          const test = cur + ' ' + words[i];
+          if (ctx.measureText(test).width <= maxWidth) {
+            cur = test;
+          } else {
+            lines.push(cur);
+            cur = words[i];
+            if (lines.length >= maxLines) break;
+          }
+        }
+        if (lines.length < maxLines && cur) lines.push(cur);
+        if (lines.length >= maxLines) break;
+      }
+      if (lines.length > maxLines) lines.length = maxLines;
+      return lines.map((line, i) => {
+        if (ctx.measureText(line).width > maxWidth) return truncateText(ctx, line, maxWidth);
+        if (i === maxLines - 1 && paragraphs.join(' ').trim().length > lines.join(' ').trim().length + 4) {
+          return truncateText(ctx, line + '…', maxWidth);
+        }
+        return line;
+      });
+    }
+
+    function drawCoverTile(ctx, img, dx, dy, size) {
+      const iw = img.naturalWidth || img.width || size;
+      const ih = img.naturalHeight || img.height || size;
+      const side = Math.min(iw, ih);
+      ctx.drawImage(img, (iw - side) / 2, (ih - side) / 2, side, side, dx, dy, size, size);
+    }
+
+    function drawImageHighQuality(targetCtx, srcImg, dx, dy, dw, dh) {
+      let cur = srcImg;
+      let curW = srcImg.naturalWidth || srcImg.width;
+      let curH = srcImg.naturalHeight || srcImg.height;
+      while (curW * 0.5 > dw && curH * 0.5 > dh) {
+        const nextW = Math.max(dw, Math.round(curW * 0.5));
+        const nextH = Math.max(dh, Math.round(curH * 0.5));
+        const step = document.createElement('canvas');
+        step.width = nextW;
+        step.height = nextH;
+        const sctx = step.getContext('2d');
+        sctx.imageSmoothingEnabled = true;
+        sctx.imageSmoothingQuality = 'high';
+        sctx.drawImage(cur, 0, 0, curW, curH, 0, 0, nextW, nextH);
+        cur = step;
+        curW = nextW;
+        curH = nextH;
+      }
+      targetCtx.imageSmoothingEnabled = true;
+      targetCtx.imageSmoothingQuality = 'high';
+      targetCtx.drawImage(cur, 0, 0, curW, curH, dx, dy, dw, dh);
+    }
+
+    function loadSingleImage(src, useCors = true, timeoutMs = 9000) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        let done = false;
+        const finish = (val) => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          resolve(val);
+        };
+        const timer = setTimeout(() => finish(null), timeoutMs);
+        if (useCors) img.crossOrigin = 'anonymous';
+        img.referrerPolicy = 'no-referrer';
+        img.onload = () => finish((img.naturalWidth > 1 && img.naturalHeight > 1) ? img : null);
+        img.onerror = () => finish(null);
+        img.src = src;
+      });
+    }
+
+    async function loadImage(url) {
+      if (!url) return null;
+      if (url.startsWith('data:') || url.startsWith('blob:')) return loadSingleImage(url, false);
+      if (!/^https?:\/\//i.test(url)) return loadSingleImage(url, true);
+
+      let img = await loadSingleImage(url, true, 6500);
+      if (img) return img;
+
+      const bustUrl = url + (url.includes('?') ? '&' : '?') + '_cors=' + Date.now();
+      img = await loadSingleImage(bustUrl, true, 6500);
+      if (img) return img;
+
+      const stripped = url.replace(/^https?:\/\//i, '');
+      img = await loadSingleImage(`https://wsrv.nl/?url=${encodeURIComponent(stripped)}&w=800&h=800&fit=cover&output=png`, true, 10000);
+      if (img) return img;
+
+      return loadSingleImage(`https://corsproxy.io/?url=${encodeURIComponent(url)}`, true, 9000);
+    }
+
+    const EXPORT_SIZE_PRESETS = {
+      'ig-portrait': { width: 1080, height: 1350, padX: 28, padTop: 28, padBottom: 28, suffix: 'ig-4x5', label: '1080×1350' },
+      'ig-square':   { width: 1080, height: 1080, padX: 28, padTop: 28, padBottom: 28, suffix: 'ig-1x1', label: '1080×1080' },
+      'ig-story':    { width: 1080, height: 1920, padX: 34, padTop: 110, padBottom: 130, suffix: 'ig-9x16', label: '1080×1920' }
+    };
+
+    function drawGigStubCanvas(ctx, gig, idx, x, y, size) {
+      const grad = ctx.createRadialGradient(x + size * 0.25, y + size * 0.2, size * 0.08, x + size * 0.5, y + size * 0.5, size * 0.85);
+      grad.addColorStop(0, '#b8252f');
+      grad.addColorStop(0.55, '#7d151d');
+      grad.addColorStop(1, '#3d0a0f');
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, y, size, size);
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([8, 6]);
+      roundRect(ctx, x + 14, y + 14, size - 28, size - 28, 8);
+      ctx.stroke();
+      ctx.restore();
+
+      const cx = x + size / 2;
+      const innerW = size - 54;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      ctx.font = '800 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+      ctx.fillText(`LIVE GIG #${idx + 1}`, cx, y + size * 0.25);
+
+      ctx.font = '800 34px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillStyle = '#ffffff';
+      const artistLines = wrapCanvasText(ctx, (gig.artist || '').toUpperCase(), innerW, 2);
+      const startY = y + size * 0.48 - ((artistLines.length - 1) * 20);
+      artistLines.forEach((al, li) => ctx.fillText(al, cx, startY + li * 40));
+
+      if (gig.venue) {
+        ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.fillText(truncateText(ctx, gig.venue, innerW), cx, y + size * 0.72);
+      }
+      if (gig.date) {
+        ctx.font = '700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.84)';
+        ctx.fillText(truncateText(ctx, gig.date, innerW), cx, y + size * 0.83);
+      }
+    }
+
+    async function renderPosterCanvas(overrideSize = null) {
+      const visibleGigs = state.gigs.slice(0, state.count);
+      const count = state.count;
+      const isSideMode = state.layout === 'side';
+      const isOverlayMode = state.layout === 'overlay';
+      const cols = getGridCols();
+      const rows = Math.ceil(count / cols);
+      const tileSize = isSideMode ? 310 : (isOverlayMode ? 540 : (cols === 2 ? 420 : (cols === 3 ? 380 : 350)));
+      const gap = 24;
+      const pad = 56;
+      const sideCellGap = 24;
+      const sideCellWidth = 594;
+
+      const hasTitle = state.title.trim().length > 0;
+      const hasSubtitle = state.subtitle.trim().length > 0;
+      const [logoImg, qrImg] = await Promise.all([
+        state.showLogo ? loadImage(QMC_LOGO_PATH) : Promise.resolve(null),
+        state.showQr ? loadImage(QMC_QR_PATH) : Promise.resolve(null)
+      ]);
+      const hasLogo = Boolean(logoImg);
+      const hasQr = Boolean(qrImg);
+      const stackLogoAbove = hasLogo && isOverlayMode && (hasTitle || hasSubtitle);
+      const logoSize = isOverlayMode ? 148 : 168;
+      const titleHeight = hasTitle ? 58 : 0;
+      const subtitleHeight = hasSubtitle ? 36 : 0;
+      const textBlockHeight = titleHeight + subtitleHeight;
+      let headerBlockHeight = 0;
+      if (stackLogoAbove) {
+        headerBlockHeight = logoSize + 20 + textBlockHeight;
+      } else if (hasLogo || hasTitle || hasSubtitle) {
+        headerBlockHeight = Math.max(hasLogo ? logoSize : 0, textBlockHeight);
+      }
+      const headerBottomMargin = headerBlockHeight > 0 ? 32 : 0;
+
+      const hasCaptions = state.showTitles;
+      const capCols = (isOverlayMode || cols <= 2) ? 1 : (count <= 5 ? 1 : 2);
+      const captionRowHeight = 32;
+      const captionRows = Math.ceil(count / capCols);
+      const captionsHeight = hasCaptions ? (captionRows * captionRowHeight + 48) : 0;
+      const qrFooterHeight = hasQr ? 172 : 0;
+
+      const gridContentWidth = isSideMode
+        ? (tileSize + sideCellGap + sideCellWidth)
+        : (cols * tileSize + (cols - 1) * gap);
+      const minCanvasW = isSideMode ? 1040 : (isOverlayMode ? 652 : (cols === 2 ? 950 : 860));
+      const canvasWidth = Math.max(minCanvasW, pad * 2 + gridContentWidth);
+      const gridStartX = (canvasWidth - gridContentWidth) / 2;
+      const canvasHeight = pad * 2 + headerBlockHeight + headerBottomMargin + rows * tileSize + (rows - 1) * gap + captionsHeight + qrFooterHeight;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = canvasWidth;
+      canvas.height = canvasHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
+      ctx.fillStyle = state.bgColor;
+      ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+      const isLight = isLightColor(state.bgColor);
+      const primaryTextColor = isLight ? '#121214' : '#ffffff';
+      const secondaryTextColor = isLight ? '#44444d' : 'rgba(255, 255, 255, 0.84)';
+      const dividerColor = isLight ? 'rgba(18, 18, 20, 0.16)' : 'rgba(255, 255, 255, 0.24)';
+
+      const drawQmcLogo = (cx, cy, size) => {
+        const r = size / 2;
+        if (!isLight) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.fillStyle = '#f4f1ea';
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = 'rgba(160, 27, 36, 0.35)';
+          ctx.stroke();
+          ctx.restore();
+          const inset = 11;
+          drawImageHighQuality(ctx, logoImg, cx - r + inset, cy - r + inset, size - inset * 2, size - inset * 2);
+        } else {
+          drawImageHighQuality(ctx, logoImg, cx - r, cy - r, size, size);
+        }
+      };
+
+      // Draw Header
+      let yOffset = pad;
+      if (headerBlockHeight > 0) {
+        const titleFont = '800 48px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        const subtitleFont = '600 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+
+        if (stackLogoAbove) {
+          drawQmcLogo(canvasWidth / 2, yOffset + logoSize / 2, logoSize);
+          let ty = yOffset + logoSize + 18;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          if (hasTitle) {
+            ctx.fillStyle = primaryTextColor;
+            ctx.font = titleFont;
+            ctx.fillText(truncateText(ctx, state.title.trim(), canvasWidth - pad * 2), canvasWidth / 2, ty);
+            ty += titleHeight;
+          }
+          if (hasSubtitle) {
+            ctx.fillStyle = secondaryTextColor;
+            ctx.font = subtitleFont;
+            ctx.fillText(truncateText(ctx, state.subtitle.trim(), canvasWidth - pad * 2), canvasWidth / 2, ty);
+          }
+        } else if (hasLogo && (hasTitle || hasSubtitle)) {
+          const logoGap = 24;
+          const maxTextW = canvasWidth - pad * 2 - logoSize - logoGap;
+          let titleStr = '', subStr = '', titleW = 0, subW = 0;
+          if (hasTitle) {
+            ctx.font = titleFont;
+            titleStr = truncateText(ctx, state.title.trim(), maxTextW);
+            titleW = ctx.measureText(titleStr).width;
+          }
+          if (hasSubtitle) {
+            ctx.font = subtitleFont;
+            subStr = truncateText(ctx, state.subtitle.trim(), maxTextW);
+            subW = ctx.measureText(subStr).width;
+          }
+          const textColW = Math.max(titleW, subW);
+          const groupW = logoSize + logoGap + textColW;
+          const groupStartX = (canvasWidth - groupW) / 2;
+          drawQmcLogo(groupStartX + logoSize / 2, yOffset + headerBlockHeight / 2, logoSize);
+
+          const textCenterX = groupStartX + logoSize + logoGap + textColW / 2;
+          let ty = yOffset + (headerBlockHeight - textBlockHeight) / 2;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          if (hasTitle) {
+            ctx.fillStyle = primaryTextColor;
+            ctx.font = titleFont;
+            ctx.fillText(titleStr, textCenterX, ty);
+            ty += titleHeight;
+          }
+          if (hasSubtitle) {
+            ctx.fillStyle = secondaryTextColor;
+            ctx.font = subtitleFont;
+            ctx.fillText(subStr, textCenterX, ty);
+          }
+        } else if (hasLogo) {
+          drawQmcLogo(canvasWidth / 2, yOffset + logoSize / 2, logoSize);
+        } else {
+          let ty = yOffset;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          if (hasTitle) {
+            ctx.fillStyle = primaryTextColor;
+            ctx.font = titleFont;
+            ctx.fillText(truncateText(ctx, state.title.trim(), canvasWidth - pad * 2), canvasWidth / 2, ty);
+            ty += titleHeight;
+          }
+          if (hasSubtitle) {
+            ctx.fillStyle = secondaryTextColor;
+            ctx.font = subtitleFont;
+            ctx.fillText(truncateText(ctx, state.subtitle.trim(), canvasWidth - pad * 2), canvasWidth / 2, ty);
+          }
+        }
+        yOffset += headerBlockHeight + headerBottomMargin;
+      }
+
+      // Load Gig Photos concurrently
+      const loadedPhotos = await Promise.all(
+        visibleGigs.map(g => (g && g.photoUrl) ? loadImage(g.photoUrl) : Promise.resolve(null))
+      );
+
+      // Draw Gig Rows / Tiles
+      for (let i = 0; i < count; i++) {
+        const r = Math.floor(i / cols);
+        const c = i % cols;
+        const itemsInRow = (r === rows - 1 && count % cols !== 0) ? (count % cols) : cols;
+        const rowWidth = isSideMode ? gridContentWidth : (itemsInRow * tileSize + (itemsInRow - 1) * gap);
+        const rowStartX = (canvasWidth - rowWidth) / 2;
+
+        const x = rowStartX + c * (tileSize + gap);
+        const y = yOffset + r * (tileSize + gap);
+
+        const gig = visibleGigs[i];
+        const hasGig = Boolean(gig && gig.artist);
+        const img = loadedPhotos[i];
+
+        ctx.save();
+        roundRect(ctx, x, y, tileSize, tileSize, 10);
+        ctx.clip();
+
+        if (img) {
+          drawCoverTile(ctx, img, x, y, tileSize);
+        } else if (hasGig) {
+          drawGigStubCanvas(ctx, gig, i, x, y, tileSize);
+        } else {
+          ctx.fillStyle = isLight ? '#e4e4e9' : '#222227';
+          ctx.fillRect(x, y, tileSize, tileSize);
+          ctx.fillStyle = secondaryTextColor;
+          ctx.font = '700 42px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`#${i + 1}`, x + tileSize / 2, y + tileSize / 2);
+        }
+
+        // Photo Grid caption bar on photo tiles
+        if (state.layout.startsWith('grid:') && hasGig && img) {
+          const scrimTop = y + tileSize - 104;
+          const sg = ctx.createLinearGradient(x, scrimTop, x, y + tileSize);
+          sg.addColorStop(0, 'rgba(8, 8, 12, 0)');
+          sg.addColorStop(0.42, 'rgba(8, 8, 12, 0.72)');
+          sg.addColorStop(1, 'rgba(8, 8, 12, 0.92)');
+          ctx.fillStyle = sg;
+          ctx.fillRect(x, scrimTop, tileSize, 104);
+
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'bottom';
+          const metaLine = [gig.venue, gig.date].filter(Boolean).join(' • ');
+          ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(truncateText(ctx, gig.artist, tileSize - 28), x + 14, metaLine ? (y + tileSize - 34) : (y + tileSize - 14));
+          if (metaLine) {
+            ctx.font = '600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.fillText(truncateText(ctx, metaLine, tileSize - 28), x + 14, y + tileSize - 12);
+          }
+        }
+
+        // Overlay Mode Scrim (Artist + Venue/Date + Commentary)
+        if (isOverlayMode && hasGig) {
+          const ovPadX = 24;
+          const ovPadBottom = 20;
+          const innerW = tileSize - ovPadX * 2;
+          const metaLine = [gig.venue, gig.date].filter(Boolean).join(' • ');
+          const noteText = (gig.comment || '').trim();
+
+          ctx.font = '400 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          const noteLines = noteText ? wrapCanvasText(ctx, noteText, innerW, 4) : [];
+          const noteBlockH = noteLines.length > 0 ? (noteLines.length * 26 + 8) : 0;
+          const metaBlockH = 30 + (metaLine ? 24 : 0) + (gig.highlight ? 22 : 0);
+          const scrimH = Math.min(tileSize * 0.65, Math.max(125, metaBlockH + noteBlockH + ovPadBottom + 48));
+          const scrimTop = y + tileSize - scrimH;
+
+          const sg = ctx.createLinearGradient(x, scrimTop, x, y + tileSize);
+          sg.addColorStop(0, 'rgba(8, 8, 12, 0)');
+          sg.addColorStop(0.28, 'rgba(8, 8, 12, 0.74)');
+          sg.addColorStop(1, 'rgba(8, 8, 12, 0.94)');
+          ctx.fillStyle = sg;
+          ctx.fillRect(x, scrimTop, tileSize, scrimH);
+
+          let oy = y + tileSize - ovPadBottom - noteBlockH - metaBlockH;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+
+          ctx.font = '800 25px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(truncateText(ctx, gig.artist, innerW), x + ovPadX, oy);
+          oy += 30;
+
+          if (metaLine) {
+            ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+            ctx.fillText(truncateText(ctx, metaLine, innerW), x + ovPadX, oy);
+            oy += 24;
+          }
+          if (gig.highlight) {
+            ctx.font = '600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillStyle = '#ffd166';
+            ctx.fillText(truncateText(ctx, `★ ${gig.highlight}`, innerW), x + ovPadX, oy);
+            oy += 22;
+          }
+          if (noteLines.length > 0) {
+            oy += 6;
+            ctx.font = '400 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+            noteLines.forEach(nl => {
+              ctx.fillText(nl, x + ovPadX, oy);
+              oy += 26;
+            });
+          }
+        }
+        ctx.restore();
+
+        ctx.strokeStyle = isLight ? 'rgba(0, 0, 0, 0.14)' : 'rgba(255, 255, 255, 0.18)';
+        ctx.lineWidth = 1.5;
+        roundRect(ctx, x, y, tileSize, tileSize, 10);
+        ctx.stroke();
+
+        // Rank Corner Badge
+        if (state.showNumbers) {
+          const rankLabel = `#${i + 1}`;
+          ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          const badgeW = Math.max(46, ctx.measureText(rankLabel).width + 20);
+          const badgeH = 34;
+          const bx = x + 12;
+          const by = y + 12;
+
+          ctx.fillStyle = 'rgba(18, 18, 20, 0.84)';
+          roundRect(ctx, bx, by, badgeW, badgeH, 7);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+          ctx.lineWidth = 1.5;
+          roundRect(ctx, bx, by, badgeW, badgeH, 7);
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(rankLabel, bx + badgeW / 2, by + badgeH / 2 + 1);
+        }
+
+        // Side-by-Side Gig Card (right of photo/stub)
+        if (isSideMode) {
+          const cellX = x + tileSize + sideCellGap;
+          const cellY = y;
+          const cellW = sideCellWidth;
+          const cellH = tileSize;
+          const cellPadX = 28;
+          const cellPadY = 22;
+          const innerW = cellW - cellPadX * 2;
+
+          ctx.save();
+          ctx.fillStyle = isLight ? 'rgba(18, 18, 20, 0.04)' : 'rgba(255, 255, 255, 0.08)';
+          roundRect(ctx, cellX, cellY, cellW, cellH, 12);
+          ctx.fill();
+          ctx.strokeStyle = isLight ? 'rgba(18, 18, 20, 0.12)' : 'rgba(255, 255, 255, 0.18)';
+          ctx.lineWidth = 1.5;
+          roundRect(ctx, cellX, cellY, cellW, cellH, 12);
+          ctx.stroke();
+          ctx.restore();
+
+          let cy = cellY + cellPadY;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+
+          ctx.font = '800 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          ctx.fillStyle = primaryTextColor;
+          const artistTitle = hasGig ? gig.artist : `Gig #${i + 1}`;
+          const artistLines = wrapCanvasText(ctx, artistTitle, innerW, 2);
+          artistLines.forEach(al => {
+            ctx.fillText(al, cellX + cellPadX, cy);
+            cy += 34;
+          });
+
+          if (hasGig && (gig.venue || gig.date)) {
+            const metaStr = [gig.venue, gig.date].filter(Boolean).join('  •  ');
+            ctx.font = '700 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillStyle = isLight ? '#a01b24' : 'rgba(255, 255, 255, 0.9)';
+            ctx.fillText(truncateText(ctx, metaStr, innerW), cellX + cellPadX, cy + 2);
+            cy += 30;
+          }
+
+          if (hasGig && gig.highlight) {
+            ctx.font = '600 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillStyle = secondaryTextColor;
+            ctx.fillText(truncateText(ctx, `★ ${gig.highlight}`, innerW), cellX + cellPadX, cy + 2);
+            cy += 26;
+          }
+
+          ctx.fillStyle = isLight ? 'rgba(160, 27, 36, 0.35)' : 'rgba(255, 255, 255, 0.32)';
+          ctx.fillRect(cellX + cellPadX, cy + 4, 48, 2.5);
+          cy += 18;
+
+          const noteText = (gig && gig.comment) ? gig.comment.trim() : '';
+          if (noteText) {
+            ctx.font = '400 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillStyle = secondaryTextColor;
+            const availH = (cellY + cellH - cellPadY) - cy;
+            const maxBodyLines = Math.max(1, Math.floor(availH / 27));
+            const bodyLines = wrapCanvasText(ctx, noteText, innerW, maxBodyLines);
+            bodyLines.forEach(bl => {
+              ctx.fillText(bl, cellX + cellPadX, cy);
+              cy += 27;
+            });
+          }
+        }
+      }
+
+      // Summary List below grid (optional)
+      if (hasCaptions) {
+        const dividerY = yOffset + rows * tileSize + (rows - 1) * gap + 26;
+        ctx.strokeStyle = dividerColor;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(gridStartX, dividerY);
+        ctx.lineTo(gridStartX + gridContentWidth, dividerY);
+        ctx.stroke();
+
+        const capStartY = dividerY + 20;
+        const capColWidth = gridContentWidth / capCols;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+
+        for (let i = 0; i < count; i++) {
+          const r = Math.floor(i / capCols);
+          const c = i % capCols;
+          const x = gridStartX + c * capColWidth;
+          const y = capStartY + r * captionRowHeight;
+          const gig = visibleGigs[i];
+          const numPrefix = `${i + 1}. `;
+          const meta = (gig && gig.artist) ? [gig.venue, gig.date].filter(Boolean).join(', ') : '';
+          const label = (gig && gig.artist) ? `${gig.artist}${meta ? ` — ${meta}` : ''}` : '—';
+
+          ctx.font = '700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          ctx.fillStyle = primaryTextColor;
+          ctx.fillText(numPrefix, x, y);
+          const numW = ctx.measureText(numPrefix).width;
+
+          ctx.font = '500 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          ctx.fillStyle = secondaryTextColor;
+          ctx.fillText(truncateText(ctx, label, capColWidth - numW - 18), x + numW, y);
+        }
+      }
+
+      // QMC QR Footer
+      if (hasQr) {
+        const qrDividerY = yOffset + rows * tileSize + (rows - 1) * gap + captionsHeight + 24;
+        ctx.strokeStyle = dividerColor;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(gridStartX, qrDividerY);
+        ctx.lineTo(gridStartX + gridContentWidth, qrDividerY);
+        ctx.stroke();
+
+        const qrImgSize = 128;
+        const qrPad = 6;
+        const qrBoxSize = qrImgSize + qrPad * 2;
+        const qrBoxX = gridStartX + gridContentWidth - qrBoxSize;
+        const qrBoxY = qrDividerY + 18;
+
+        ctx.save();
+        ctx.fillStyle = '#ffffff';
+        roundRect(ctx, qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 12);
+        ctx.fill();
+        ctx.strokeStyle = isLight ? 'rgba(18, 18, 20, 0.16)' : 'rgba(255, 255, 255, 0.25)';
+        ctx.lineWidth = 1.5;
+        roundRect(ctx, qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 12);
+        ctx.stroke();
+        ctx.restore();
+
+        drawImageHighQuality(ctx, qrImg, qrBoxX + qrPad, qrBoxY + qrPad, qrImgSize, qrImgSize);
+
+        const qrTextMaxW = gridContentWidth - qrBoxSize - 24;
+        const qrTextCenterY = qrBoxY + qrBoxSize / 2;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+
+        ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillStyle = primaryTextColor;
+        ctx.fillText(truncateText(ctx, 'QUEENSFERRY MUSIC COLLECTIVE', qrTextMaxW), gridStartX, qrTextCenterY - 28);
+
+        ctx.font = '500 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillStyle = secondaryTextColor;
+        ctx.fillText(truncateText(ctx, 'Scan QR to create your own Top Gigs', qrTextMaxW), gridStartX, qrTextCenterY);
+
+        ctx.font = '800 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillStyle = isLight ? '#a01b24' : '#ffffff';
+        ctx.fillText(truncateText(ctx, 'qmcspins.me', qrTextMaxW), gridStartX, qrTextCenterY + 28);
+      }
+
+      // Optional Instagram Export Scaling
+      let targetPresetKey = overrideSize || state.exportSize || 'auto';
+      if (targetPresetKey === 'ig-auto') {
+        targetPresetKey = (canvas.height / canvas.width) > 1.38 ? 'ig-story' : 'ig-portrait';
+      }
+
+      let finalCanvas = canvas;
+      let sizeSuffix = '';
+      let sizeLabel = `${canvas.width}×${canvas.height}`;
+      const preset = EXPORT_SIZE_PRESETS[targetPresetKey];
+      if (preset) {
+        const framed = document.createElement('canvas');
+        framed.width = preset.width;
+        framed.height = preset.height;
+        const fctx = framed.getContext('2d');
+        fctx.imageSmoothingEnabled = true;
+        fctx.imageSmoothingQuality = 'high';
+        fctx.fillStyle = state.bgColor;
+        fctx.fillRect(0, 0, preset.width, preset.height);
+
+        const availW = preset.width - preset.padX * 2;
+        const availH = preset.height - preset.padTop - preset.padBottom;
+        const scale = Math.min(availW / canvas.width, availH / canvas.height);
+        const drawW = Math.round(canvas.width * scale);
+        const drawH = Math.round(canvas.height * scale);
+        const dx = Math.round((preset.width - drawW) / 2);
+        const dy = Math.round(preset.padTop + (availH - drawH) / 2);
+
+        drawImageHighQuality(fctx, canvas, dx, dy, drawW, drawH);
+        finalCanvas = framed;
+        sizeSuffix = `-${preset.suffix}`;
+        sizeLabel = preset.label;
+      }
+
+      const baseName = slugifyFilename(state.title, state.count).replace(/\.png$/i, '');
+      const filename = `${baseName}${sizeSuffix}.png`;
+      const dataUrl = finalCanvas.toDataURL('image/png');
+      const blob = await new Promise((resolve) => finalCanvas.toBlob(resolve, 'image/png'));
+      return { canvas: finalCanvas, filename, dataUrl, blob, sizeLabel };
+    }
+
+    function triggerDownloadDataUrl(dataUrl, filename) {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = dataUrl;
+      link.click();
+    }
+
+    async function copyBlobImageToClipboard(blob) {
+      if (!blob || !navigator.clipboard || typeof ClipboardItem === 'undefined') return false;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function openIosPhotoSaveModal(rendered) {
+      lastRenderedShare = rendered;
+      activeSharePlatform = 'ios-photos';
+      shareModalHeading.textContent = 'Save Poster to Photos';
+      sharePreviewImg.src = rendered.dataUrl;
+
+      const canNative = Boolean(
+        rendered.blob && typeof File !== 'undefined' && navigator.share && navigator.canShare &&
+        navigator.canShare({ files: [new File([rendered.blob], rendered.filename, { type: 'image/png' })] })
+      );
+      if (canNative) {
+        sharePrimaryBtn.href = '#';
+        sharePrimaryBtn.removeAttribute('target');
+        sharePrimaryBtn.className = 'btn btn-primary btn-full';
+        sharePrimaryBtn.textContent = 'Save to Photos (Tap "Save Image")';
+        shareStatus.innerHTML = 'Tap <strong>Save to Photos</strong> below and choose <strong>"Save Image"</strong> — or <strong>press &amp; hold</strong> the poster image above and tap <strong>Add to Photos</strong>.';
+      } else {
+        sharePrimaryBtn.href = rendered.dataUrl;
+        sharePrimaryBtn.setAttribute('download', rendered.filename);
+        sharePrimaryBtn.className = 'btn btn-primary btn-full';
+        sharePrimaryBtn.textContent = 'Download to Files';
+        shareStatus.innerHTML = '<strong>Press &amp; hold</strong> the poster image above and tap <strong>Add to Photos</strong>.';
+      }
+      shareCopyCaptionBtn.textContent = 'Copy Text List';
+      shareModal.classList.add('open');
+    }
+
+    async function exportGridToPNG() {
+      const filled = state.gigs.slice(0, state.count).filter(g => g && g.artist).length;
+      if (filled === 0) {
+        showToast('Add at least one gig before saving!');
+        return;
+      }
+      const orig = exportBtn.textContent;
+      exportBtn.disabled = true;
+      exportBtn.textContent = 'Generating PNG...';
+      try {
+        const rendered = await renderPosterCanvas();
+        lastRenderedShare = rendered;
+        if (isIOSDevice()) {
+          if (rendered.blob && typeof File !== 'undefined' && navigator.share && navigator.canShare) {
+            const pngFile = new File([rendered.blob], rendered.filename, { type: 'image/png' });
+            if (navigator.canShare({ files: [pngFile] })) {
+              try {
+                await navigator.share({ files: [pngFile] });
+                showToast('Tap "Save Image" to save to Photos!');
+                return;
+              } catch (err) {
+                if (err && err.name === 'AbortError') return;
+              }
+            }
+          }
+          openIosPhotoSaveModal(rendered);
+          return;
+        }
+        triggerDownloadDataUrl(rendered.dataUrl, rendered.filename);
+        showToast(`Downloaded ${rendered.filename} (${rendered.sizeLabel})`);
+      } catch (err) {
+        alert('Could not generate PNG. Some external image URLs block canvas export — try uploading your photo directly.');
+        console.error(err);
+      } finally {
+        exportBtn.disabled = false;
+        exportBtn.textContent = orig;
+      }
+    }
+
+    async function shareToSocial(platform = 'facebook') {
+      const filled = state.gigs.slice(0, state.count).filter(g => g && g.artist).length;
+      if (filled === 0) {
+        showToast('Add at least one gig before sharing!');
+        return;
+      }
+      activeSharePlatform = platform;
+      const isIg = platform === 'instagram';
+      const btn = isIg ? shareIgBtn : shareFbBtn;
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Preparing...';
+
+      try {
+        const igOverride = (isIg && (!state.exportSize || state.exportSize === 'auto')) ? 'ig-auto' : null;
+        const rendered = await renderPosterCanvas(igOverride);
+        lastRenderedShare = rendered;
+        const captionText = getFormattedListText(isIg);
+
+        if (rendered.blob && typeof File !== 'undefined' && navigator.share && navigator.canShare) {
+          const shareFile = new File([rendered.blob], rendered.filename, { type: 'image/png' });
+          if (navigator.canShare({ files: [shareFile] })) {
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(captionText).catch(() => {});
+              }
+              const payload = isIOSDevice()
+                ? { files: [shareFile] }
+                : { files: [shareFile], title: state.title.trim() || `My Top ${state.count} Gigs`, text: captionText };
+              await navigator.share(payload);
+              showToast(isIg ? 'Opened share sheet — pick Instagram & paste caption!' : 'Opened share sheet with your poster!');
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+        }
+
+        sharePreviewImg.src = rendered.dataUrl;
+        sharePrimaryBtn.setAttribute('target', '_blank');
+        sharePrimaryBtn.removeAttribute('download');
+        const iosHint = isIOSDevice() ? '<br><span style="opacity:0.8;">Tip: Press &amp; hold the poster image above to Add to Photos.</span>' : '';
+
+        if (isIg) {
+          shareModalHeading.textContent = 'Share to Instagram';
+          sharePrimaryBtn.href = 'https://www.instagram.com/qfmusiccollective/';
+          sharePrimaryBtn.className = 'btn btn-instagram btn-full';
+          sharePrimaryBtn.textContent = 'Open Instagram (@qfmusiccollective) ↗';
+          shareCopyCaptionBtn.textContent = 'Copy IG Caption';
+          if (!isIOSDevice()) triggerDownloadDataUrl(rendered.dataUrl, rendered.filename);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(captionText).catch(() => {});
+          }
+          shareStatus.innerHTML = `<strong>${isIOSDevice() ? `Instagram poster (${rendered.sizeLabel}) ready &amp; caption copied!` : `Downloaded ${escapeHtml(rendered.filename)} (${rendered.sizeLabel}) &amp; copied caption!`}</strong><br>Upload the PNG on Instagram, paste your caption, and tag <strong>@qfmusiccollective</strong>.${iosHint}`;
+        } else {
+          shareModalHeading.textContent = 'Share to QMC Facebook';
+          sharePrimaryBtn.href = 'https://www.facebook.com/share/g/18iS5o58EB/?mibextid=wwXIfr';
+          sharePrimaryBtn.className = 'btn btn-facebook btn-full';
+          sharePrimaryBtn.textContent = 'Open QMC Facebook Group ↗';
+          shareCopyCaptionBtn.textContent = 'Copy Text List';
+          const copiedImg = await copyBlobImageToClipboard(rendered.blob);
+          if (copiedImg) {
+            shareStatus.innerHTML = `<strong>Poster image copied to your clipboard!</strong><br>Click <strong>Open QMC Facebook Group</strong> below, click "Write something…" and press <strong>Ctrl+V</strong> (or Cmd+V) to attach your poster.${iosHint}`;
+          } else {
+            if (!isIOSDevice()) triggerDownloadDataUrl(rendered.dataUrl, rendered.filename);
+            shareStatus.innerHTML = `<strong>Downloaded ${escapeHtml(rendered.filename)}!</strong><br>Click <strong>Open QMC Facebook Group</strong> below and attach the saved PNG.${iosHint}`;
+          }
+        }
+        shareModal.classList.add('open');
+      } catch (err) {
+        alert('Could not prepare poster image. Try uploading your gig photo locally.');
+        console.error(err);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
+    function attachEvents() {
+      // Page Light / Dark Theme Toggle (synced with QMC homepage)
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const syncThemeLabel = () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        themeToggleBtn.textContent = isDark ? 'LIGHT ☀️' : 'DARK 🌙';
+      };
+      syncThemeLabel();
+      themeToggleBtn.addEventListener('click', () => {
+        const dark = document.documentElement.getAttribute('data-theme') !== 'dark';
+        if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+        else document.documentElement.removeAttribute('data-theme');
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (_) {}
+        syncThemeLabel();
+      });
+
+      // Mobile Hamburger Menu
+      const hamburgerBtn = document.getElementById('hamburger-btn');
+      const navLinks = document.getElementById('nav-links');
+      hamburgerBtn.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('mobile-open');
+        hamburgerBtn.setAttribute('aria-expanded', String(open));
+      });
+      navLinks.addEventListener('click', (e) => {
+        if (e.target.closest('a')) {
+          navLinks.classList.remove('mobile-open');
+          hamburgerBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      countPills.forEach(p => p.addEventListener('click', () => setGigCount(Number(p.dataset.count), true)));
+      customCountSelect.addEventListener('change', (e) => setGigCount(Number(e.target.value), true));
+
+      layoutSelect.addEventListener('change', (e) => {
+        state.layout = e.target.value;
+        saveState();
+        applySettingsToUI();
+        renderGrid();
+      });
+
+      gridTitleInput.addEventListener('input', (e) => {
+        state.title = e.target.value;
+        saveState();
+        applySettingsToUI();
+      });
+
+      gridSubtitleInput.addEventListener('input', (e) => {
+        state.subtitle = e.target.value;
+        saveState();
+        applySettingsToUI();
+      });
+
+      canvasHeader.addEventListener('input', () => {
+        state.title = canvasHeader.textContent;
+        gridTitleInput.value = state.title;
+        saveState();
+      });
+      canvasHeader.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); canvasHeader.blur(); } });
+
+      canvasSubtitle.addEventListener('input', () => {
+        state.subtitle = canvasSubtitle.textContent;
+        gridSubtitleInput.value = state.subtitle;
+        saveState();
+      });
+      canvasSubtitle.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); canvasSubtitle.blur(); } });
+
+      qmcDefaultBtn.addEventListener('click', () => {
+        state.title = `My Top ${state.count} Gigs 2026`;
+        state.subtitle = DEFAULT_SUBTITLE;
+        state.bgColor = DEFAULT_BG_COLOR;
+        state.showLogo = true;
+        state.showQr = true;
+        gridTitleInput.value = state.title;
+        gridSubtitleInput.value = state.subtitle;
+        saveState();
+        applySettingsToUI();
+        renderGrid();
+        showToast('Applied QMC Community Choice default!');
+      });
+
+      presetChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          state.title = (chip.dataset.template || '').replace('{N}', String(state.count));
+          gridTitleInput.value = state.title;
+          saveState();
+          applySettingsToUI();
+        });
+      });
+
+      swatches.forEach(sw => {
+        sw.addEventListener('click', () => {
+          state.bgColor = sw.dataset.color;
+          saveState();
+          applySettingsToUI();
+          renderGrid();
+        });
+      });
+
+      bgColorPicker.addEventListener('input', (e) => {
+        state.bgColor = e.target.value;
+        saveState();
+        applySettingsToUI();
+        renderGrid();
+      });
+
+      showTitlesToggle.addEventListener('change', (e) => { state.showTitles = e.target.checked; saveState(); applySettingsToUI(); });
+      showNumbersToggle.addEventListener('change', (e) => { state.showNumbers = e.target.checked; saveState(); renderGrid(); });
+      showLogoToggle.addEventListener('change', (e) => { state.showLogo = e.target.checked; saveState(); applySettingsToUI(); });
+      showQrToggle.addEventListener('change', (e) => { state.showQr = e.target.checked; saveState(); applySettingsToUI(); });
+      exportSizeSelect.addEventListener('change', (e) => { state.exportSize = e.target.value; saveState(); });
+
+      copyListBtn.addEventListener('click', () => copyFormattedList(false));
+
+      clearBtn.addEventListener('click', () => {
+        if (confirm(`Clear all ${state.count} visible gig slots?`)) {
+          for (let i = 0; i < state.count; i++) state.gigs[i] = null;
+          saveState();
+          renderGrid();
+          showToast(`Cleared ${state.count} gig slots.`);
+        }
+      });
+
+      if (isIOSDevice()) {
+        exportBtn.textContent = 'Save to Photos';
+        exportBtn.title = 'Save gig poster PNG to Apple Photos';
+        shareFbBtn.style.display = 'none';
+        shareDownloadAgainBtn.textContent = 'Save to Photos / Files';
+      }
+
+      exportBtn.addEventListener('click', exportGridToPNG);
+      shareFbBtn.addEventListener('click', () => shareToSocial('facebook'));
+      shareIgBtn.addEventListener('click', () => shareToSocial('instagram'));
+
+      // Gig Modal Events
+      closeGigModalBtn.addEventListener('click', closeGigModal);
+      cancelGigModalBtn.addEventListener('click', closeGigModal);
+      gigModal.addEventListener('click', (e) => { if (e.target === gigModal) closeGigModal(); });
+      saveGigBtn.addEventListener('click', saveModalGig);
+      removeGigBtn.addEventListener('click', () => {
+        state.gigs[activeSlotIndex] = null;
+        saveState();
+        renderGrid();
+        closeGigModal();
+      });
+
+      gigDatePicker.addEventListener('change', (e) => {
+        if (e.target.value) gigDateInput.value = formatIsoDateFriendly(e.target.value);
+      });
+
+      document.querySelectorAll('.venue-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          gigVenueInput.value = chip.dataset.venue || '';
+        });
+      });
+
+      gigLocalPhotoInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressUploadedPhoto(file, 1000);
+          renderModalPhotoPreview(dataUrl);
+          showToast('Gig photo attached!');
+        } catch (_) {
+          showToast('Could not load photo.');
+        } finally {
+          gigLocalPhotoInput.value = '';
+        }
+      });
+
+      clearGigPhotoBtn.addEventListener('click', () => {
+        renderModalPhotoPreview('');
+        gigPhotoUrlInput.value = '';
+      });
+
+      searchArtItunesBtn.addEventListener('click', searchArtworkItunes);
+      searchArtDeezerBtn.addEventListener('click', searchArtworkDeezer);
+      artSearchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); searchArtworkItunes(); }
+      });
+
+      applyPhotoUrlBtn.addEventListener('click', () => {
+        const url = gigPhotoUrlInput.value.trim();
+        if (!url) return;
+        renderModalPhotoPreview(url);
+        showToast('Applied image URL!');
+      });
+
+      // Share Modal Events
+      const closeShare = () => shareModal.classList.remove('open');
+      closeShareModalBtn.addEventListener('click', closeShare);
+      shareModal.addEventListener('click', (e) => { if (e.target === shareModal) closeShare(); });
+
+      sharePrimaryBtn.addEventListener('click', async (e) => {
+        if (activeSharePlatform === 'ios-photos' && sharePrimaryBtn.getAttribute('href') === '#') {
+          e.preventDefault();
+          if (!lastRenderedShare || !lastRenderedShare.blob) return;
+          try {
+            const pngFile = new File([lastRenderedShare.blob], lastRenderedShare.filename, { type: 'image/png' });
+            await navigator.share({ files: [pngFile] });
+            showToast('Tap "Save Image" to save to Photos!');
+          } catch (err) {
+            if (!err || err.name !== 'AbortError') showToast('Press & hold the poster image above → Add to Photos.');
+          }
+        }
+      });
+
+      shareCopyImgBtn.addEventListener('click', async () => {
+        if (!lastRenderedShare || !lastRenderedShare.blob) return;
+        const ok = await copyBlobImageToClipboard(lastRenderedShare.blob);
+        showToast(ok ? 'Poster image copied!' : 'Browser blocked image copy — use Download PNG.');
+      });
+      shareCopyCaptionBtn.addEventListener('click', () => copyFormattedList(activeSharePlatform === 'instagram'));
+      shareDownloadAgainBtn.addEventListener('click', async () => {
+        if (!lastRenderedShare) return;
+        if (isIOSDevice() && lastRenderedShare.blob && typeof File !== 'undefined' && navigator.share && navigator.canShare) {
+          const pngFile = new File([lastRenderedShare.blob], lastRenderedShare.filename, { type: 'image/png' });
+          if (navigator.canShare({ files: [pngFile] })) {
+            try { await navigator.share({ files: [pngFile] }); return; }
+            catch (err) { if (err && err.name === 'AbortError') return; }
+          }
+        }
+        triggerDownloadDataUrl(lastRenderedShare.dataUrl, lastRenderedShare.filename);
+        showToast(`Downloaded ${lastRenderedShare.filename}`);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (gigModal.classList.contains('open')) closeGigModal();
+          if (shareModal.classList.contains('open')) closeShare();
+        }
+      });
+    }
+
+    function init() {
+      loadState();
+      applySettingsToUI();
+      renderGrid();
+      attachEvents();
+    }
+
+    init();
+  </script>
+</body>
+</html>
