@@ -1885,32 +1885,32 @@
 
           <div class="form-field">
             <label for="gigVenueInput">Venue &amp; City</label>
-            <input type="text" id="gigVenueInput" placeholder="e.g. Barrowland Ballroom, Glasgow" maxlength="80" autocomplete="off">
+            <input type="text" id="gigVenueInput" placeholder="e.g. QMU, Glasgow or Barrowlands, Glasgow" maxlength="80" autocomplete="off">
           </div>
 
           <div class="form-field">
-            <label for="gigDateInput">Date</label>
-            <input type="text" id="gigDateInput" placeholder="e.g. 14 Nov 2026 (or pick below)" maxlength="40" autocomplete="off">
+            <label for="gigDateInput">Date (dd/mm/yy)</label>
+            <input type="text" id="gigDateInput" placeholder="e.g. 03/10/26 (or pick below)" maxlength="40" autocomplete="off">
             <input type="date" id="gigDatePicker" style="margin-top:4px;padding:0.35rem 0.6rem;font-size:0.8rem;">
           </div>
 
           <div class="form-field full">
             <label>Quick Scottish Venues</label>
             <div class="venue-chips" id="venueChips">
-              <button type="button" class="venue-chip" data-venue="Barrowland Ballroom, Glasgow">Barrowlands</button>
-              <button type="button" class="venue-chip" data-venue="Queen Margaret Union, Glasgow">QMU Glasgow</button>
+              <button type="button" class="venue-chip" data-venue="Barrowlands, Glasgow">Barrowlands</button>
+              <button type="button" class="venue-chip" data-venue="QMU, Glasgow">QMU Glasgow</button>
               <button type="button" class="venue-chip" data-venue="King Tut's, Glasgow">King Tut's</button>
               <button type="button" class="venue-chip" data-venue="OVO Hydro, Glasgow">OVO Hydro</button>
               <button type="button" class="venue-chip" data-venue="Usher Hall, Edinburgh">Usher Hall</button>
               <button type="button" class="venue-chip" data-venue="Queen's Hall, Edinburgh">Queen's Hall</button>
               <button type="button" class="venue-chip" data-venue="Leith Theatre, Edinburgh">Leith Theatre</button>
               <button type="button" class="venue-chip" data-venue="Leith Arches, Edinburgh">Leith Arches</button>
-              <button type="button" class="venue-chip" data-venue="Leith FAB Cricket Club, Edinburgh">Leith FAB Cricket Club</button>
+              <button type="button" class="venue-chip" data-venue="Leith FAB, Edinburgh">Leith FAB</button>
               <button type="button" class="venue-chip" data-venue="Summerhall, Edinburgh">Summerhall</button>
-              <button type="button" class="venue-chip" data-venue="The Liquid Room, Edinburgh">Liquid Room</button>
+              <button type="button" class="venue-chip" data-venue="Liquid Room, Edinburgh">Liquid Room</button>
               <button type="button" class="venue-chip" data-venue="La Belle Angele, Edinburgh">La Belle Angele</button>
               <button type="button" class="venue-chip" data-venue="Cabaret Voltaire, Edinburgh">Cabaret Voltaire</button>
-              <button type="button" class="venue-chip" data-venue="The Voodoo Rooms, Edinburgh">Voodoo Rooms</button>
+              <button type="button" class="venue-chip" data-venue="Voodoo Rooms, Edinburgh">Voodoo Rooms</button>
               <button type="button" class="venue-chip" data-venue="Sneaky Pete's, Edinburgh">Sneaky Pete's</button>
               <button type="button" class="venue-chip" data-venue="PJ Molloys, Dunfermline">PJ Molloys</button>
               <button type="button" class="venue-chip" data-venue="Beat Generator, Dundee">Beat Generator Dundee</button>
@@ -2156,8 +2156,57 @@
       if (!iso) return '';
       const parts = iso.split('-').map(Number);
       if (parts.length !== 3 || parts.some(isNaN)) return iso;
-      const d = new Date(parts[0], parts[1] - 1, parts[2]);
-      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      const dd = String(parts[2]).padStart(2, '0');
+      const mm = String(parts[1]).padStart(2, '0');
+      const yy = String(parts[0]).slice(-2);
+      return `${dd}/${mm}/${yy}`;
+    }
+
+    function formatGigDateDisplay(raw) {
+      const val = (raw || '').trim();
+      if (!val) return '';
+      // Already dd/mm/yy
+      if (/^\d{2}\/\d{2}\/\d{2}$/.test(val)) return val;
+      // dd/mm/yyyy -> dd/mm/yy
+      const slashFull = val.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+      if (slashFull) {
+        return `${slashFull[1].padStart(2, '0')}/${slashFull[2].padStart(2, '0')}/${slashFull[3].slice(-2)}`;
+      }
+      // yyyy-mm-dd -> dd/mm/yy
+      if (/^\d{4}-\d{2}-\d{2}$/.test(val)) return formatIsoDateFriendly(val);
+      // Natural date like "3 Oct 2026" or "12 September 2026" -> dd/mm/yy
+      const nat = val.match(/^(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{2,4})$/);
+      if (nat) {
+        const months = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+        const mKey = nat[2].slice(0, 3).toLowerCase();
+        if (months[mKey]) {
+          const dd = String(Number(nat[1])).padStart(2, '0');
+          const mm = String(months[mKey]).padStart(2, '0');
+          const yy = nat[3].slice(-2);
+          return `${dd}/${mm}/${yy}`;
+        }
+      }
+      return val;
+    }
+
+    const VENUE_SHORTFORMS = [
+      [/\bQueen Margaret Union\b/gi, 'QMU'],
+      [/\bBarrowland Ballroom\b/gi, 'Barrowlands'],
+      [/\bLeith FAB Cricket Club\b/gi, 'Leith FAB'],
+      [/\bThe Liquid Room\b/gi, 'Liquid Room'],
+      [/\bThe Voodoo Rooms\b/gi, 'Voodoo Rooms'],
+      [/\bKing Tut'?s Wah Wah Hut\b/gi, "King Tut's"],
+      [/\bIngliston Summer Sessions\b/gi, 'Ingliston'],
+      [/\bRoyal Highland Showground\b/gi, 'Royal Highland']
+    ];
+
+    function formatVenueShort(raw) {
+      let out = (raw || '').trim();
+      if (!out) return '';
+      VENUE_SHORTFORMS.forEach(([rx, rep]) => {
+        out = out.replace(rx, rep);
+      });
+      return out;
     }
 
     function loadState() {
@@ -2349,11 +2398,13 @@
           } else {
             const stub = document.createElement('div');
             stub.className = 'gig-stub-tile';
+            const shortVenue = formatVenueShort(gig.venue);
+            const shortDate = formatGigDateDisplay(gig.date);
             stub.innerHTML = `
               <div class="gig-stub-badge">LIVE GIG #${idx + 1}</div>
               <div class="gig-stub-artist">${escapeHtml(gig.artist)}</div>
-              ${gig.venue ? `<div class="gig-stub-venue">${escapeHtml(gig.venue)}</div>` : ''}
-              ${gig.date ? `<div class="gig-stub-date">${escapeHtml(gig.date)}</div>` : ''}
+              ${shortVenue ? `<div class="gig-stub-venue">${escapeHtml(shortVenue)}</div>` : ''}
+              ${shortDate ? `<div class="gig-stub-date">${escapeHtml(shortDate)}</div>` : ''}
             `;
             slot.appendChild(stub);
           }
@@ -2397,7 +2448,7 @@
           if (state.layout.startsWith('grid:') && gig.photoUrl) {
             const cap = document.createElement('div');
             cap.className = 'slot-grid-caption';
-            const metaLine = [gig.venue, gig.date].filter(Boolean).join(' • ');
+            const metaLine = [formatVenueShort(gig.venue), formatGigDateDisplay(gig.date)].filter(Boolean).join(' • ');
             cap.innerHTML = `
               <div class="slot-grid-artist">${escapeHtml(gig.artist)}</div>
               ${metaLine ? `<div class="slot-grid-sub">${escapeHtml(metaLine)}</div>` : ''}
@@ -2423,7 +2474,7 @@
 
           const ovMeta = document.createElement('div');
           ovMeta.className = 'overlay-gig-meta';
-          const metaLine = hasGig ? [gig.venue, gig.date].filter(Boolean).join(' • ') : 'Click upper tile to add Artist, Venue & Date';
+          const metaLine = hasGig ? [formatVenueShort(gig.venue), formatGigDateDisplay(gig.date)].filter(Boolean).join(' • ') : 'Click upper tile to add Artist, Venue & Date';
           ovMeta.textContent = metaLine || 'Click upper tile to add Venue & Date';
 
           const ovInput = document.createElement('textarea');
@@ -2519,17 +2570,19 @@
           const meta = document.createElement('div');
           meta.className = 'gig-meta-pills';
           if (hasGig) {
-            if (gig.venue) {
+            const shortVenue = formatVenueShort(gig.venue);
+            const shortDate = formatGigDateDisplay(gig.date);
+            if (shortVenue) {
               const v = document.createElement('span');
               v.className = 'gig-meta-venue';
               v.style.color = isLight ? '#a01b24' : '#ffffff';
-              v.textContent = `📍 ${gig.venue}`;
+              v.textContent = `📍 ${shortVenue}`;
               meta.appendChild(v);
             }
-            if (gig.date) {
+            if (shortDate) {
               const d = document.createElement('span');
               d.className = 'gig-meta-date';
-              d.textContent = `📅 ${gig.date}`;
+              d.textContent = `📅 ${shortDate}`;
               meta.appendChild(d);
             }
             if (gig.highlight) {
@@ -2579,7 +2632,7 @@
         capItem.className = 'caption-item';
         const strongColor = isLight ? '#121214' : '#ffffff';
         if (hasGig) {
-          const details = [gig.venue, gig.date].filter(Boolean).join(', ');
+          const details = [formatVenueShort(gig.venue), formatGigDateDisplay(gig.date)].filter(Boolean).join(' • ');
           capItem.innerHTML = `<strong style="color:${strongColor}">${idx + 1}.</strong> ${escapeHtml(gig.artist)}${details ? ` — ${escapeHtml(details)}` : ''}`;
         } else {
           capItem.innerHTML = `<strong style="color:${strongColor}">${idx + 1}.</strong> —`;
@@ -2778,7 +2831,7 @@
       if (lines.length > 0) lines.push('');
       visible.forEach((gig, idx) => {
         if (gig && gig.artist) {
-          const meta = [gig.venue, gig.date].filter(Boolean).join(' • ');
+          const meta = [formatVenueShort(gig.venue), formatGigDateDisplay(gig.date)].filter(Boolean).join(' • ');
           lines.push(`${idx + 1}. ${gig.artist}${meta ? ` — ${meta}` : ''}`);
           if (gig.highlight) lines.push(`   ★ ${gig.highlight}`);
           if (gig.comment && gig.comment.trim()) lines.push(`   “${gig.comment.trim().replace(/\s+/g, ' ')}”`);
@@ -3015,15 +3068,17 @@
       const startY = y + h * 0.48 - ((artistLines.length - 1) * 19);
       artistLines.forEach((al, li) => ctx.fillText(al, cx, startY + li * 38));
 
-      if (gig.venue) {
+      const shortVenue = formatVenueShort(gig.venue);
+      const shortDate = formatGigDateDisplay(gig.date);
+      if (shortVenue) {
         ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
         ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-        ctx.fillText(truncateText(ctx, gig.venue, innerW), cx, y + h * 0.72);
+        ctx.fillText(truncateText(ctx, shortVenue, innerW), cx, y + h * 0.72);
       }
-      if (gig.date) {
+      if (shortDate) {
         ctx.font = '700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
         ctx.fillStyle = 'rgba(255, 255, 255, 0.84)';
-        ctx.fillText(truncateText(ctx, gig.date, innerW), cx, y + h * 0.83);
+        ctx.fillText(truncateText(ctx, shortDate, innerW), cx, y + h * 0.83);
       }
     }
 
@@ -3266,7 +3321,7 @@
 
           ctx.textAlign = 'left';
           ctx.textBaseline = 'bottom';
-          const metaLine = [gig.venue, gig.date].filter(Boolean).join(' • ');
+          const metaLine = [formatVenueShort(gig.venue), formatGigDateDisplay(gig.date)].filter(Boolean).join(' • ');
           ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
           ctx.fillStyle = '#ffffff';
           ctx.fillText(truncateText(ctx, gig.artist, tileW - 28), x + 14, metaLine ? (y + tileH - 34) : (y + tileH - 14));
@@ -3282,7 +3337,7 @@
           const ovPadX = 24;
           const ovPadBottom = 20;
           const innerW = tileW - ovPadX * 2;
-          const metaLine = [gig.venue, gig.date].filter(Boolean).join(' • ');
+          const metaLine = [formatVenueShort(gig.venue), formatGigDateDisplay(gig.date)].filter(Boolean).join(' • ');
           const noteText = (gig.comment || '').trim();
 
           ctx.font = '400 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
@@ -3413,7 +3468,7 @@
           });
 
           if (hasGig && (gig.venue || gig.date)) {
-            const metaStr = [gig.venue, gig.date].filter(Boolean).join('  •  ');
+            const metaStr = [formatVenueShort(gig.venue), formatGigDateDisplay(gig.date)].filter(Boolean).join('  •  ');
             ctx.font = '700 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
             ctx.fillStyle = isLight ? '#a01b24' : 'rgba(255, 255, 255, 0.9)';
             ctx.fillText(truncateText(ctx, metaStr, innerW), cellX + cellPadX, cy + 2);
@@ -3468,7 +3523,7 @@
           const y = capStartY + r * captionRowHeight;
           const gig = visibleGigs[i];
           const numPrefix = `${i + 1}. `;
-          const meta = (gig && gig.artist) ? [gig.venue, gig.date].filter(Boolean).join(', ') : '';
+          const meta = (gig && gig.artist) ? [formatVenueShort(gig.venue), formatGigDateDisplay(gig.date)].filter(Boolean).join(' • ') : '';
           const label = (gig && gig.artist) ? `${gig.artist}${meta ? ` — ${meta}` : ''}` : '—';
 
           ctx.font = '700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
