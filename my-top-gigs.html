@@ -1042,33 +1042,6 @@
       color: var(--accent);
     }
 
-    .gig-setlist-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid rgba(128, 128, 140, 0.32);
-      color: inherit;
-      text-decoration: none;
-      opacity: 0.85;
-      transition: all 0.15s ease;
-    }
-
-    .gig-setlist-link:hover {
-      opacity: 1;
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .gig-setlist-link.linked {
-      background: rgba(139, 28, 28, 0.12);
-      border-color: rgba(139, 28, 28, 0.4);
-      opacity: 1;
-    }
-
     .gig-meta-pills {
       display: flex;
       flex-wrap: wrap;
@@ -1834,7 +1807,7 @@
           <a href="https://qmcspins.me" target="_blank" rel="noopener" class="canvas-qr-link" id="canvasQrLink">qmcspins.me</a>
         </div>
         <div class="canvas-qr-box">
-          <img src="qmc-qr.png?v=1" alt="Queensferry Music Collective QR Code">
+          <img src="qmc-gigs-qr.png?v=1" alt="Queensferry Music Collective QR Code">
         </div>
       </div>
     </div>
@@ -1918,14 +1891,6 @@
           </div>
 
           <div class="form-field full">
-            <label for="gigSetlistInput">Setlist.fm Link (Optional)</label>
-            <div class="art-search-bar">
-              <input type="text" id="gigSetlistInput" placeholder="Paste setlist.fm URL, or click Find to search..." maxlength="300" autocomplete="off">
-              <button type="button" class="btn" id="findSetlistBtn" title="Search Setlist.fm for this gig">Find on Setlist.fm ↗</button>
-            </div>
-          </div>
-
-          <div class="form-field full">
             <label for="gigCommentInput">Your Commentary / Memory</label>
             <textarea id="gigCommentInput" rows="3" maxlength="340" placeholder="What made this night special? Atmosphere, sound, setlist moment..."></textarea>
           </div>
@@ -1995,7 +1960,7 @@
     const DEFAULT_SUBTITLE = 'A QMC Community Choice!';
     const DEFAULT_BG_COLOR = '#ffffff';
     const QMC_LOGO_PATH = 'qmc-logo.png?v=2';
-    const QMC_QR_PATH = 'qmc-qr.png?v=1';
+    const QMC_QR_PATH = 'qmc-gigs-qr.png?v=1';
 
     let state = {
       count: 5,
@@ -2066,8 +2031,6 @@
     const gigDateInput = document.getElementById('gigDateInput');
     const gigDatePicker = document.getElementById('gigDatePicker');
     const gigHighlightInput = document.getElementById('gigHighlightInput');
-    const gigSetlistInput = document.getElementById('gigSetlistInput');
-    const findSetlistBtn = document.getElementById('findSetlistBtn');
     const gigCommentInput = document.getElementById('gigCommentInput');
     const gigPhotoPreview = document.getElementById('gigPhotoPreview');
     const gigLocalPhotoInput = document.getElementById('gigLocalPhotoInput');
@@ -2116,19 +2079,6 @@
     function isIOSDevice() {
       const ua = navigator.userAgent || '';
       return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    }
-
-    function buildSetlistSearchUrl(artist, venue, date) {
-      const parts = [artist, venue, date].map(s => (s || '').trim()).filter(Boolean);
-      const q = parts.join(' ');
-      return q ? `https://www.setlist.fm/search?query=${encodeURIComponent(q)}` : 'https://www.setlist.fm/';
-    }
-
-    function normalizeSetlistUrl(raw) {
-      const val = (raw || '').trim();
-      if (!val) return '';
-      if (/^https?:\/\//i.test(val)) return val;
-      return 'https://' + val;
     }
 
     function formatIsoDateFriendly(iso) {
@@ -2343,16 +2293,6 @@
             openGigModal(idx);
           });
 
-          const setlistMini = document.createElement('a');
-          setlistMini.className = 'slot-mini-btn';
-          setlistMini.href = normalizeSetlistUrl(gig.setlistUrl) || buildSetlistSearchUrl(gig.artist, gig.venue, gig.date);
-          setlistMini.target = '_blank';
-          setlistMini.rel = 'noopener';
-          setlistMini.textContent = 'Setlist ↗';
-          setlistMini.title = gig.setlistUrl ? 'Open saved setlist' : 'Find setlist on Setlist.fm';
-          setlistMini.style.textDecoration = 'none';
-          setlistMini.addEventListener('click', (e) => e.stopPropagation());
-
           const removeBtn = document.createElement('button');
           removeBtn.type = 'button';
           removeBtn.className = 'slot-mini-btn danger';
@@ -2365,7 +2305,6 @@
             renderGrid();
           });
 
-          topControls.appendChild(setlistMini);
           topControls.appendChild(editBtn);
           topControls.appendChild(removeBtn);
           slot.appendChild(topControls);
@@ -2515,18 +2454,9 @@
               h.textContent = `★ ${gig.highlight}`;
               meta.appendChild(h);
             }
-            const slHref = normalizeSetlistUrl(gig.setlistUrl) || buildSetlistSearchUrl(gig.artist, gig.venue, gig.date);
-            const slLink = document.createElement('a');
-            slLink.className = 'gig-setlist-link' + (gig.setlistUrl ? ' linked' : '');
-            slLink.href = slHref;
-            slLink.target = '_blank';
-            slLink.rel = 'noopener';
-            slLink.textContent = gig.setlistUrl ? '🎵 Setlist ↗' : '🔍 Setlist.fm ↗';
-            slLink.title = gig.setlistUrl ? 'Open setlist link' : 'Search Setlist.fm for this gig';
-            meta.appendChild(slLink);
             if (!gig.venue && !gig.date && !gig.highlight) {
               const hintSpan = document.createElement('span');
-              hintSpan.textContent = 'Click "Edit Details" to add Venue & Date';
+              hintSpan.textContent = 'Click "Edit" to add Venue & Date';
               hintSpan.style.opacity = '0.6';
               meta.appendChild(hintSpan);
             }
@@ -2593,7 +2523,6 @@
       gigDateInput.value = gig.date || '';
       gigDatePicker.value = '';
       gigHighlightInput.value = gig.highlight || '';
-      gigSetlistInput.value = gig.setlistUrl || '';
       gigCommentInput.value = gig.comment || '';
       gigPhotoUrlInput.value = (gig.photoUrl && !gig.photoUrl.startsWith('data:')) ? gig.photoUrl : '';
       artSearchInput.value = gig.artist || '';
@@ -2620,7 +2549,6 @@
         venue: gigVenueInput.value.trim(),
         date: gigDateInput.value.trim(),
         highlight: gigHighlightInput.value.trim(),
-        setlistUrl: normalizeSetlistUrl(gigSetlistInput.value),
         comment: gigCommentInput.value.trim(),
         photoUrl: modalDraftPhoto
       };
@@ -2767,7 +2695,6 @@
           lines.push(`${idx + 1}. ${gig.artist}${meta ? ` — ${meta}` : ''}`);
           if (gig.highlight) lines.push(`   ★ ${gig.highlight}`);
           if (gig.comment && gig.comment.trim()) lines.push(`   “${gig.comment.trim().replace(/\s+/g, ' ')}”`);
-          if (gig.setlistUrl) lines.push(`   🎵 Setlist: ${gig.setlistUrl}`);
         } else {
           lines.push(`${idx + 1}. —`);
         }
@@ -3834,17 +3761,6 @@
 
       gigDatePicker.addEventListener('change', (e) => {
         if (e.target.value) gigDateInput.value = formatIsoDateFriendly(e.target.value);
-      });
-
-      findSetlistBtn.addEventListener('click', () => {
-        const artist = gigArtistInput.value.trim();
-        if (!artist) {
-          showToast('Enter an Artist name first to search Setlist.fm!');
-          gigArtistInput.focus();
-          return;
-        }
-        const url = buildSetlistSearchUrl(artist, gigVenueInput.value.trim(), gigDateInput.value.trim());
-        window.open(url, '_blank', 'noopener');
       });
 
       document.querySelectorAll('.venue-chip').forEach(chip => {
