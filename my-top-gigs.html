@@ -692,16 +692,16 @@
 
     .gig-row {
       display: grid;
-      grid-template-columns: 196px 1fr;
+      grid-template-columns: 204px 1fr;
       gap: 18px;
-      align-items: stretch;
+      align-items: start;
       width: 100%;
     }
 
     .slot {
       position: relative;
       width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 4 / 5;
       border: 2px dashed rgba(18, 18, 20, 0.22);
       border-radius: 8px;
       overflow: hidden;
@@ -714,9 +714,15 @@
       user-select: none;
     }
 
-    .gig-row .slot,
+    .gig-row .slot {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      align-self: start;
+    }
+
     .gig-grid.mode-overlay .slot {
       width: 100%;
+      aspect-ratio: 4 / 5;
     }
 
     .canvas-preview.is-light .slot {
@@ -783,12 +789,25 @@
       height: 100%;
       position: relative;
       overflow: hidden;
+      background: #141418;
     }
 
-    .gig-photo-wrap img {
+    .gig-photo-wrap .gig-photo-bg {
+      position: absolute;
+      inset: -12%;
+      width: 124%;
+      height: 124%;
+      object-fit: cover;
+      filter: blur(14px) brightness(0.45) saturate(1.1);
+      pointer-events: none;
+    }
+
+    .gig-photo-wrap .gig-photo-fg {
+      position: relative;
+      z-index: 1;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
     }
 
@@ -969,10 +988,11 @@
 
     .gig-card-head {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px;
+      gap: 6px 8px;
+      margin-bottom: 6px;
     }
 
     .gig-card-title-row {
@@ -980,6 +1000,7 @@
       align-items: baseline;
       gap: 8px;
       min-width: 0;
+      flex: 1 1 auto;
     }
 
     .gig-rank-pill {
@@ -997,7 +1018,8 @@
       font-size: 1.06rem;
       font-weight: 800;
       line-height: 1.22;
-      word-break: break-word;
+      word-break: normal;
+      overflow-wrap: break-word;
     }
 
     .gig-edit-chip {
@@ -1611,10 +1633,11 @@
       h1 { font-size: 1.65rem; }
       .canvas-preview { padding: 14px; }
       .canvas-header { font-size: 1.25rem; }
-      .gig-row { grid-template-columns: 118px 1fr; gap: 10px; }
+      .gig-row { grid-template-columns: 128px 1fr; gap: 11px; }
       .gig-card-cell { padding: 10px 11px; }
-      .gig-card-artist { font-size: 0.9rem; }
-      .gig-commentary-input { min-height: 58px; font-size: 0.79rem; }
+      .gig-card-artist { font-size: 0.94rem; }
+      .gig-edit-chip { font-size: 0.68rem; padding: 2px 7px; }
+      .gig-commentary-input { min-height: 68px; font-size: 0.8rem; }
       .form-grid { grid-template-columns: 1fr; }
       #gridTitle, #gridSubtitle { width: 100%; }
       .control-group { width: 100%; justify-content: space-between; }
@@ -2265,7 +2288,16 @@
           if (gig.photoUrl) {
             const wrap = document.createElement('div');
             wrap.className = 'gig-photo-wrap';
+
+            const bgImg = document.createElement('img');
+            bgImg.className = 'gig-photo-bg';
+            bgImg.alt = '';
+            bgImg.setAttribute('aria-hidden', 'true');
+            bgImg.referrerPolicy = 'no-referrer';
+            bgImg.src = gig.photoUrl;
+
             const img = document.createElement('img');
+            img.className = 'gig-photo-fg';
             img.alt = gig.artist;
             img.referrerPolicy = 'no-referrer';
             img.crossOrigin = 'anonymous';
@@ -2276,6 +2308,8 @@
               }
             };
             img.src = gig.photoUrl;
+
+            wrap.appendChild(bgImg);
             wrap.appendChild(img);
             slot.appendChild(wrap);
           } else {
@@ -2290,7 +2324,7 @@
             slot.appendChild(stub);
           }
 
-          if (state.showNumbers) {
+          if (state.showNumbers && state.layout !== 'side') {
             const badge = document.createElement('span');
             badge.className = 'rank-corner-badge';
             badge.textContent = `#${idx + 1}`;
@@ -2452,7 +2486,7 @@
           const editChip = document.createElement('button');
           editChip.type = 'button';
           editChip.className = 'gig-edit-chip';
-          editChip.textContent = hasGig ? 'Edit Details' : '+ Add Gig';
+          editChip.textContent = hasGig ? 'Edit' : '+ Add';
           editChip.addEventListener('click', () => openGigModal(idx));
 
           head.appendChild(titleRow);
@@ -2509,7 +2543,7 @@
           const ta = document.createElement('textarea');
           ta.className = 'gig-commentary-input';
           ta.maxLength = 340;
-          ta.placeholder = 'Write your commentary, best song of the night, or gig memory...';
+          ta.placeholder = 'Add your gig notes or favourite moment...';
           ta.value = (gig && gig.comment) ? gig.comment : '';
           ta.addEventListener('input', (e) => {
             if (!state.gigs[idx]) {
@@ -2837,11 +2871,35 @@
       });
     }
 
-    function drawCoverTile(ctx, img, dx, dy, size) {
-      const iw = img.naturalWidth || img.width || size;
-      const ih = img.naturalHeight || img.height || size;
-      const side = Math.min(iw, ih);
-      ctx.drawImage(img, (iw - side) / 2, (ih - side) / 2, side, side, dx, dy, size, size);
+    // Draw gig poster/photo uncropped (fit: contain) over a soft blurred ambient backdrop so flyer text is never cut off
+    function drawPosterTile(ctx, img, dx, dy, dw, dh) {
+      const iw = img.naturalWidth || img.width || dw;
+      const ih = img.naturalHeight || img.height || dh;
+
+      // 1) Soft ambient blurred fill backdrop
+      ctx.save();
+      ctx.fillStyle = '#141418';
+      ctx.fillRect(dx, dy, dw, dh);
+      const coverScale = Math.max(dw / iw, dh / ih);
+      const bgW = iw * coverScale * 1.12;
+      const bgH = ih * coverScale * 1.12;
+      const bgX = dx + (dw - bgW) / 2;
+      const bgY = dy + (dh - bgH) / 2;
+      if (typeof ctx.filter !== 'undefined') {
+        ctx.filter = 'blur(16px) brightness(0.42)';
+      } else {
+        ctx.globalAlpha = 0.28;
+      }
+      ctx.drawImage(img, bgX, bgY, bgW, bgH);
+      ctx.restore();
+
+      // 2) Full uncropped gig poster/photo centered cleanly
+      const containScale = Math.min(dw / iw, dh / ih);
+      const fgW = iw * containScale;
+      const fgH = ih * containScale;
+      const fgX = dx + (dw - fgW) / 2;
+      const fgY = dy + (dh - fgH) / 2;
+      drawImageHighQuality(ctx, img, fgX, fgY, fgW, fgH);
     }
 
     function drawImageHighQuality(targetCtx, srcImg, dx, dy, dw, dh) {
@@ -2899,7 +2957,7 @@
       if (img) return img;
 
       const stripped = url.replace(/^https?:\/\//i, '');
-      img = await loadSingleImage(`https://wsrv.nl/?url=${encodeURIComponent(stripped)}&w=800&h=800&fit=cover&output=png`, true, 10000);
+      img = await loadSingleImage(`https://wsrv.nl/?url=${encodeURIComponent(stripped)}&w=1000&h=1000&fit=inside&we&output=png`, true, 10000);
       if (img) return img;
 
       return loadSingleImage(`https://corsproxy.io/?url=${encodeURIComponent(url)}`, true, 9000);
@@ -2911,46 +2969,46 @@
       'ig-story':    { width: 1080, height: 1920, padX: 34, padTop: 110, padBottom: 130, suffix: 'ig-9x16', label: '1080×1920' }
     };
 
-    function drawGigStubCanvas(ctx, gig, idx, x, y, size) {
-      const grad = ctx.createRadialGradient(x + size * 0.25, y + size * 0.2, size * 0.08, x + size * 0.5, y + size * 0.5, size * 0.85);
+    function drawGigStubCanvas(ctx, gig, idx, x, y, w, h) {
+      const grad = ctx.createRadialGradient(x + w * 0.25, y + h * 0.2, Math.min(w, h) * 0.08, x + w * 0.5, y + h * 0.5, Math.max(w, h) * 0.85);
       grad.addColorStop(0, '#b8252f');
       grad.addColorStop(0.55, '#7d151d');
       grad.addColorStop(1, '#3d0a0f');
       ctx.fillStyle = grad;
-      ctx.fillRect(x, y, size, size);
+      ctx.fillRect(x, y, w, h);
 
       ctx.save();
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
       ctx.lineWidth = 2;
       ctx.setLineDash([8, 6]);
-      roundRect(ctx, x + 14, y + 14, size - 28, size - 28, 8);
+      roundRect(ctx, x + 14, y + 14, w - 28, h - 28, 8);
       ctx.stroke();
       ctx.restore();
 
-      const cx = x + size / 2;
-      const innerW = size - 54;
+      const cx = x + w / 2;
+      const innerW = w - 48;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
       ctx.font = '800 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
-      ctx.fillText(`LIVE GIG #${idx + 1}`, cx, y + size * 0.25);
+      ctx.fillText(`LIVE GIG #${idx + 1}`, cx, y + h * 0.24);
 
-      ctx.font = '800 34px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.font = '800 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillStyle = '#ffffff';
       const artistLines = wrapCanvasText(ctx, (gig.artist || '').toUpperCase(), innerW, 2);
-      const startY = y + size * 0.48 - ((artistLines.length - 1) * 20);
-      artistLines.forEach((al, li) => ctx.fillText(al, cx, startY + li * 40));
+      const startY = y + h * 0.48 - ((artistLines.length - 1) * 19);
+      artistLines.forEach((al, li) => ctx.fillText(al, cx, startY + li * 38));
 
       if (gig.venue) {
         ctx.font = '600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
         ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-        ctx.fillText(truncateText(ctx, gig.venue, innerW), cx, y + size * 0.72);
+        ctx.fillText(truncateText(ctx, gig.venue, innerW), cx, y + h * 0.72);
       }
       if (gig.date) {
         ctx.font = '700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
         ctx.fillStyle = 'rgba(255, 255, 255, 0.84)';
-        ctx.fillText(truncateText(ctx, gig.date, innerW), cx, y + size * 0.83);
+        ctx.fillText(truncateText(ctx, gig.date, innerW), cx, y + h * 0.83);
       }
     }
 
@@ -2961,11 +3019,12 @@
       const isOverlayMode = state.layout === 'overlay';
       const cols = getGridCols();
       const rows = Math.ceil(count / cols);
-      const tileSize = isSideMode ? 310 : (isOverlayMode ? 540 : (cols === 2 ? 420 : (cols === 3 ? 380 : 350)));
+      const tileW = isSideMode ? 280 : (isOverlayMode ? 500 : (cols === 2 ? 400 : (cols === 3 ? 360 : 320)));
+      const tileH = Math.round(tileW * 1.25); // 4:5 classic gig poster aspect ratio
       const gap = 24;
       const pad = 56;
       const sideCellGap = 24;
-      const sideCellWidth = 594;
+      const sideCellWidth = 624;
 
       const hasTitle = state.title.trim().length > 0;
       const hasSubtitle = state.subtitle.trim().length > 0;
@@ -2996,12 +3055,12 @@
       const qrFooterHeight = hasQr ? 172 : 0;
 
       const gridContentWidth = isSideMode
-        ? (tileSize + sideCellGap + sideCellWidth)
-        : (cols * tileSize + (cols - 1) * gap);
+        ? (tileW + sideCellGap + sideCellWidth)
+        : (cols * tileW + (cols - 1) * gap);
       const minCanvasW = isSideMode ? 1040 : (isOverlayMode ? 652 : (cols === 2 ? 950 : 860));
       const canvasWidth = Math.max(minCanvasW, pad * 2 + gridContentWidth);
       const gridStartX = (canvasWidth - gridContentWidth) / 2;
-      const canvasHeight = pad * 2 + headerBlockHeight + headerBottomMargin + rows * tileSize + (rows - 1) * gap + captionsHeight + qrFooterHeight;
+      const canvasHeight = pad * 2 + headerBlockHeight + headerBottomMargin + rows * tileH + (rows - 1) * gap + captionsHeight + qrFooterHeight;
 
       const canvas = document.createElement('canvas');
       canvas.width = canvasWidth;
@@ -3124,54 +3183,54 @@
         const r = Math.floor(i / cols);
         const c = i % cols;
         const itemsInRow = (r === rows - 1 && count % cols !== 0) ? (count % cols) : cols;
-        const rowWidth = isSideMode ? gridContentWidth : (itemsInRow * tileSize + (itemsInRow - 1) * gap);
+        const rowWidth = isSideMode ? gridContentWidth : (itemsInRow * tileW + (itemsInRow - 1) * gap);
         const rowStartX = (canvasWidth - rowWidth) / 2;
 
-        const x = rowStartX + c * (tileSize + gap);
-        const y = yOffset + r * (tileSize + gap);
+        const x = rowStartX + c * (tileW + gap);
+        const y = yOffset + r * (tileH + gap);
 
         const gig = visibleGigs[i];
         const hasGig = Boolean(gig && gig.artist);
         const img = loadedPhotos[i];
 
         ctx.save();
-        roundRect(ctx, x, y, tileSize, tileSize, 10);
+        roundRect(ctx, x, y, tileW, tileH, 10);
         ctx.clip();
 
         if (img) {
-          drawCoverTile(ctx, img, x, y, tileSize);
+          drawPosterTile(ctx, img, x, y, tileW, tileH);
         } else if (hasGig) {
-          drawGigStubCanvas(ctx, gig, i, x, y, tileSize);
+          drawGigStubCanvas(ctx, gig, i, x, y, tileW, tileH);
         } else {
           ctx.fillStyle = isLight ? '#e4e4e9' : '#222227';
-          ctx.fillRect(x, y, tileSize, tileSize);
+          ctx.fillRect(x, y, tileW, tileH);
           ctx.fillStyle = secondaryTextColor;
           ctx.font = '700 42px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(`#${i + 1}`, x + tileSize / 2, y + tileSize / 2);
+          ctx.fillText(`#${i + 1}`, x + tileW / 2, y + tileH / 2);
         }
 
         // Photo Grid caption bar on photo tiles
         if (state.layout.startsWith('grid:') && hasGig && img) {
-          const scrimTop = y + tileSize - 104;
-          const sg = ctx.createLinearGradient(x, scrimTop, x, y + tileSize);
+          const scrimTop = y + tileH - 104;
+          const sg = ctx.createLinearGradient(x, scrimTop, x, y + tileH);
           sg.addColorStop(0, 'rgba(8, 8, 12, 0)');
           sg.addColorStop(0.42, 'rgba(8, 8, 12, 0.72)');
           sg.addColorStop(1, 'rgba(8, 8, 12, 0.92)');
           ctx.fillStyle = sg;
-          ctx.fillRect(x, scrimTop, tileSize, 104);
+          ctx.fillRect(x, scrimTop, tileW, 104);
 
           ctx.textAlign = 'left';
           ctx.textBaseline = 'bottom';
           const metaLine = [gig.venue, gig.date].filter(Boolean).join(' • ');
           ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
           ctx.fillStyle = '#ffffff';
-          ctx.fillText(truncateText(ctx, gig.artist, tileSize - 28), x + 14, metaLine ? (y + tileSize - 34) : (y + tileSize - 14));
+          ctx.fillText(truncateText(ctx, gig.artist, tileW - 28), x + 14, metaLine ? (y + tileH - 34) : (y + tileH - 14));
           if (metaLine) {
             ctx.font = '600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
             ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-            ctx.fillText(truncateText(ctx, metaLine, tileSize - 28), x + 14, y + tileSize - 12);
+            ctx.fillText(truncateText(ctx, metaLine, tileW - 28), x + 14, y + tileH - 12);
           }
         }
 
@@ -3179,7 +3238,7 @@
         if (isOverlayMode && hasGig) {
           const ovPadX = 24;
           const ovPadBottom = 20;
-          const innerW = tileSize - ovPadX * 2;
+          const innerW = tileW - ovPadX * 2;
           const metaLine = [gig.venue, gig.date].filter(Boolean).join(' • ');
           const noteText = (gig.comment || '').trim();
 
@@ -3187,17 +3246,17 @@
           const noteLines = noteText ? wrapCanvasText(ctx, noteText, innerW, 4) : [];
           const noteBlockH = noteLines.length > 0 ? (noteLines.length * 26 + 8) : 0;
           const metaBlockH = 30 + (metaLine ? 24 : 0) + (gig.highlight ? 22 : 0);
-          const scrimH = Math.min(tileSize * 0.65, Math.max(125, metaBlockH + noteBlockH + ovPadBottom + 48));
-          const scrimTop = y + tileSize - scrimH;
+          const scrimH = Math.min(tileH * 0.62, Math.max(125, metaBlockH + noteBlockH + ovPadBottom + 48));
+          const scrimTop = y + tileH - scrimH;
 
-          const sg = ctx.createLinearGradient(x, scrimTop, x, y + tileSize);
+          const sg = ctx.createLinearGradient(x, scrimTop, x, y + tileH);
           sg.addColorStop(0, 'rgba(8, 8, 12, 0)');
           sg.addColorStop(0.28, 'rgba(8, 8, 12, 0.74)');
           sg.addColorStop(1, 'rgba(8, 8, 12, 0.94)');
           ctx.fillStyle = sg;
-          ctx.fillRect(x, scrimTop, tileSize, scrimH);
+          ctx.fillRect(x, scrimTop, tileW, scrimH);
 
-          let oy = y + tileSize - ovPadBottom - noteBlockH - metaBlockH;
+          let oy = y + tileH - ovPadBottom - noteBlockH - metaBlockH;
           ctx.textAlign = 'left';
           ctx.textBaseline = 'top';
 
@@ -3232,11 +3291,11 @@
 
         ctx.strokeStyle = isLight ? 'rgba(0, 0, 0, 0.14)' : 'rgba(255, 255, 255, 0.18)';
         ctx.lineWidth = 1.5;
-        roundRect(ctx, x, y, tileSize, tileSize, 10);
+        roundRect(ctx, x, y, tileW, tileH, 10);
         ctx.stroke();
 
-        // Rank Corner Badge
-        if (state.showNumbers) {
+        // Rank Corner Badge (only on Grid/Overlay; Side-by-Side displays the clean rank pill inside the card header)
+        if (state.showNumbers && !isSideMode) {
           const rankLabel = `#${i + 1}`;
           ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
           const badgeW = Math.max(46, ctx.measureText(rankLabel).width + 20);
@@ -3257,14 +3316,14 @@
           ctx.fillText(rankLabel, bx + badgeW / 2, by + badgeH / 2 + 1);
         }
 
-        // Side-by-Side Gig Card (right of photo/stub)
+        // Side-by-Side Gig Card (right of 4:5 poster)
         if (isSideMode) {
-          const cellX = x + tileSize + sideCellGap;
+          const cellX = x + tileW + sideCellGap;
           const cellY = y;
           const cellW = sideCellWidth;
-          const cellH = tileSize;
+          const cellH = tileH;
           const cellPadX = 28;
-          const cellPadY = 22;
+          const cellPadY = 24;
           const innerW = cellW - cellPadX * 2;
 
           ctx.save();
@@ -3281,12 +3340,32 @@
           ctx.textAlign = 'left';
           ctx.textBaseline = 'top';
 
+          let titleStartX = cellX + cellPadX;
+          let titleMaxW = innerW;
+          if (state.showNumbers) {
+            const rankStr = `#${i + 1}`;
+            ctx.font = '800 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            const pillW = Math.max(46, ctx.measureText(rankStr).width + 18);
+            const pillH = 30;
+            ctx.fillStyle = '#a01b24';
+            roundRect(ctx, titleStartX, cy + 2, pillW, pillH, 6);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(rankStr, titleStartX + pillW / 2, cy + 2 + pillH / 2 + 1);
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            titleStartX += pillW + 12;
+            titleMaxW -= (pillW + 12);
+          }
+
           ctx.font = '800 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
           ctx.fillStyle = primaryTextColor;
           const artistTitle = hasGig ? gig.artist : `Gig #${i + 1}`;
-          const artistLines = wrapCanvasText(ctx, artistTitle, innerW, 2);
-          artistLines.forEach(al => {
-            ctx.fillText(al, cellX + cellPadX, cy);
+          const artistLines = wrapCanvasText(ctx, artistTitle, titleMaxW, 2);
+          artistLines.forEach((al, li) => {
+            ctx.fillText(al, li === 0 ? titleStartX : (cellX + cellPadX), cy);
             cy += 34;
           });
 
@@ -3326,7 +3405,7 @@
 
       // Summary List below grid (optional)
       if (hasCaptions) {
-        const dividerY = yOffset + rows * tileSize + (rows - 1) * gap + 26;
+        const dividerY = yOffset + rows * tileH + (rows - 1) * gap + 26;
         ctx.strokeStyle = dividerColor;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
@@ -3362,7 +3441,7 @@
 
       // QMC QR Footer
       if (hasQr) {
-        const qrDividerY = yOffset + rows * tileSize + (rows - 1) * gap + captionsHeight + 24;
+        const qrDividerY = yOffset + rows * tileH + (rows - 1) * gap + captionsHeight + 24;
         ctx.strokeStyle = dividerColor;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
