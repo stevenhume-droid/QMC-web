@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQA Higher Design &amp; Manufacture — 90-Mark Assignment Reference</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-light: #eff6ff;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --good-bg: #f0fdf4;
+      --good-border: #16a34a;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--accent);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      color: var(--text);
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      page-break-inside: avoid;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: var(--accent);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      margin: 16px 0 8px;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--accent-light);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .callout {
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+    }
+
+    .callout-good {
+      background: var(--good-bg);
+      border-left: 4px solid var(--good-border);
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr 1.4fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .zone {
+      border: 1.5px dashed var(--accent);
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 12.5px;
+    }
+
+    .zone-full {
+      grid-column: 1 / -1;
+      background: var(--accent-light);
+      border-style: solid;
+    }
+
+    .zone strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent);
+    }
+
+    ul {
+      margin: 6px 0 10px 20px;
+      padding: 0;
+    }
+
+    li { margin-bottom: 4px; }
+
+    .proforma-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      background: #fcfcfd;
+    }
+
+    @media print {
+      body { background: #fff; font-size: 12px; }
+      .container { max-width: 100%; padding: 0; }
+      .toolbar { display: none; }
+      section { border: none; border-bottom: 1px solid #cbd5e1; border-radius: 0; padding: 12px 0; }
+      header { border: none; border-bottom: 3px solid var(--accent); border-radius: 0; padding: 0 0 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>SQA Higher Design &amp; Manufacture — 90-Mark Assignment Reference</h1>
+      <p>Complete reference guide: marking breakdown, 14-sheet worked example folio, A3 Exploring Ideas layout plan, annotation sentence starters, and mandatory SQA pro forma templates.</p>
+      <div class="toolbar">
+        <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+        <a class="btn" href="#marking">Marking Breakdown</a>
+        <a class="btn" href="#example">Example Folio</a>
+        <a class="btn" href="#layout">A3 Layout Plan</a>
+        <a class="btn" href="#annotations">Annotations</a>
+        <a class="btn" href="#proformas">Pro Formas</a>
+      </div>
+    </header>
+
+    <section id="marking">
+      <h2>1. Assignment Marking Breakdown (90 Marks)</h2>
+      <p>The full course is assessed out of <strong>170 marks</strong>: Assignment (90 marks, ~53%) and Question Paper (80 marks, ~47%, 2h 15m).</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Assessment Area</th>
+            <th style="width: 70px;">Marks</th>
+            <th>Top-Band Criteria</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Carrying out research into a given brief <em>(Pro forma)</em></td><td><strong>5</strong></td><td>Appropriate issues researched with effective primary and secondary research techniques.</td></tr>
+          <tr><td>Producing a specification <em>(Pro forma)</em></td><td><strong>3</strong></td><td>Clearly identifies requirements across a wide range of issues with detailed points.</td></tr>
+          <tr><td>Generating initial ideas</td><td><strong>8</strong></td><td>Wide range of diverse, creative ideas addressing the brief (no slight variations or copied products).</td></tr>
+          <tr><td>Exploring ideas</td><td><strong>12</strong></td><td>Divergent, meaningful exploration driven by brief/spec—using graphics, model photos, and annotations.</td></tr>
+          <tr><td>Refining ideas</td><td><strong>6</strong></td><td>Refining function, sizes, materials, aesthetics, and assembly (dimensioned drawings alone stay in the bottom band).</td></tr>
+          <tr><td>Applying knowledge of materials &amp; assembly</td><td><strong>10</strong></td><td>Detailed application of materials, manufacturing, and assembly processes to justify design decisions.</td></tr>
+          <tr><td>Applying knowledge of design</td><td><strong>12</strong></td><td>Detailed, appropriate application of design factors (ergonomics, aesthetics, function, safety) to develop the proposal.</td></tr>
+          <tr><td>Applying graphic techniques</td><td><strong>12</strong></td><td>Effective manual/digital graphics to communicate ideas, development, and final proposal.</td></tr>
+          <tr><td>Applying modelling techniques</td><td><strong>8</strong></td><td>Appropriate use of models to test, evaluate, and progress the design.</td></tr>
+          <tr><td>Demonstrating practical modelling skills <em>(Pro forma)</em></td><td><strong>8</strong></td><td>Quality and accuracy of practical modelling evidence on the dedicated pro forma.</td></tr>
+          <tr><td>Planning for commercial manufacture <em>(Pro forma)</em></td><td><strong>6</strong></td><td>Completed strictly on the commercial manufacture pro forma.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout callout-warn">
+        <strong>Key Marker Traps:</strong> No marks for generic textbook statements not tied to your proposal; minor aesthetic tweaks (like rounding corners alone) do not earn <em>Explore Ideas</em> marks; do not double-dip content already recorded on the <em>Planning for Commercial Manufacture</em> pro forma.
+      </div>
+    </section>
+
+    <section id="example">
+      <h2>2. Worked Example Folio: Compact Portable Desk Lamp</h2>
+      <p><strong>Example Brief:</strong> <em>Design a compact, portable desk lamp for students working in small shared spaces or university halls. It must be easy to reposition, safe for prolonged use, and capable of being packed flat or folded for travel.</em></p>
+
+      <h3>Sheet 1: Research <span class="badge">5 marks · Pro forma</span></h3>
+      <ul>
+        <li><strong>Primary:</strong> Survey (n = 25 students) — 80% limited desk depth (&lt; 550 mm), 72% USB-C/cable-free, 64% glare issues. Photo study of 3 student desks (clamps damage veneer). Ergonomic test: ~360 mm head height illuminates A4 pad without blinding user.</li>
+        <li><strong>Secondary:</strong> Benchmarked 3 existing lamps (weighted LED, clip-on, folding USB). Reviewed BS EN 60598 (luminaire safety) and LED thermal management (aluminium heat sinks).</li>
+      </ul>
+
+      <h3>Sheet 2: Research &amp; Specification <span class="badge">3 marks · Pro forma</span></h3>
+      <ul>
+        <li><strong>Function:</strong> Evenly illuminate A4 workspace from 320–400 mm height; head pivot ≥ 120°.</li>
+        <li><strong>Size &amp; Weight:</strong> Folded ≤ 220 × 65 × 40 mm; total weight ≤ 450 g.</li>
+        <li><strong>Ergonomics &amp; Safety:</strong> Rounded edges (min. R3 mm); cool-touch LED housing (&lt; 40°C after 2h); stable at 15° tilt.</li>
+        <li><strong>Materials &amp; Manufacture:</strong> Recycled ABS (injection moulded) + anodised aluminium spine/heat sink; M4 bolts &amp; friction hinges for repairability.</li>
+      </ul>
+
+      <h3>Sheet 3: Generating Initial Ideas <span class="badge">8 marks</span></h3>
+      <ul>
+        <li>6 genuinely distinct concepts: (1) Telescopic Tube Lamp, (2) Origami Flat-Pack Lamp, (3) Weighted Saddle Lamp, (4) Folding "Book" Clamshell Lamp, (5) Sliding Rail Cantilever, (6) Clamp-Free Counterweight Boom.</li>
+        <li>Each briefly annotated against the specification (e.g., <em>"Idea 2 packs flat well, but living hinge may fatigue"</em>).</li>
+      </ul>
+
+      <h3>Sheets 4–7: Exploring Ideas <span class="badge">12 marks</span></h3>
+      <ul>
+        <li><strong>Stability &amp; Counterweight:</strong> 1:1 foamboard + blue-foam rig tipped past 220 mm reach → shifted battery housing 25 mm rearwards &amp; widened rear foot tabs 15 mm (stable past 15° tilt).</li>
+        <li><strong>Hinge Mechanism:</strong> Standard bolt loosened after 20 folds → recessed friction washer + Nyloc nut + captive hex recess.</li>
+        <li><strong>Glare Reduction:</strong> Recessed LED strip 6 mm behind frosted PMMA diffuser lip to stop direct glare at seated eye level.</li>
+        <li><strong>Assembly &amp; Repair:</strong> Replaced ultrasonic welding with 4 self-tapping screws into brass threaded inserts so the battery is replaceable.</li>
+      </ul>
+
+      <h3>Sheet 8: Refining Ideas <span class="badge">6 marks</span></h3>
+      <ul>
+        <li>5th–95th percentile hand-width grip check → widened thumb notch to 28 mm.</li>
+        <li>Unified R5 mm radii across base/head; spark-eroded matte finish to hide fingerprints and reduce glare.</li>
+        <li>2.5 mm ABS wall thickness with internal stiffening ribs to prevent warping.</li>
+      </ul>
+
+      <h3>Sheets 9–10: Final Proposal &amp; Graphics <span class="badge">12 marks</span></h3>
+      <ul>
+        <li>High-contrast 3D isometric rendered hero view showing deployed lamp, light beam, and texture.</li>
+        <li>Side-by-side folded (`210 × 60 × 38 mm`) vs. open (`365 mm` height) orthogonal comparison.</li>
+        <li>Exploded assembly drawing with numbered parts list and third-angle projection with key overall dimensions.</li>
+      </ul>
+
+      <h3>Sheet 11: Applying Knowledge of Materials &amp; Assembly <span class="badge">10 marks</span></h3>
+      <ul>
+        <li><strong>ABS Body (Injection Moulding):</strong> High impact resistance for travel; moulds internal bosses, ribs, and hex recesses in one cycle.</li>
+        <li><strong>6061 Aluminium Arm (Extrusion + CNC Drilling):</strong> High strength-to-weight ratio (&lt; 450 g) and pulls heat away from LEDs.</li>
+        <li><strong>PMMA Diffuser:</strong> High optical clarity with frosted surface softens LED hotspots.</li>
+        <li><strong>Assembly:</strong> Brass heat-set inserts + M3/M4 machine screws enable disassembly for battery replacement and recycling.</li>
+      </ul>
+
+      <h3>Sheet 12: Applying Knowledge of Design <span class="badge">12 marks</span></h3>
+      <ul>
+        <li><strong>Ergonomics:</strong> One-handed tilt via 28 mm thumb notch; tactile ridges on power button for dark rooms.</li>
+        <li><strong>Safety:</strong> Enclosed 5V DC USB-C circuit, strain-relief collar, non-slip silicone base pads, cool-touch housing.</li>
+        <li><strong>Environment:</strong> Modular battery bay extends lifespan; mono-material recycled ABS marked <code>&gt;ABS&lt;</code>.</li>
+      </ul>
+
+      <h3>Sheet 13: Practical Modelling Skills &amp; Techniques <span class="badge">8 + 8 marks</span></h3>
+      <ul>
+        <li><strong>Applying Modelling Techniques (8):</strong> Sequence of purposeful models (cardboard scale → blue foam grip → 3D-printed hinge rig) with test-result captions.</li>
+        <li><strong>Practical Modelling Skills (8 · Pro forma):</strong> Evidence of accurate marking out, clean cuts/sanding, neat finish, tight hinge tolerances, and safe workshop practice.</li>
+      </ul>
+
+      <h3>Sheet 14: Planning for Commercial Manufacture <span class="badge">6 marks · Pro forma</span></h3>
+      <ul>
+        <li>Logical production sequence (tooling/moulding, extrusion cutting, anodising, PCB soldering, sub-assembly, final assembly).</li>
+        <li>Quality control checks (go/no-go gauge on hinge bore, 2h thermal burn-in, 15° tilt test) and mass/batch production scale rationale.</li>
+      </ul>
+    </section>
+
+    <section id="layout">
+      <h2>3. A3 Landscape Visual Layout Plan (Exploring Ideas)</h2>
+      <p>Read left to right like a story: <strong>Problem → Test → Change → Result</strong>.</p>
+      <div class="grid-layout">
+        <div class="zone zone-full">
+          <strong>Header Bar (~10% height)</strong>
+          Sheet title, focus area (e.g., <em>Exploration 1: Hinge &amp; Stability</em>), and the specific Spec point being tackled.
+        </div>
+        <div class="zone">
+          <strong>Zone 1: Starting Point (~25% width)</strong>
+          Quick sketch from Initial Ideas + short note naming the flaw/question. Circle problem area in red/orange.
+        </div>
+        <div class="zone">
+          <strong>Zone 2: Physical Testing (~40% width)</strong>
+          2–3 clear photos (60–80 mm wide) of rough test models in action with a ruler/hand for scale. 1–2 line captions: what was tested + what failed/worked.
+        </div>
+        <div class="zone">
+          <strong>Zone 3: Evolved Solutions (~35% width)</strong>
+          2–3 divergent annotated sketches showing genuine fixes to form, function, or assembly—not just cosmetic tweaks.
+        </div>
+        <div class="zone zone-full">
+          <strong>Decision Strip (~12% height)</strong>
+          Highlighted box stating which option is chosen, <em>why</em> (linked to test evidence), and what will be explored/refined next.
+        </div>
+      </div>
+    </section>
+
+    <section id="annotations">
+      <h2>4. Annotation Sentence-Starter Guide</h2>
+      <ul>
+        <li><strong>Zone 1 (Problem):</strong> <em>"Currently, this joint/section fails to meet Spec point [X] because..."</em> · <em>"A key risk with this form is [tipping/glare/pinch point], so I need to test..."</em></li>
+        <li><strong>Zone 2 (Test Evidence):</strong> <em>"When tested at [measurement/angle], the model [tilted/flexed/felt cramped]..."</em> · <em>"Holding this 1:1 foam rig showed my thumb naturally sits at [X], meaning..."</em></li>
+        <li><strong>Zone 3 (Changes):</strong> <em>"To solve the [issue from test], I altered the [angle/thickness/footprint] by [X] mm so that..."</em> · <em>"Switching from [permanent glue/weld] to [M4 bolts/brass inserts] allows..."</em></li>
+        <li><strong>Decision Strip:</strong> <em>"I am taking Option [X] forward because test evidence proves it [specific improvement], meeting Spec point [Y]."</em></li>
+      </ul>
+      <div class="callout callout-good">
+        <strong>Golden Rule:</strong> If you can swap out the name of your product and the sentence still makes sense, it is too generic—add a <strong>measurement</strong>, a <strong>test result</strong>, or a <strong>specific part name</strong>.
+      </div>
+    </section>
+
+    <section id="proformas">
+      <h2>5. Mandatory SQA Pro Forma Reference Templates</h2>
+      <div class="proforma-box">
+        <strong>Pro Forma 1: Research (5 marks)</strong>
+        <p style="margin: 4px 0 0;">Record the brief title, research questions/issues investigated, primary methods (surveys, user observations, measurements, ergonomic tests), secondary methods (existing product analysis, standards, material datasheets), and a concise summary of key findings with numbers.</p>
+      </div>
+      <div class="proforma-box">
+        <strong>Pro Forma 2: Research and Specification (3 marks)</strong>
+        <p style="margin: 4px 0 0;">List specific, measurable specification points grouped by design factor (Function, Performance, Size/Weight, Ergonomics, Safety, Aesthetics, Materials, Manufacture, Environment) — each linking directly back to a research finding.</p>
+      </div>
+      <div class="proforma-box">
+        <strong>Pro Forma 3: Practical Modelling Skills (8 marks)</strong>
+        <p style="margin: 4px 0 0;">Include clear workshop photos and brief notes evidencing: accurate marking out, safe tool/machine use, clean cutting/shaping/sanding, tight assembly tolerances, and quality of surface finish on your presentation or working model.</p>
+      </div>
+      <div class="proforma-box">
+        <strong>Pro Forma 4: Planning for Commercial Manufacture (6 marks)</strong>
+        <p style="margin: 4px 0 0;">Outline the commercial manufacturing sequence (part-by-part process, tooling, sub-assembly, final assembly), specific quality control (QC) checks at key stages, and justification of the chosen scale of production (batch vs. mass).</p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
