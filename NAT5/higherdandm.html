@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQA Higher Design &amp; Manufacture — 90-Mark Assignment Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --grid-color: rgba(148, 163, 184, 0.14);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: #0f172a;
+    }
+
+    /* Smooth accordion transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .accordion-item.is-open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-chevron {
+      transition: transform 0.25s ease;
+    }
+    .accordion-item.is-open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Custom range slider styling */
+    input[type="range"].score-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].score-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #312e81;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"].score-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"].score-slider.top-band::-webkit-slider-thumb {
+      background: #059669;
+    }
+    input[type="range"].score-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #312e81;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
+      cursor: pointer;
+    }
+    input[type="range"].score-slider.top-band::-moz-range-thumb {
+      background: #059669;
+    }
+
+    /* Custom Checkbox */
+    .custom-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border: 2px solid #cbd5e1;
+      border-radius: 6px;
+      background-color: #ffffff;
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      transition: all 0.15s ease;
+    }
+    .custom-checkbox:checked {
+      background-color: #059669;
+      border-color: #059669;
+    }
+    .custom-checkbox:checked::after {
+      content: "";
+      width: 10px;
+      height: 6px;
+      border-left: 2.2px solid #ffffff;
+      border-bottom: 2.2px solid #ffffff;
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+    .custom-checkbox:focus-visible {
+      outline: 2px solid #6366f1;
+      outline-offset: 2px;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sticky-dashboard {
+        position: static !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 1rem !important;
+      }
+      .accordion-content {
+        grid-template-rows: 1fr !important;
+      }
+      .accordion-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 12px !important;
+      }
+      .notes-panel {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Studio Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-300 mb-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          SQA Higher Design &amp; Manufacture
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+          90-Mark Assignment Checklist &amp; Tracker
+        </h1>
+        <p class="text-sm text-slate-300 mt-0.5">
+          Track each folio section against top-band SQA marking instructions. Saves automatically in your browser.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="exportBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          Export / Print
+        </button>
+        <button id="resetBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-slate-800 hover:bg-rose-700 text-slate-200 hover:text-white border border-slate-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Print-only Header -->
+  <div class="hidden print:block max-w-5xl mx-auto px-4 pt-4 pb-2 border-b border-slate-300">
+    <h1 class="text-xl font-bold text-slate-900">SQA Higher Design &amp; Manufacture — 90-Mark Assignment Summary</h1>
+    <p class="text-xs text-slate-600">Printed on <span id="printDate"></span></p>
+  </div>
+
+  <!-- Sticky Top Dashboard -->
+  <div class="sticky-dashboard sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 space-y-3">
+      <!-- Metrics Row -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-center">
+        <!-- Checklist Progress -->
+        <div class="md:col-span-5">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1.5">
+            <span>Checklist Progress</span>
+            <span id="checklistStats" class="text-slate-900">0 / 0 criteria (0%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="checklistProgressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Estimated Score -->
+        <div class="md:col-span-4 flex items-center justify-between md:justify-center gap-3 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Est. Self-Assessed</div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="totalScoreDisplay" class="text-xl font-extrabold text-slate-900">0</span>
+              <span class="text-sm font-semibold text-slate-500">/ 90</span>
+              <span id="scorePercentDisplay" class="text-xs font-semibold text-slate-500 ml-1">(0%)</span>
+            </div>
+          </div>
+          <span id="gradeBadge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-200 text-slate-700">
+            No Band
+          </span>
+        </div>
+
+        <!-- Sheet Budget Reminder -->
+        <div class="md:col-span-3 flex md:justify-end">
+          <div class="w-full md:w-auto inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs font-semibold leading-tight">
+            <svg class="w-4 h-4 shrink-0 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+            <span>Max 12 A3 sheets incl. all 4 mandatory pro formas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Expand Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 no-print">
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter sections">
+          <button data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-900 text-white">
+            All (11)
+          </button>
+          <button data-filter="incomplete" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Incomplete Only
+          </button>
+          <button data-filter="completed" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Completed Only
+          </button>
+          <button data-filter="proforma" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Pro Forma Required
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="expandAllBtn" type="button" class="text-xs font-semibold text-indigo-700 hover:text-indigo-900 px-2 py-1 rounded hover:bg-indigo-50 transition">
+            Expand All
+          </button>
+          <span class="text-slate-300">|</span>
+          <button id="collapseAllBtn" type="button" class="text-xs font-semibold text-slate-600 hover:text-slate-900 px-2 py-1 rounded hover:bg-slate-100 transition">
+            Collapse All
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sections Container -->
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+    <div id="sectionsContainer" class="space-y-4">
+      <!-- Rendered dynamically by JavaScript -->
+    </div>
+
+    <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200 shadow-sm">
+      <p class="text-slate-600 font-semibold">No sections match your current filter.</p>
+      <button id="clearFilterBtn" type="button" class="mt-3 px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-500 transition">
+        Show All 11 Sections
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 pb-8 pt-2 text-center text-xs text-slate-500 no-print">
+    Based on SQA Higher Design and Manufacture Assignment Marking Instructions (90 marks total). Notional grade bands shown for self-assessment guidance only.
+  </footer>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6">
+      <div class="flex items-start gap-3">
+        <div class="p-2 rounded-xl bg-rose-100 text-rose-600 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+          </svg>
+        </div>
+        <div>
+          <h2 id="resetModalTitle" class="text-lg font-bold text-slate-900">Reset all progress?</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            This will clear every checked criterion, self-assessment score, and note saved in your browser. This action cannot be undone.
+          </p>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-2.5">
+        <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          Cancel
+        </button>
+        <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition">
+          Yes, Reset Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Summary Modal -->
+  <div id="exportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-2xl w-full p-6 flex flex-col max-h-[85vh]">
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="exportModalTitle" class="text-lg font-bold text-slate-900">Export Summary &amp; Print</h2>
+        <button id="closeExportBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="text-xs text-slate-600 mb-3">
+        Copy this summary into your folio log or click <strong>Print View</strong> to save a clean PDF of your entire checklist.
+      </p>
+      <textarea id="exportTextarea" readonly class="w-full flex-1 min-h-[240px] p-3 rounded-xl border border-slate-200 bg-slate-50 font-mono text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+      <div class="mt-4 flex flex-wrap justify-end gap-2.5">
+        <button id="copySummaryBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition">
+          Copy Text
+        </button>
+        <button id="printViewBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 transition">
+          Print View / Save PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold shadow-lg no-print"></div>
+
+  <script>
+    const STORAGE_KEY = 'sqa_higher_dm_assignment_v1';
+
+    const SECTIONS = [
+      {
+        id: 1,
+        title: 'Research into a given brief',
+        maxMarks: 5,
+        topBandMin: 4,
+        topBandLabel: '4–5',
+        proForma: "'Research' & 'Research and Specification'",
+        criteria: [
+          'Researched appropriate issues driven by the brief',
+          'Used multiple effective primary & secondary research techniques (e.g. anthropometrics, existing product analysis, user interviews)',
+          'Generated specific, usable data (sizes, themes, functions) rather than generic background facts',
+          'Research clearly feeds into specification points'
+        ],
+        trap: 'Do not include generic information that cannot inform a specification point.'
+      },
+      {
+        id: 2,
+        title: 'Producing a specification',
+        maxMarks: 3,
+        topBandMin: 3,
+        topBandLabel: '3',
+        proForma: "'Research and Specification'",
+        criteria: [
+          "Written as clear 'It must...' statements",
+          'Covers a wide range of issues (function, ergonomics/anthropometrics, size/cost constraints, safety, aesthetics, environment/materials)',
+          'Includes specific measurable details (exact sizes, weights, colours, forces)',
+          'Drawn from BOTH the brief AND research findings'
+        ],
+        trap: 'Points taken only from the brief are capped at 1 mark; personal opinion points earn 0 marks.'
+      },
+      {
+        id: 3,
+        title: 'Generating initial ideas',
+        maxMarks: 8,
+        topBandMin: 7,
+        topBandLabel: '7–8',
+        proForma: null,
+        criteria: [
+          'Wide range of diverse, genuinely creative concepts',
+          'Every idea directly addresses the design brief/opportunity',
+          'Effective detail and annotation communicate how each idea works/addresses the brief',
+          'Shows distinct concepts rather than minor tweaks'
+        ],
+        trap: 'Do not submit iterations of the same idea, copies/slight alterations of existing products, or random shapes.'
+      },
+      {
+        id: 4,
+        title: 'Exploring ideas',
+        maxMarks: 12,
+        topBandMin: 10,
+        topBandLabel: '10–12',
+        proForma: null,
+        criteria: [
+          'Divergent, meaningful exploration that genuinely improves initial ideas',
+          'Driven directly by requirements of the brief and specification',
+          'Uses a mix of graphics, model photographs, and analytical annotations',
+          'Explores alternatives across key aspects: function, safety, ergonomics, assembly, and aesthetics'
+        ],
+        trap: 'Simple cosmetic changes (like just rounding corners) will not earn marks.'
+      },
+      {
+        id: 5,
+        title: 'Refining ideas',
+        maxMarks: 6,
+        topBandMin: 5,
+        topBandLabel: '5–6',
+        proForma: null,
+        criteria: [
+          'Convergent progression backed by testing, evaluation, and course knowledge',
+          'Refines key aspects including function, sizes, materials, aesthetics, and assembly',
+          'Reaches a level of detail sufficient to produce a Plan for Commercial Manufacture'
+        ],
+        trap: 'Submitting a dimensioned drawing on its own cannot score above the bottom band.'
+      },
+      {
+        id: 6,
+        title: 'Applying knowledge of materials & assembly',
+        maxMarks: 10,
+        topBandMin: 9,
+        topBandLabel: '9–10',
+        proForma: null,
+        criteria: [
+          'Strong, detailed application of materials, manufacturing, and assembly processes',
+          'Used directly to evaluate, justify, and inform design decisions throughout the folio',
+          'Specific processes and fixings named accurately with clear reasons for suitability'
+        ],
+        trap: 'Generic textbook statements about materials/processes earn 0 marks.'
+      },
+      {
+        id: 7,
+        title: 'Applying knowledge of design',
+        maxMarks: 12,
+        topBandMin: 10,
+        topBandLabel: '10–12',
+        proForma: null,
+        criteria: [
+          'Detailed, appropriate application of design factors (ergonomics, aesthetics, function, safety, durability, sustainability)',
+          'Explicitly linked to key points in the specification',
+          'Uses annotations, evaluations, and graphics to show how design knowledge improved the proposal'
+        ],
+        trap: "No double-dipping for info already on the 'Planning for Commercial Manufacture' pro forma; no generic facts or archived lists."
+      },
+      {
+        id: 8,
+        title: 'Applying graphic techniques',
+        maxMarks: 12,
+        topBandMin: 10,
+        topBandLabel: '10–12',
+        proForma: null,
+        criteria: [
+          'Uses recognised graphic types appropriate to their purpose (orthographic, exploded views, sectional views, hidden detail, scale drawings, rendered visuals, dimensioned sketches)',
+          'Communicates detailed sizes, component features, and assembly methods clearly',
+          'High visual clarity and effective layout across the 12 A3 sheets'
+        ],
+        trap: 'Marks are awarded for appropriate application of graphics to communicate detail, not just how pretty the rendering looks.'
+      },
+      {
+        id: 9,
+        title: 'Applying modelling techniques',
+        maxMarks: 8,
+        topBandMin: 7,
+        topBandLabel: '7–8',
+        proForma: null,
+        criteria: [
+          'Range of modelling techniques used (physical and/or CAD/computer-generated)',
+          'Models placed appropriately throughout the design process to test and progress the idea',
+          'Clear annotations/evidence showing what was learned from each model and what decisions were reached'
+        ],
+        trap: "Photos of models without evaluation of what you learned or changed won't reach the top band."
+      },
+      {
+        id: 10,
+        title: 'Demonstrating practical modelling skills',
+        maxMarks: 8,
+        topBandMin: 7,
+        topBandLabel: '7–8',
+        proForma: "'Practical Modelling Skills'",
+        criteria: [
+          "Evidence recorded on the dedicated 'Practical Modelling Skills' pro forma",
+          'High accuracy and quality in form, shape, symmetry, repetition, spacing, proportion, and assembly',
+          'Good choice of modelling material (card/foam for quick forms, MDF/acrylic for robust workshop models) showing skill',
+          'Model clearly develops or communicates the final proposal'
+        ],
+        trap: 'Can be achieved across multiple models or one really well-executed model, but must genuinely relate to the proposal.'
+      },
+      {
+        id: 11,
+        title: 'Planning for commercial manufacture',
+        maxMarks: 6,
+        topBandMin: 5,
+        topBandLabel: '5–6',
+        proForma: "'Planning for Commercial Manufacture'",
+        criteria: [
+          "All evidence presented on the dedicated 'Planning for Commercial Manufacture' pro forma",
+          'Completed product part table with effective detail (part name, material, manufacturing process)',
+          'Key sizes and manufacturing details communicated clearly via graphics and/or model photos',
+          'Effective detail of component parts and assembly methods'
+        ],
+        trap: 'Markers only award marks for evidence placed on this specific pro forma.'
+      }
+    ];
+
+    function getDefaultState() {
+      const checks = {};
+      const scores = {};
+      const notes = {};
+      const open = {};
+      SECTIONS.forEach(s => {
+        checks[s.id] = s.criteria.map(() => false);
+        scores[s.id] = 0;
+        notes[s.id] = '';
+        open[s.id] = s.id === 1; // Open first card by default
+      });
+      return { checks, scores, notes, open, filter: 'all' };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        SECTIONS.forEach(s => {
+          if (Array.isArray(parsed.checks?.[s.id]) && parsed.checks[s.id].length === s.criteria.length) {
+            def.checks[s.id] = parsed.checks[s.id].map(Boolean);
+          }
+          if (typeof parsed.scores?.[s.id] === 'number') {
+            def.scores[s.id] = Math.min(s.maxMarks, Math.max(0, parsed.scores[s.id]));
+          }
+          if (typeof parsed.notes?.[s.id] === 'string') {
+            def.notes[s.id] = parsed.notes[s.id];
+          }
+          if (typeof parsed.open?.[s.id] === 'boolean') {
+            def.open[s.id] = parsed.open[s.id];
+          }
+        });
+        if (['all', 'incomplete', 'completed', 'proforma'].includes(parsed.filter)) {
+          def.filter = parsed.filter;
+        }
+        return def;
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors silently
+      }
+    }
+
+    function getSectionBand(score, maxMarks, topBandMin) {
+      if (score === 0) {
+        return { label: 'Not assessed', cls: 'bg-slate-100 text-slate-600' };
+      }
+      if (score >= topBandMin) {
+        return { label: 'Top Band', cls: 'bg-emerald-100 text-emerald-800' };
+      }
+      const ratio = score / maxMarks;
+      if (ratio >= 0.5) {
+        return { label: 'Middle Band', cls: 'bg-indigo-100 text-indigo-800' };
+      }
+      return { label: 'Lower Band', cls: 'bg-amber-100 text-amber-800' };
+    }
+
+    function getOverallGrade(percent, totalScore) {
+      if (totalScore === 0) return { label: 'No Band', cls: 'bg-slate-200 text-slate-700' };
+      if (percent >= 70) return { label: 'Band A (70%+)', cls: 'bg-emerald-600 text-white' };
+      if (percent >= 60) return { label: 'Band B (60%+)', cls: 'bg-indigo-600 text-white' };
+      if (percent >= 50) return { label: 'Band C (50%+)', cls: 'bg-sky-600 text-white' };
+      if (percent >= 40) return { label: 'Band D (40%+)', cls: 'bg-amber-500 text-white' };
+      return { label: 'Below 40%', cls: 'bg-rose-600 text-white' };
+    }
+
+    function isSectionComplete(section) {
+      return state.checks[section.id].every(Boolean);
+    }
+
+    function updateDashboard() {
+      let totalChecks = 0;
+      let checkedCount = 0;
+      let totalScore = 0;
+
+      SECTIONS.forEach(s => {
+        totalChecks += s.criteria.length;
+        checkedCount += state.checks[s.id].filter(Boolean).length;
+        totalScore += state.scores[s.id];
+      });
+
+      const checkPct = totalChecks ? Math.round((checkedCount / totalChecks) * 100) : 0;
+      const scorePct = Math.round((totalScore / 90) * 100);
+
+      document.getElementById('checklistStats').textContent = `${checkedCount} / ${totalChecks} criteria (${checkPct}%)`;
+      const bar = document.getElementById('checklistProgressBar');
+      bar.style.width = `${checkPct}%`;
+      bar.className = `h-full rounded-full transition-all duration-300 ${checkPct === 100 ? 'bg-emerald-600' : 'bg-indigo-600'}`;
+
+      document.getElementById('totalScoreDisplay').textContent = totalScore;
+      document.getElementById('scorePercentDisplay').textContent = `(${scorePct}%)`;
+
+      const grade = getOverallGrade(scorePct, totalScore);
+      const badge = document.getElementById('gradeBadge');
+      badge.textContent = grade.label;
+      badge.className = `inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold ${grade.cls}`;
+
+      // Update filter button active styles
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isActive = btn.dataset.filter === state.filter;
+        btn.className = isActive
+          ? 'filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-900 text-white'
+          : 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderSections() {
+      const container = document.getElementById('sectionsContainer');
+      const emptyState = document.getElementById('emptyState');
+
+      const filtered = SECTIONS.filter(s => {
+        const complete = isSectionComplete(s);
+        if (state.filter === 'incomplete') return !complete;
+        if (state.filter === 'completed') return complete;
+        if (state.filter === 'proforma') return Boolean(s.proForma);
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        updateDashboard();
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      container.innerHTML = filtered.map(s => {
+        const checkedArr = state.checks[s.id];
+        const doneCount = checkedArr.filter(Boolean).length;
+        const complete = doneCount === s.criteria.length;
+        const score = state.scores[s.id];
+        const band = getSectionBand(score, s.maxMarks, s.topBandMin);
+        const isOpen = state.open[s.id];
+        const isTopBand = score >= s.topBandMin;
+
+        return `
+          <article class="accordion-item ${isOpen ? 'is-open' : ''} bg-white rounded-2xl border ${complete ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-200'} shadow-sm overflow-hidden transition-colors" data-id="${s.id}">
+            <!-- Accordion Header -->
+            <button type="button" class="accordion-toggle w-full text-left px-4 sm:px-6 py-4 flex items-center justify-between gap-3 hover:bg-slate-50/80 transition focus:outline-none">
+              <div class="flex items-start sm:items-center gap-3 min-w-0">
+                <div class="w-8 h-8 rounded-xl shrink-0 flex items-center justify-center text-sm font-extrabold ${complete ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white'}">
+                  ${complete ? '✓' : s.id}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h2 class="text-base font-bold text-slate-900 leading-snug">${escapeHtml(s.title)}</h2>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">
+                      ${s.maxMarks} marks
+                    </span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                      Top Band: ${s.topBandLabel}
+                    </span>
+                    ${s.proForma ? `
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-violet-50 text-violet-800 border border-violet-200">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        Pro Forma: ${escapeHtml(s.proForma)}
+                      </span>
+                    ` : ''}
+                  </div>
+                  <div class="mt-1 flex items-center gap-3 text-xs text-slate-500 font-medium">
+                    <span class="section-done-label">${doneCount} / ${s.criteria.length} checked</span>
+                    <span>•</span>
+                    <span class="section-score-summary">Self-assessed: <strong class="text-slate-800">${score}/${s.maxMarks}</strong></span>
+                  </div>
+                </div>
+              </div>
+              <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0 no-print" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <!-- Accordion Body -->
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <div class="px-4 sm:px-6 pb-5 pt-2 border-t border-slate-100 space-y-4">
+
+                  <!-- Self-Assessment Slider -->
+                  <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-3">
+                    <div class="sm:w-52 shrink-0">
+                      <div class="text-xs font-semibold text-slate-700">Self-Assessment Score</div>
+                      <div class="flex items-center gap-2 mt-0.5">
+                        <span class="slider-value text-lg font-extrabold text-slate-900">${score} / ${s.maxMarks}</span>
+                        <span class="slider-band inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold ${band.cls}">${band.label}</span>
+                      </div>
+                    </div>
+                    <div class="flex-1 flex items-center gap-3 no-print">
+                      <span class="text-xs font-semibold text-slate-400">0</span>
+                      <input type="range" min="0" max="${s.maxMarks}" step="1" value="${score}"
+                        class="score-slider flex-1 ${isTopBand ? 'top-band' : ''}"
+                        data-section="${s.id}"
+                        aria-label="Self-assessment score for ${escapeHtml(s.title)}" />
+                      <span class="text-xs font-semibold text-slate-500">${s.maxMarks}</span>
+                    </div>
+                  </div>
+
+                  <!-- Criteria Checklist -->
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                      Top-Band Criteria Checklist
+                    </div>
+                    <ul class="space-y-2">
+                      ${s.criteria.map((c, idx) => `
+                        <li>
+                          <label class="flex items-start gap-3 p-2.5 rounded-xl border ${checkedArr[idx] ? 'bg-emerald-50/70 border-emerald-200' : 'bg-white border-slate-200 hover:bg-slate-50'} cursor-pointer transition">
+                            <input type="checkbox" class="custom-checkbox mt-0.5" data-section="${s.id}" data-index="${idx}" ${checkedArr[idx] ? 'checked' : ''} />
+                            <span class="text-sm leading-snug ${checkedArr[idx] ? 'text-emerald-950 font-medium' : 'text-slate-700'}">${escapeHtml(c)}</span>
+                          </label>
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+
+                  <!-- Marker Trap Callout -->
+                  <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+                    <svg class="w-4 h-4 mt-0.5 shrink-0 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                    </svg>
+                    <p class="text-xs sm:text-sm leading-relaxed">
+                      <strong class="font-bold">Watch Out / Marker Trap:</strong> ${escapeHtml(s.trap)}
+                    </p>
+                  </div>
+
+                  <!-- Collapsible Notes / Sheet Reference -->
+                  <details class="notes-panel group" ${state.notes[s.id] ? 'open' : ''}>
+                    <summary class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:text-indigo-900 cursor-pointer select-none list-none no-print">
+                      <svg class="w-3.5 h-3.5 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                      </svg>
+                      My Notes / Sheet Reference ${state.notes[s.id] ? '<span class="ml-1 w-2 h-2 rounded-full bg-indigo-500 inline-block"></span>' : ''}
+                    </summary>
+                    <div class="mt-2">
+                      <textarea rows="2"
+                        class="notes-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                        data-section="${s.id}"
+                        placeholder="e.g., Sheet 3 - Exploded view, Sheet 4 - Card handle test photo...">${escapeHtml(state.notes[s.id])}</textarea>
+                    </div>
+                  </details>
+
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      updateDashboard();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    function buildExportSummary() {
+      let totalScore = 0;
+      let totalChecked = 0;
+      let totalCriteria = 0;
+      const lines = [
+        'SQA Higher Design & Manufacture — 90-Mark Assignment Summary',
+        '==============================================================',
+        ''
+      ];
+
+      SECTIONS.forEach(s => {
+        const done = state.checks[s.id].filter(Boolean).length;
+        const score = state.scores[s.id];
+        totalScore += score;
+        totalChecked += done;
+        totalCriteria += s.criteria.length;
+
+        const band = getSectionBand(score, s.maxMarks, s.topBandMin).label;
+        lines.push(`${s.id}. ${s.title}`);
+        lines.push(`   Score: ${score}/${s.maxMarks} (${band}) | Checklist: ${done}/${s.criteria.length}`);
+        if (s.proForma) lines.push(`   Pro Forma: ${s.proForma}`);
+        if (state.notes[s.id].trim()) {
+          lines.push(`   Notes: ${state.notes[s.id].trim()}`);
+        }
+        lines.push('');
+      });
+
+      const pct = Math.round((totalScore / 90) * 100);
+      const grade = getOverallGrade(pct, totalScore).label;
+      lines.unshift(`Estimated Score: ${totalScore}/90 (${pct}%) — ${grade}`);
+      lines.unshift(`Criteria Checked: ${totalChecked}/${totalCriteria}`);
+      return lines.join('\n');
+    }
+
+    // Event Delegation for Accordions, Checkboxes, Sliders, Notes
+    const container = document.getElementById('sectionsContainer');
+
+    container.addEventListener('click', (e) => {
+      const toggle = e.target.closest('.accordion-toggle');
+      if (!toggle) return;
+      const card = toggle.closest('.accordion-item');
+      const id = Number(card.dataset.id);
+      state.open[id] = !state.open[id];
+      card.classList.toggle('is-open', state.open[id]);
+      saveState();
+    });
+
+    container.addEventListener('change', (e) => {
+      if (e.target.matches('.custom-checkbox')) {
+        const sId = Number(e.target.dataset.section);
+        const idx = Number(e.target.dataset.index);
+        state.checks[sId][idx] = e.target.checked;
+        saveState();
+
+        // Update item visuals cleanly
+        const label = e.target.closest('label');
+        const textSpan = label.querySelector('span');
+        if (e.target.checked) {
+          label.className = 'flex items-start gap-3 p-2.5 rounded-xl border bg-emerald-50/70 border-emerald-200 cursor-pointer transition';
+          textSpan.className = 'text-sm leading-snug text-emerald-950 font-medium';
+        } else {
+          label.className = 'flex items-start gap-3 p-2.5 rounded-xl border bg-white border-slate-200 hover:bg-slate-50 cursor-pointer transition';
+          textSpan.className = 'text-sm leading-snug text-slate-700';
+        }
+
+        const section = SECTIONS.find(s => s.id === sId);
+        const doneCount = state.checks[sId].filter(Boolean).length;
+        const complete = doneCount === section.criteria.length;
+        const card = e.target.closest('.accordion-item');
+
+        card.querySelector('.section-done-label').textContent = `${doneCount} / ${section.criteria.length} checked`;
+        const badgeIcon = card.querySelector('.accordion-toggle > div > div');
+        if (complete) {
+          card.classList.remove('border-slate-200');
+          card.classList.add('border-emerald-300', 'ring-1', 'ring-emerald-100');
+          badgeIcon.className = 'w-8 h-8 rounded-xl shrink-0 flex items-center justify-center text-sm font-extrabold bg-emerald-600 text-white';
+          badgeIcon.textContent = '✓';
+        } else {
+          card.classList.add('border-slate-200');
+          card.classList.remove('border-emerald-300', 'ring-1', 'ring-emerald-100');
+          badgeIcon.className = 'w-8 h-8 rounded-xl shrink-0 flex items-center justify-center text-sm font-extrabold bg-slate-900 text-white';
+          badgeIcon.textContent = sId;
+        }
+
+        updateDashboard();
+
+        if (state.filter === 'incomplete' || state.filter === 'completed') {
+          renderSections();
+        }
+      }
+    });
+
+    container.addEventListener('input', (e) => {
+      if (e.target.matches('.score-slider')) {
+        const sId = Number(e.target.dataset.section);
+        const val = Number(e.target.value);
+        state.scores[sId] = val;
+        saveState();
+
+        const section = SECTIONS.find(s => s.id === sId);
+        const band = getSectionBand(val, section.maxMarks, section.topBandMin);
+        const card = e.target.closest('.accordion-item');
+
+        e.target.classList.toggle('top-band', val >= section.topBandMin);
+        card.querySelector('.slider-value').textContent = `${val} / ${section.maxMarks}`;
+        const bandEl = card.querySelector('.slider-band');
+        bandEl.textContent = band.label;
+        bandEl.className = `slider-band inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold ${band.cls}`;
+        card.querySelector('.section-score-summary').innerHTML = `Self-assessed: <strong class="text-slate-800">${val}/${section.maxMarks}</strong>`;
+
+        updateDashboard();
+      }
+
+      if (e.target.matches('.notes-input')) {
+        const sId = Number(e.target.dataset.section);
+        state.notes[sId] = e.target.value;
+        saveState();
+      }
+    });
+
+    // Filters
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.filter = btn.dataset.filter;
+        saveState();
+        renderSections();
+      });
+    });
+
+    document.getElementById('clearFilterBtn').addEventListener('click', () => {
+      state.filter = 'all';
+      saveState();
+      renderSections();
+    });
+
+    // Expand / Collapse All
+    document.getElementById('expandAllBtn').addEventListener('click', () => {
+      SECTIONS.forEach(s => { state.open[s.id] = true; });
+      saveState();
+      document.querySelectorAll('.accordion-item').forEach(el => el.classList.add('is-open'));
+    });
+
+    document.getElementById('collapseAllBtn').addEventListener('click', () => {
+      SECTIONS.forEach(s => { state.open[s.id] = false; });
+      saveState();
+      document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('is-open'));
+    });
+
+    // Reset Modal
+    const resetModal = document.getElementById('resetModal');
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = getDefaultState();
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+      renderSections();
+      showToast('All progress reset.');
+    });
+
+    // Export / Print Modal
+    const exportModal = document.getElementById('exportModal');
+    const exportTextarea = document.getElementById('exportTextarea');
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      exportTextarea.value = buildExportSummary();
+      exportModal.classList.remove('hidden');
+      exportModal.classList.add('flex');
+    });
+    document.getElementById('closeExportBtn').addEventListener('click', () => {
+      exportModal.classList.add('hidden');
+      exportModal.classList.remove('flex');
+    });
+    document.getElementById('copySummaryBtn').addEventListener('click', () => {
+      exportTextarea.select();
+      document.execCommand('copy');
+      showToast('Summary copied to clipboard!');
+    });
+    document.getElementById('printViewBtn').addEventListener('click', () => {
+      exportModal.classList.add('hidden');
+      exportModal.classList.remove('flex');
+      document.getElementById('printDate').textContent = new Date().toLocaleDateString('en-GB', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      });
+      setTimeout(() => window.print(), 150);
+    });
+
+    // Close modals on backdrop click
+    [resetModal, exportModal].forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      });
+    });
+
+    // Initial Render
+    renderSections();
+  </script>
+</body>
+</html>
