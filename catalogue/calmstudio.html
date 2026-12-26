@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Task Roulette v2.0 — calmtools studio</title>
+<title>Task Roulette v2.3 — calmtools studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -71,12 +71,12 @@
 
   /* Main Two-Column Layout */
   main {
-    max-width: 1040px;
+    max-width: 1060px;
     width: 100%;
     margin: 24px auto;
     padding: 0 20px;
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: 1.08fr 0.92fr;
     gap: 24px;
     flex: 1;
     align-items: start;
@@ -90,8 +90,16 @@
     padding: 22px;
     box-shadow: 0 6px 24px rgba(61, 29, 82, 0.04);
   }
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
   .panel h2 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 700; color: var(--plum-dark); }
-  .panel-sub { margin: 0 0 16px; font-size: 0.85rem; color: var(--muted); }
+  .panel-sub { margin: 0; font-size: 0.85rem; color: var(--muted); }
 
   /* Add Task Form */
   .input-stack { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
@@ -107,12 +115,20 @@
   .energy-btn.active { background: #fff; color: var(--plum); box-shadow: 0 1px 4px rgba(61,29,82,0.08); }
 
   button {
-    font-family: inherit; font-size: 0.85rem; font-weight: 600; border-radius: 10px;
+    font-family: inherit; font-size: 0.84rem; font-weight: 600; border-radius: 10px;
     padding: 9px 14px; cursor: pointer; border: 1.5px solid var(--border); background: #fff; color: var(--plum-dark);
   }
   button.primary { background: var(--plum); border-color: var(--plum); color: #fff; }
   button.secondary { background: var(--step-2); border-color: var(--step-2); color: #fff; }
-  button.ghost { border-color: transparent; background: transparent; color: var(--muted); padding: 4px 7px; }
+  button.amber-btn { background: var(--amber-soft); border-color: var(--amber); color: #8c5915; }
+  button.ghost { border-color: transparent; background: transparent; color: var(--muted); padding: 4px 6px; font-size: 0.8rem; }
+  button.ghost:hover { color: var(--plum); background: var(--bg); }
+  button.sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 8px; }
+  button.example-link {
+    background: var(--bg); border: 1px solid var(--border); color: var(--plum);
+    padding: 6px 10px; font-size: 0.74rem; border-radius: 999px; font-weight: 600;
+  }
+  button.example-link:hover { background: #efe7fa; border-color: var(--step-1); }
 
   /* Filter Toggle */
   .filter-row { display: flex; align-items: center; gap: 10px; margin: 14px 0 12px; font-size: 0.82rem; color: var(--muted); font-weight: 500; cursor: pointer; }
@@ -124,16 +140,39 @@
   .switch input:checked + .slider::before { transform: translateX(17px); }
 
   /* Task List */
-  ul#taskList { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-direction: column; gap: 8px; max-height: 270px; overflow-y: auto; }
-  li.task-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 12px; background: #fff; }
+  ul#taskList { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-direction: column; gap: 8px; max-height: 330px; overflow-y: auto; }
+  li.task-item {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 12px; background: #fff;
+  }
   li.task-item.picked { border-color: var(--step-2); background: #f5effb; }
+  .task-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .task-info { flex: 1; min-width: 0; }
-  .task-title { font-size: 0.88rem; font-weight: 600; color: var(--text); }
-  .task-mini { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
-  .pill { font-size: 0.7rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .task-title { font-size: 0.88rem; font-weight: 600; color: var(--text); word-break: break-word; }
+  .task-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .task-mini-preview { font-size: 0.75rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .mini-chip {
+    background: var(--bg); border: 1px solid var(--border); color: var(--muted);
+    padding: 2px 7px; border-radius: 999px; font-size: 0.7rem;
+  }
+  .mini-chip.done { background: var(--amber-soft); border-color: var(--amber); color: #8c5915; text-decoration: line-through; }
+
+  .pill { font-size: 0.68rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
   .pill.low { background: #efe7fa; color: var(--plum); }
   .pill.med { background: var(--amber-soft); color: #9c651c; }
-  .empty-state { text-align: center; padding: 20px 12px; color: var(--muted); font-size: 0.85rem; border: 1.5px dashed var(--border); border-radius: 12px; margin-bottom: 16px; }
+
+  /* Inline Edit Form */
+  .edit-box { display: flex; flex-direction: column; gap: 8px; background: #fcfaff; padding: 10px; border-radius: 10px; border: 1px solid var(--border); }
+  .edit-mini-list { display: flex; flex-direction: column; gap: 5px; }
+  .edit-mini-row { display: flex; align-items: center; gap: 6px; }
+  .edit-mini-row input { padding: 6px 9px; font-size: 0.8rem; }
+  .edit-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+
+  .empty-state {
+    text-align: center; padding: 20px 14px; color: var(--muted); font-size: 0.85rem;
+    border: 1.5px dashed var(--border); border-radius: 12px; margin-bottom: 16px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
 
   .cta-pick {
     width: 100%; padding: 13px 16px; font-size: 0.92rem; letter-spacing: 0.04em; text-transform: uppercase;
@@ -149,8 +188,21 @@
   }
   .focus-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--step-2); margin-bottom: 6px; }
   .focus-task { font-size: 1.25rem; font-weight: 700; color: var(--plum-dark); margin: 0; }
-  .focus-mini { font-size: 0.82rem; color: var(--muted); margin: 6px 0 14px; min-height: 18px; }
-  .focus-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .focus-hint { font-size: 0.8rem; color: var(--muted); margin: 6px 0 12px; min-height: 16px; }
+
+  /* Tiny steps inside Focus Card */
+  .focus-minis {
+    display: flex; flex-direction: column; gap: 6px; margin: 10px 0 14px; text-align: left;
+  }
+  .focus-mini-item {
+    display: flex; align-items: center; gap: 8px; padding: 7px 10px;
+    background: rgba(255,255,255,0.85); border: 1px solid var(--border); border-radius: 9px;
+    font-size: 0.82rem; cursor: pointer;
+  }
+  .focus-mini-item.done { background: var(--amber-soft); border-color: var(--amber); color: #8c5915; text-decoration: line-through; }
+  .focus-mini-item input[type="checkbox"] { accent-color: var(--plum); width: 15px; height: 15px; cursor: pointer; flex-shrink: 0; }
+
+  .focus-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 
   .timer-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
   .ring-container { position: relative; width: 196px; height: 196px; }
@@ -198,7 +250,7 @@
       </div>
       <div class="app-pill">
         <strong>TASK ROULETTE</strong>
-        <span>v2.0 · Focus Tool</span>
+        <span>v2.3 · Focus Tool</span>
       </div>
     </div>
 
@@ -218,12 +270,17 @@
 
   <main>
     <section class="panel">
-      <h2>1. Brain Dump &amp; Triage</h2>
-      <p class="panel-sub">Get thoughts out of your head. Keep tasks small.</p>
+      <div class="panel-header">
+        <div>
+          <h2>1. Brain Dump &amp; Triage</h2>
+          <p class="panel-sub">Dump nagging tasks. Add optional tiny steps you can tick off individually.</p>
+        </div>
+        <button type="button" class="example-link" onclick="loadExamples()" title="Load 8 typical ADHD tasks with broken-down steps">Load Examples</button>
+      </div>
 
       <div class="input-stack">
         <input id="taskInput" type="text" placeholder="Add a nagging task... (e.g. Empty dishwasher for 5 mins)" maxlength="80">
-        <input id="miniInput" type="text" class="mini-input" placeholder="Optional bare-minimum version (e.g. Just clear the top rack)" maxlength="80">
+        <input id="miniInput" type="text" class="mini-input" placeholder="Optional first tiny step (e.g. Just clear the top rack)" maxlength="80">
       </div>
 
       <div class="add-bar">
@@ -243,7 +300,10 @@
       </label>
 
       <ul id="taskList"></ul>
-      <div id="emptyState" class="empty-state">No tasks yet. Add one tiny step to get started.</div>
+      <div id="emptyState" class="empty-state">
+        <span>No tasks yet. Add one tiny step above—or try a starter list:</span>
+        <button type="button" class="amber-btn sm" onclick="loadExamples()">Load ADHD Example Tasks</button>
+      </div>
 
       <button class="cta-pick" onclick="pickTask()">Pick One For Me</button>
     </section>
@@ -252,7 +312,8 @@
       <div class="focus-card">
         <div class="focus-label">Focusing On Right Now</div>
         <h3 class="focus-task" id="pickedTitle">Tap "Pick One For Me"</h3>
-        <div class="focus-mini" id="pickedMini">Your selected task will appear here.</div>
+        <div class="focus-hint" id="pickedHint">Your selected task will appear here.</div>
+        <div class="focus-minis" id="pickedMinis"></div>
         <div class="focus-actions">
           <button class="primary" onclick="completePicked()">Mark Done ✓</button>
           <button class="secondary" onclick="pickTask(true)">Re-roll ↻</button>
@@ -286,7 +347,7 @@
   </main>
 
   <footer>
-    <div class="tip-pill"><strong>Dopamine Tip:</strong> When the timer chimes, stop guilt-free or take a 2-minute break.</div>
+    <div class="tip-pill"><strong>Dopamine Tip:</strong> Tick off a tiny step to bank a win—the main task stays active until you're ready to finish it.</div>
   </footer>
 
 <script>
@@ -322,10 +383,96 @@
   const CIRC = 2 * Math.PI * 52;
   const todayKey = new Date().toISOString().slice(0, 10);
 
-  let tasks = JSON.parse(localStorage.getItem('tr_tasks_v2') || '[]');
+  // Curated starter list of typical ADHD tasks broken into low-friction micro-steps
+  const EXAMPLE_TASKS = [
+    {
+      text: "Empty the dishwasher",
+      energy: "low",
+      minis: [
+        { text: "Clear just the top rack", done: false },
+        { text: "Put away mugs and glasses", done: false },
+        { text: "Unload cutlery basket", done: false }
+      ]
+    },
+    {
+      text: "Load the dishwasher",
+      energy: "low",
+      minis: [
+        { text: "Gather stray mugs & glasses to the sink", done: false },
+        { text: "Scrape plates & load bottom rack", done: false },
+        { text: "Add tablet & press start", done: false }
+      ]
+    },
+    {
+      text: "Do the food shop",
+      energy: "med",
+      minis: [
+        { text: "Prepare shopping list (check fridge & basics)", done: false },
+        { text: "Grab reusable bags & list", done: false },
+        { text: "Do the shop / place online order", done: false },
+        { text: "Put cold stuff away first", done: false }
+      ]
+    },
+    {
+      text: "Tackle the 'doom pile' on the chair",
+      energy: "low",
+      minis: [
+        { text: "Move dirty clothes into the hamper", done: false },
+        { text: "Put obvious rubbish in the bin", done: false },
+        { text: "Fold or hang just 3 items", done: false }
+      ]
+    },
+    {
+      text: "Reply to overdue messages",
+      energy: "low",
+      minis: [
+        { text: "Open the app and pick the easiest one", done: false },
+        { text: "Send a 1-sentence reply", done: false }
+      ]
+    },
+    {
+      text: "Reset the kitchen worktop",
+      energy: "med",
+      minis: [
+        { text: "Throw out wrappers and rubbish only", done: false },
+        { text: "Move all dishes next to the sink", done: false },
+        { text: "Quick wipe of the kettle spot", done: false }
+      ]
+    },
+    {
+      text: "Sort the admin / emails backlog",
+      energy: "med",
+      minis: [
+        { text: "Set 5 mins & archive spam only", done: false },
+        { text: "Flag the 1 email that actually matters", done: false },
+        { text: "Draft a rough reply (don't send yet)", done: false }
+      ]
+    },
+    {
+      text: "Start a laundry load",
+      energy: "low",
+      minis: [
+        { text: "Gather darks into one basket", done: false },
+        { text: "Put clothes in & add detergent", done: false },
+        { text: "Press start", done: false }
+      ]
+    }
+  ];
+
+  // Migrate legacy v2 tasks seamlessly if they had a single string `mini`
+  let rawTasks = JSON.parse(localStorage.getItem('tr_tasks_v2') || '[]');
+  let tasks = rawTasks.map(t => {
+    if (!Array.isArray(t.minis)) {
+      t.minis = t.mini ? [{ text: t.mini, done: false }] : [];
+      delete t.mini;
+    }
+    return t;
+  });
+
   let winsData = JSON.parse(localStorage.getItem('tr_wins_v2') || '{}');
   let currentEnergy = 'low';
   let pickedId = null;
+  let editingId = null;
   let totalSec = 300;
   let remainSec = 300;
   let timer = null;
@@ -344,12 +491,39 @@
     document.getElementById('btnMed').classList.toggle('active', level === 'med');
   }
 
+  function loadExamples() {
+    const existingTitles = new Set(tasks.map(t => t.text.toLowerCase()));
+    const now = Date.now();
+    let added = 0;
+    EXAMPLE_TASKS.forEach((ex, i) => {
+      if (!existingTitles.has(ex.text.toLowerCase())) {
+        tasks.push({
+          id: now + i,
+          text: ex.text,
+          energy: ex.energy,
+          minis: ex.minis.map(m => ({ text: m.text, done: false }))
+        });
+        added++;
+      }
+    });
+    if (added > 0) {
+      saveState();
+      renderTasks();
+    }
+  }
+
   function addTask() {
     const titleEl = document.getElementById('taskInput');
     const miniEl = document.getElementById('miniInput');
     const text = titleEl.value.trim();
     if (!text) return;
-    tasks.push({ id: Date.now(), text, mini: miniEl.value.trim(), energy: currentEnergy });
+    const miniText = miniEl.value.trim();
+    tasks.push({
+      id: Date.now(),
+      text,
+      energy: currentEnergy,
+      minis: miniText ? [{ text: miniText, done: false }] : []
+    });
     titleEl.value = '';
     miniEl.value = '';
     saveState();
@@ -360,11 +534,77 @@
     tasks = tasks.filter(t => t.id !== id);
     if (pickedId === id) {
       pickedId = null;
-      document.getElementById('pickedTitle').textContent = 'Tap "Pick One For Me"';
-      document.getElementById('pickedMini').textContent = 'Your selected task will appear here.';
+      renderFocusCard();
     }
+    if (editingId === id) editingId = null;
     saveState();
     renderTasks();
+  }
+
+  function startEdit(id) {
+    editingId = editingId === id ? null : id;
+    renderTasks();
+  }
+
+  function saveEdit(id) {
+    const task = tasks.find(t => t.id === id);
+    if (!task) return;
+    const newTitle = document.getElementById(`edit-title-${id}`).value.trim();
+    const newEnergy = document.getElementById(`edit-energy-${id}`).value;
+    if (newTitle) task.text = newTitle;
+    task.energy = newEnergy;
+
+    const miniInputs = document.querySelectorAll(`.edit-mini-input-${id}`);
+    const updatedMinis = [];
+    miniInputs.forEach(inp => {
+      const val = inp.value.trim();
+      if (val) {
+        updatedMinis.push({ text: val, done: inp.dataset.done === 'true' });
+      }
+    });
+    task.minis = updatedMinis;
+
+    editingId = null;
+    saveState();
+    renderTasks();
+    if (pickedId === id) renderFocusCard();
+  }
+
+  function addMiniInEdit(id) {
+    const inp = document.getElementById(`new-mini-${id}`);
+    const val = inp.value.trim();
+    if (!val) return;
+    const task = tasks.find(t => t.id === id);
+    if (!task) return;
+    task.minis.push({ text: val, done: false });
+    inp.value = '';
+    saveState();
+    renderTasks();
+    if (pickedId === id) renderFocusCard();
+  }
+
+  function removeMiniInEdit(id, idx) {
+    const task = tasks.find(t => t.id === id);
+    if (!task) return;
+    task.minis.splice(idx, 1);
+    saveState();
+    renderTasks();
+    if (pickedId === id) renderFocusCard();
+  }
+
+  function toggleMiniDone(taskId, miniIdx) {
+    const task = tasks.find(t => t.id === taskId);
+    if (!task || !task.minis[miniIdx]) return;
+    const wasDone = task.minis[miniIdx].done;
+    task.minis[miniIdx].done = !wasDone;
+    if (!wasDone) {
+      winsData[todayKey] = (winsData[todayKey] || 0) + 1;
+      chime();
+    }
+    saveState();
+    renderWins();
+    renderTasks();
+    renderFocusCard();
   }
 
   function renderTasks() {
@@ -372,20 +612,89 @@
     const list = document.getElementById('taskList');
     const shown = lowOnly ? tasks.filter(t => t.energy === 'low') : tasks;
     list.innerHTML = '';
-    document.getElementById('emptyState').style.display = shown.length ? 'none' : 'block';
+    document.getElementById('emptyState').style.display = shown.length ? 'none' : 'flex';
+
     shown.forEach(t => {
       const li = document.createElement('li');
       li.className = 'task-item' + (t.id === pickedId ? ' picked' : '');
-      li.innerHTML = `
-        <div class="task-info">
-          <div class="task-title">${escapeHtml(t.text)}</div>
-          ${t.mini ? `<div class="task-mini">Tiny step: ${escapeHtml(t.mini)}</div>` : ''}
-        </div>
-        <span class="pill ${t.energy}">${t.energy === 'low' ? 'Low Energy' : 'Normal'}</span>
-        <button class="ghost" aria-label="Remove task" onclick="removeTask(${t.id})">✕</button>
-      `;
+
+      if (editingId === t.id) {
+        const miniRows = t.minis.map((m, i) => `
+          <div class="edit-mini-row">
+            <input type="text" class="edit-mini-input-${t.id}" data-done="${m.done}" value="${escapeAttr(m.text)}" maxlength="80">
+            <button type="button" class="ghost sm" onclick="removeMiniInEdit(${t.id}, ${i})" title="Remove tiny step">✕</button>
+          </div>
+        `).join('');
+
+        li.innerHTML = `
+          <div class="edit-box">
+            <input type="text" id="edit-title-${t.id}" value="${escapeAttr(t.text)}" maxlength="80" placeholder="Main task title">
+            <div class="edit-mini-list">${miniRows}</div>
+            <div class="edit-mini-row">
+              <input type="text" id="new-mini-${t.id}" placeholder="Insert another tiny step..." maxlength="80" onkeydown="if(event.key==='Enter') addMiniInEdit(${t.id})">
+              <button type="button" class="amber-btn sm" onclick="addMiniInEdit(${t.id})">+ Add</button>
+            </div>
+            <div class="edit-footer">
+              <select id="edit-energy-${t.id}" style="padding:6px 8px;border-radius:8px;border:1.5px solid var(--border);font-family:inherit;font-size:0.78rem;background:#fff;color:var(--text);">
+                <option value="low" ${t.energy === 'low' ? 'selected' : ''}>Low Energy</option>
+                <option value="med" ${t.energy === 'med' ? 'selected' : ''}>Normal</option>
+              </select>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="sm" onclick="startEdit(${t.id})">Cancel</button>
+                <button type="button" class="primary sm" onclick="saveEdit(${t.id})">Save</button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        const miniChips = t.minis.length
+          ? `<div class="task-mini-preview">${t.minis.map(m => `<span class="mini-chip ${m.done ? 'done' : ''}">${m.done ? '✓ ' : ''}${escapeHtml(m.text)}</span>`).join('')}</div>`
+          : '';
+
+        li.innerHTML = `
+          <div class="task-top">
+            <div class="task-info">
+              <div class="task-title">${escapeHtml(t.text)}</div>
+              ${miniChips}
+            </div>
+            <div class="task-actions">
+              <span class="pill ${t.energy}">${t.energy === 'low' ? 'Low' : 'Normal'}</span>
+              <button type="button" class="ghost" aria-label="Edit task" onclick="startEdit(${t.id})" title="Edit / add tiny steps">✎</button>
+              <button type="button" class="ghost" aria-label="Remove task" onclick="removeTask(${t.id})" title="Delete task">✕</button>
+            </div>
+          </div>
+        `;
+      }
       list.appendChild(li);
     });
+  }
+
+  function renderFocusCard() {
+    const titleEl = document.getElementById('pickedTitle');
+    const hintEl = document.getElementById('pickedHint');
+    const minisEl = document.getElementById('pickedMinis');
+    const task = tasks.find(t => t.id === pickedId);
+
+    if (!task) {
+      titleEl.textContent = 'Tap "Pick One For Me"';
+      hintEl.textContent = 'Your selected task will appear here.';
+      minisEl.innerHTML = '';
+      return;
+    }
+
+    titleEl.textContent = task.text;
+    if (task.minis && task.minis.length) {
+      hintEl.textContent = 'Tick off a tiny step to bank a win—the main task stays active.';
+      minisEl.innerHTML = task.minis.map((m, i) => `
+        <label class="focus-mini-item ${m.done ? 'done' : ''}">
+          <input type="checkbox" ${m.done ? 'checked' : ''} onchange="toggleMiniDone(${task.id}, ${i})">
+          <span>${escapeHtml(m.text)}</span>
+        </label>
+      `).join('');
+    } else {
+      hintEl.textContent = 'Start with just 5 minutes—stop guilt-free when the chime plays.';
+      minisEl.innerHTML = '';
+    }
   }
 
   function pickTask(excludeCurrent = false) {
@@ -395,10 +704,7 @@
     if (excludeCurrent && pool.length > 1) pool = pool.filter(t => t.id !== pickedId);
     const chosen = pool[Math.floor(Math.random() * pool.length)];
     pickedId = chosen.id;
-    document.getElementById('pickedTitle').textContent = chosen.text;
-    document.getElementById('pickedMini').textContent = chosen.mini
-      ? `Bare-minimum version: ${chosen.mini}`
-      : 'Start with just 5 minutes—stop guilt-free when the chime plays.';
+    renderFocusCard();
     renderTasks();
   }
 
@@ -474,10 +780,14 @@
   }
 
   function escapeHtml(str) {
-    return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+  function escapeAttr(str) {
+    return escapeHtml(str).replace(/`/g, '&#96;');
   }
 
   renderTasks();
+  renderFocusCard();
   renderWins();
   updateTimerUI();
 </script>
