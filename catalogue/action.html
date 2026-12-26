@@ -147,7 +147,8 @@
   }
   li.task-item.picked { border-color: var(--step-2); background: #f5effb; }
   .task-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .task-info { flex: 1; min-width: 0; }
+  .task-info { flex: 1; min-width: 0; cursor: pointer; }
+  .task-info:hover .task-title { color: var(--plum); }
   .task-title { font-size: 0.88rem; font-weight: 600; color: var(--text); word-break: break-word; }
   .task-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
   .task-mini-preview { font-size: 0.75rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
@@ -714,12 +715,13 @@
 
         li.innerHTML = `
           <div class="task-top">
-            <div class="task-info">
+            <div class="task-info" onclick="selectTask(${t.id})" title="Click to focus on this task">
               <div class="task-title">${escapeHtml(t.text)}</div>
               ${miniChips}
             </div>
             <div class="task-actions">
               <span class="pill ${t.energy}">${t.energy === 'low' ? 'Low' : 'Normal'}</span>
+              <button type="button" class="ghost" aria-label="Focus on task" onclick="selectTask(${t.id})" title="Focus on this task">▶</button>
               <button type="button" class="ghost" aria-label="Edit task" onclick="startEdit(${t.id})" title="Edit / add tiny steps">✎</button>
               <button type="button" class="ghost" aria-label="Remove task" onclick="removeTask(${t.id})" title="Delete task">✕</button>
             </div>
@@ -756,6 +758,14 @@
       hintEl.textContent = 'Start with just 5 minutes—stop guilt-free when the chime plays.';
       minisEl.innerHTML = '';
     }
+  }
+
+  function selectTask(id) {
+    const task = tasks.find(t => t.id === id);
+    if (!task) return;
+    pickedId = id;
+    renderFocusCard();
+    renderTasks();
   }
 
   function pickTask(excludeCurrent = false) {
