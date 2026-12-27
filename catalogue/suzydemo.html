@@ -55,11 +55,10 @@
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 12px 24px;
-      display: flex;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px 16px;
       box-shadow: 0 4px 16px rgba(61, 29, 82, 0.06);
     }
 
@@ -67,6 +66,7 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      min-width: 0;
     }
 
     .brand {
@@ -117,11 +117,85 @@
       color: var(--muted);
     }
 
-    .header-right {
+    .header-stats {
       display: flex;
       align-items: center;
+      justify-content: flex-end;
       gap: 12px;
       flex-wrap: wrap;
+    }
+
+    .header-corner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-self: end;
+      align-self: start;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--plum);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: #f5effc;
+      border-color: var(--step-1);
+    }
+
+    .icon-btn[data-tip]::after {
+      content: attr(data-tip);
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      background: var(--plum-dark);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(42, 24, 56, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-3px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 200;
+    }
+
+    .icon-btn[data-tip]:hover::after,
+    .icon-btn[data-tip]:focus-visible::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (hover: none) {
+      .icon-btn[data-tip]::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      header {
+        grid-template-columns: 1fr auto;
+      }
+
+      .header-stats {
+        grid-column: 1 / -1;
+        justify-content: space-between;
+        padding-top: 6px;
+        border-top: 1px solid #f0eaf7;
+      }
     }
 
     .wins-box {
@@ -158,6 +232,11 @@
     .win-sq.s3 {
       width: 12px;
       height: 12px;
+    }
+
+    .win-sq.s4 {
+      width: 14px;
+      height: 14px;
     }
 
     .win-sq.active.s1 {
@@ -1062,8 +1141,9 @@
       margin-top: 8px;
     }
 
-    /* Add to Home Modal */
-    #homeModal {
+    /* Add to Home & Quick Guide Modals */
+    #homeModal,
+    #guideModal {
       position: fixed;
       inset: 0;
       background: rgba(42, 24, 56, 0.35);
@@ -1079,9 +1159,11 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 24px;
-      max-width: 360px;
+      max-width: 390px;
       width: 100%;
       box-shadow: 0 12px 32px rgba(61, 29, 82, 0.14);
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .home-card h3 {
@@ -1102,6 +1184,155 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+    }
+
+    /* First-Visit Quick Start Banner */
+    .welcome-guide {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #f5effd 0%, #ffffff 62%, #fdf4e7 100%);
+      border: 1.5px solid var(--step-1);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 20px rgba(61, 29, 82, 0.05);
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .welcome-guide.show {
+      display: flex;
+    }
+
+    body.focus-mode .welcome-guide {
+      display: none;
+    }
+
+    .welcome-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .welcome-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--plum-dark);
+      margin: 0;
+    }
+
+    .welcome-pill {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--amber-soft);
+      color: #8c5915;
+      border: 1px solid var(--amber);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .welcome-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .welcome-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .welcome-step {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .welcome-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--plum);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .welcome-num.n1 { background: var(--step-1); color: var(--plum-dark); }
+    .welcome-num.n2 { background: var(--step-2); }
+    .welcome-num.n3 { background: var(--amber); color: #fff; }
+
+    .welcome-step strong {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--plum-dark);
+      margin-bottom: 2px;
+    }
+
+    .welcome-step span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .welcome-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .welcome-hint {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .guide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .guide-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 11px;
+      background: #faf7fe;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .guide-item strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--plum-dark);
+      margin-bottom: 2px;
+    }
+
+    .guide-item span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
     }
   </style>
 </head>
@@ -1128,6 +1359,47 @@
     </div>
   </div>
 
+  <div id="guideModal" onclick="if(event.target===this) closeGuideModal()">
+    <div class="home-card">
+      <h3>How Small Wins Works</h3>
+      <p style="margin:0 0 6px;">A calm, low-stimulation focus tool built to remove decision paralysis—one tiny step at a time.</p>
+      <div class="guide-list">
+        <div class="guide-item">
+          <span class="welcome-num n1">1</span>
+          <div>
+            <strong>Pick or Brain Dump</strong>
+            <span>Tap a preloaded guided reset (like <em>Sunday Night Reset</em>), add your own task, or hit <strong>Pick One For Me</strong> when you can't decide.</span>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="welcome-num n2">2</span>
+          <div>
+            <strong>Focus One Phase at a Time</strong>
+            <span>Focus Mode hides everything else and shows just your current phase. Tap <strong>▶ Start</strong> at the top and stop guilt-free when the chime plays.</span>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="welcome-num n3">3</span>
+          <div>
+            <strong>Wins Bar &amp; Gentle Breaks</strong>
+            <span>Every ticked step lights up a block (3 lavender → 3 violet → 3 plum → 3 gold bonus). Every <strong>4 steps</strong> or <strong>25 focused mins</strong> unlocks a 5-min break idea.</span>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="welcome-num" style="background:#efe7fa;color:var(--plum);">★</span>
+          <div>
+            <strong>Low-Energy Mode &amp; Privacy</strong>
+            <span>Toggle <strong>Low-Energy Mode</strong> on brain-fog days for quick wins only. Everything saves privately on your device and works offline.</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="amber-btn" style="flex:1;" onclick="startFirstResetFromGuide()">Try Sunday Reset →</button>
+        <button type="button" class="primary" style="flex:1;" onclick="closeGuideModal()">Got it</button>
+      </div>
+    </div>
+  </div>
+
   <header>
     <div class="brand-wrap">
       <div class="brand">
@@ -1148,7 +1420,7 @@
       </div>
     </div>
 
-    <div class="header-right">
+    <div class="header-stats">
       <div class="wins-box">
         <span id="winsLabel">Today's Wins: 0 steps</span>
         <div class="win-squares" id="winSquares">
@@ -1161,14 +1433,34 @@
           <div class="win-sq s3"></div>
           <div class="win-sq s3"></div>
           <div class="win-sq s3"></div>
-          <div class="win-sq s1 bonus"></div>
-          <div class="win-sq s2 bonus"></div>
-          <div class="win-sq s3 bonus"></div>
+          <div class="win-sq s4 bonus"></div>
+          <div class="win-sq s4 bonus"></div>
+          <div class="win-sq s4 bonus"></div>
         </div>
       </div>
       <div class="license-badge" id="streakBadge" title="Consecutive days with at least 1 win">🔥 0 day streak</div>
-      <button type="button" class="sm" onclick="openAddToHome()" title="Add Small Wins to your home screen">+ Add to
-        Home</button>
+    </div>
+
+    <div class="header-corner-actions">
+      <button type="button" class="icon-btn" onclick="openGuideModal()" data-tip="How Small Wins works"
+        title="How Small Wins works" aria-label="How Small Wins works">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </button>
+      <button type="button" class="icon-btn" onclick="openAddToHome()" data-tip="Add to Home Screen"
+        title="Add to Home Screen" aria-label="Add to Home Screen">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="2" width="14" height="20" rx="2.5"></rect>
+          <line x1="12" y1="8.5" x2="12" y2="14.5"></line>
+          <line x1="9" y1="11.5" x2="15" y2="11.5"></line>
+          <line x1="11" y1="18" x2="13" y2="18"></line>
+        </svg>
+      </button>
     </div>
   </header>
 
@@ -1181,6 +1473,43 @@
   </div>
 
   <main>
+    <section class="welcome-guide" id="welcomeGuide" aria-label="Quick start guide">
+      <div class="welcome-head">
+        <h2 class="welcome-title"><span class="welcome-pill">Quick Start</span> New to Small Wins? Here's how it works</h2>
+        <button type="button" class="ghost sm" onclick="dismissWelcomeGuide()" aria-label="Hide quick start guide" title="Hide guide">✕</button>
+      </div>
+      <div class="welcome-steps">
+        <div class="welcome-step">
+          <span class="welcome-num n1">1</span>
+          <div>
+            <strong>Pick or brain dump</strong>
+            <span>Tap a preloaded reset below, add a task, or hit <em>Pick One For Me</em>.</span>
+          </div>
+        </div>
+        <div class="welcome-step">
+          <span class="welcome-num n2">2</span>
+          <div>
+            <strong>Focus one phase at a time</strong>
+            <span>Focus Mode clears the clutter—tap <strong>▶ Start</strong> at the top and tick tiny steps.</span>
+          </div>
+        </div>
+        <div class="welcome-step">
+          <span class="welcome-num n3">3</span>
+          <div>
+            <strong>Bank wins &amp; breaks</strong>
+            <span>Every <strong>4 ticked steps</strong> (or <strong>25 mins</strong>) unlocks a 5-min break idea.</span>
+          </div>
+        </div>
+      </div>
+      <div class="welcome-foot">
+        <span class="welcome-hint">You can reopen this guide anytime via the <strong>?</strong> icon in the top-right corner.</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="amber-btn sm" onclick="startFirstResetFromGuide()">Try Sunday Reset →</button>
+          <button type="button" class="sm" onclick="dismissWelcomeGuide()">Got it</button>
+        </div>
+      </div>
+    </section>
+
     <section class="panel panel-dump">
       <div class="panel-header">
         <div>
@@ -1373,6 +1702,36 @@
 
     function closeAddToHome() {
       document.getElementById('homeModal').style.display = 'none';
+    }
+
+    function openGuideModal() {
+      document.getElementById('guideModal').style.display = 'flex';
+    }
+
+    function closeGuideModal() {
+      document.getElementById('guideModal').style.display = 'none';
+      dismissWelcomeGuide();
+    }
+
+    function initWelcomeGuide() {
+      const seen = localStorage.getItem('sw_demo_guide_seen_v1') === 'true';
+      const hasWins = Object.keys(winsData || {}).length > 0;
+      const el = document.getElementById('welcomeGuide');
+      if (el && !seen && !hasWins) {
+        el.classList.add('show');
+      }
+    }
+
+    function dismissWelcomeGuide() {
+      localStorage.setItem('sw_demo_guide_seen_v1', 'true');
+      const el = document.getElementById('welcomeGuide');
+      if (el) el.classList.remove('show');
+    }
+
+    function startFirstResetFromGuide() {
+      dismissWelcomeGuide();
+      document.getElementById('guideModal').style.display = 'none';
+      loadSundayReset();
     }
 
     function syncStickyOffsets() {
@@ -2501,6 +2860,7 @@
     }
 
     syncStickyOffsets();
+    initWelcomeGuide();
     nextQuote();
     renderTasks();
     renderFocusCard();
