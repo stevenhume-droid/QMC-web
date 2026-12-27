@@ -355,8 +355,9 @@
   .presets button.active { background: var(--amber-soft); border-color: var(--amber); color: #8c5915; }
 
   footer { text-align: center; padding: 12px 16px 22px; }
-  .tip-pill { display: inline-block; background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 8px 18px; font-size: 0.8rem; color: var(--muted); }
-  .tip-pill strong { color: var(--plum); }
+  .tip-pill { display: inline-block; background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 8px 18px; font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+  .tip-pill strong { color: var(--plum); font-weight: 600; }
+  .tip-pill:hover { border-color: var(--step-1); background: #fcfaff; }
 
   /* Optional License Gate */
   #gate { position: fixed; inset: 0; background: var(--bg); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999; }
@@ -539,7 +540,7 @@
   </main>
 
   <footer>
-    <div class="tip-pill"><strong>Small Wins Tip:</strong> Good enough is enough. Stop when you've done enough—every tiny step counts.</div>
+    <button type="button" class="tip-pill" id="quotePill" onclick="nextQuote()" title="Tap for another quote"></button>
   </footer>
 
 <script>
@@ -629,6 +630,37 @@
 
   const CIRC = 2 * Math.PI * 52;
   const todayKey = new Date().toISOString().slice(0, 10);
+
+  // Shuffled deck of Small Wins quotes
+  const SMALL_WINS_QUOTES = [
+    { text: "Great things are done by a series of small things brought together.", author: "Vincent van Gogh" },
+    { text: "It does not matter how slowly you go as long as you do not stop.", author: "Confucius" },
+    { text: "Little by little, one travels far.", author: "J.R.R. Tolkien" },
+    { text: "We are what we repeatedly do. Excellence, then, is not an act, but a habit.", author: "Will Durant" },
+    { text: "A journey of a thousand miles begins with a single step.", author: "Lao Tzu" },
+    { text: "Well done is better than well said.", author: "Benjamin Franklin" },
+    { text: "Done is better than perfect.", author: "Sheryl Sandberg" },
+    { text: "How do you eat an elephant? One bite at a time.", author: "Desmond Tutu" }
+  ];
+
+  let quoteQueue = [];
+
+  function shuffleQuotes() {
+    quoteQueue = SMALL_WINS_QUOTES.map((_, i) => i);
+    for (let i = quoteQueue.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [quoteQueue[i], quoteQueue[j]] = [quoteQueue[j], quoteQueue[i]];
+    }
+  }
+
+  function nextQuote() {
+    if (!quoteQueue.length) shuffleQuotes();
+    const q = SMALL_WINS_QUOTES[quoteQueue.pop()];
+    const el = document.getElementById('quotePill');
+    if (el) {
+      el.innerHTML = `<strong>Small Wins:</strong> “${escapeHtml(q.text)}” — <em>${escapeHtml(q.author)}</em>`;
+    }
+  }
 
   // Guided Sunday Night Reset Routine (4 calm phases · suggested 15 min)
   const SUNDAY_RESET = {
@@ -1334,6 +1366,7 @@
     return escapeHtml(str).replace(/`/g, '&#96;');
   }
 
+  nextQuote();
   renderTasks();
   renderFocusCard();
   renderWins();
