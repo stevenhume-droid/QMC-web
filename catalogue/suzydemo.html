@@ -1314,13 +1314,14 @@
     }
 
     .welcome-num {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       background: var(--plum);
       color: #fff;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
+      line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1329,17 +1330,17 @@
     }
 
     .welcome-num.n1 { background: var(--step-1); color: var(--plum-dark); }
-    .welcome-num.n2 { background: var(--step-2); }
+    .welcome-num.n2 { background: var(--step-2); color: #fff; }
     .welcome-num.n3 { background: var(--amber); color: #fff; }
 
-    .welcome-step strong {
+    .welcome-step > div strong {
       display: block;
       font-size: 0.8rem;
       color: var(--plum-dark);
       margin-bottom: 2px;
     }
 
-    .welcome-step span {
+    .welcome-step > div span {
       display: block;
       font-size: 0.76rem;
       color: var(--muted);
@@ -1376,14 +1377,14 @@
       border-radius: 12px;
     }
 
-    .guide-item strong {
+    .guide-item > div strong {
       display: block;
       font-size: 0.82rem;
       color: var(--plum-dark);
       margin-bottom: 2px;
     }
 
-    .guide-item span {
+    .guide-item > div span {
       display: block;
       font-size: 0.78rem;
       color: var(--muted);
