@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Small Habits">
 <meta name="theme-color" content="#f7f3fe">
-<title>Small Habits v1.2 — calmtools studio</title>
+<title>Small Habits v1.3 — calmtools studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -66,7 +66,7 @@
   .app-pill { border-left: 1px solid var(--border); padding-left: 14px; display: flex; flex-direction: column; }
   .app-pill strong { font-size: 0.78rem; letter-spacing: 0.06em; color: var(--plum-dark); }
   .app-pill span { font-size: 0.72rem; color: var(--muted); }
-  .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
   /* Rewards Bar & Toast */
   .rhythm-box { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 500; color: var(--plum-dark); }
@@ -83,6 +83,7 @@
   .stat-pill {
     font-size: 0.76rem; font-weight: 600; color: var(--plum);
     background: var(--fresh-bg); padding: 6px 12px; border-radius: 999px;
+    cursor: help;
   }
   .stat-pill.ready {
     background: var(--amber-soft); color: #8c5915; border: 1px solid var(--amber);
@@ -205,6 +206,12 @@
   button.ghost { border-color: transparent; background: transparent; color: var(--muted); padding: 4px 8px; font-size: 0.78rem; }
   button.ghost:hover { color: var(--plum); background: var(--bg); }
   button.sm { padding: 6px 11px; font-size: 0.76rem; border-radius: 8px; }
+  button.home-btn {
+    background: var(--fresh-bg);
+    border-color: var(--step-1);
+    color: var(--plum);
+  }
+  button.home-btn:hover { background: #e5d8f7; }
 
   /* Habit Cards */
   .habit-list {
@@ -417,11 +424,11 @@
     </div>
     <div class="app-pill">
       <strong>SMALL HABITS</strong>
-      <span>v1.2 · Gentle Rhythms</span>
+      <span>v1.3 · Gentle Rhythms</span>
     </div>
   </div>
   <div class="header-right">
-    <div class="rhythm-box">
+    <div class="rhythm-box" title="Habits completed in the last 7 days">
       <span id="rhythmLabel">This week: 0</span>
       <div class="rhythm-squares" id="rhythmSquares">
         <div class="rhythm-sq s1"></div>
@@ -433,9 +440,9 @@
         <div class="rhythm-sq s3 bonus"></div>
       </div>
     </div>
-    <div class="stat-pill" id="freshCount">0 fresh</div>
-    <div class="stat-pill ready" id="readyCount">0 ready when you are</div>
-    <button type="button" class="sm" onclick="openAddToHome()" title="Add Small Habits to your home screen">+ Add to Home</button>
+    <div class="stat-pill" id="freshCount" title="Habits still well inside their repeat cycle (under 70% elapsed)">0 on track</div>
+    <div class="stat-pill ready" id="readyCount" title="Habits that have reached or passed their repeat cycle—ready whenever you are">0 due for a reset</div>
+    <button type="button" class="home-btn sm" onclick="openAddToHome()" title="Add Small Habits to your home screen">+ Add to Home</button>
   </div>
 </header>
 
@@ -681,9 +688,9 @@
     const cycle = CADENCE_DAYS[habit.cadence] || 7;
     const elapsed = daysSince(habit.lastDone);
     const ratio = elapsed / cycle;
-    if (ratio >= 1) return { key: 'ready', label: 'Ready when you are', pct: 100, elapsed, cycle };
+    if (ratio >= 1) return { key: 'ready', label: 'Due for a reset', pct: 100, elapsed, cycle };
     if (ratio >= 0.7) return { key: 'soon', label: 'Coming up', pct: Math.round(ratio * 100), elapsed, cycle };
-    return { key: 'fresh', label: 'Fresh', pct: Math.max(8, Math.round(ratio * 100)), elapsed, cycle };
+    return { key: 'fresh', label: 'On track', pct: Math.max(8, Math.round(ratio * 100)), elapsed, cycle };
   }
 
   function setTab(cat, btn) {
@@ -808,13 +815,13 @@
     renderRewards();
     const freshTotal = habits.filter(h => getStatus(h).key === 'fresh').length;
     const readyTotal = habits.filter(h => getStatus(h).key === 'ready').length;
-    document.getElementById('freshCount').textContent = `${freshTotal} fresh`;
-    document.getElementById('readyCount').textContent = `${readyTotal} ready when you are`;
+    document.getElementById('freshCount').textContent = `${freshTotal} on track`;
+    document.getElementById('readyCount').textContent = `${readyTotal} due for a reset`;
 
     const listEl = document.getElementById('habitList');
     let shown = activeTab === 'all' ? habits : habits.filter(h => h.cadence === activeTab);
 
-    // Gently float "ready" habits to the top inside each view
+    // Gently float "due for a reset" habits to the top inside each view
     shown = [...shown].sort((a, b) => {
       const sa = getStatus(a), sb = getStatus(b);
       return (sb.elapsed / sb.cycle) - (sa.elapsed / sa.cycle);
