@@ -1239,9 +1239,10 @@
         <div class="guide-item">
           <span class="welcome-num n3">3</span>
           <div>
-            <strong>Weekly Progress &amp; Pick One Due</strong>
-            <span>Every logged habit fills a square in your 7-day bar (up to the gold bonus block). Feeling stuck? Tap
-              <strong>Pick One Due For Me</strong> to focus on just one.</span>
+            <strong>Weekly Progress &amp; 5-Step Rewards</strong>
+            <span>Every logged habit fills a square in your 7-day bar (up to the gold bonus block), and every
+              <strong>5 completed steps</strong> unlocks a gentle reward idea. Feeling stuck? Tap <strong>Pick One Due
+                For Me</strong>.</span>
           </div>
         </div>
         <div class="guide-item">
@@ -1363,9 +1364,9 @@
         <div class="welcome-step">
           <span class="welcome-num n3">3</span>
           <div>
-            <strong>Skip decision fatigue</strong>
-            <span>Hit <strong>Pick One Due For Me</strong> when several items are ready, or tap <strong>✎</strong> to
-              tailor any habit.</span>
+            <strong>Skip fatigue &amp; earn rewards</strong>
+            <span>Every <strong>5 completed steps</strong> unlocks a gentle reward idea—or hit <strong>Pick One Due For
+                Me</strong> when several items are ready.</span>
           </div>
         </div>
       </div>
@@ -1566,6 +1567,8 @@
 
     const STORAGE_KEY = 'sh_habits_v1';
     const LOG_KEY = 'sh_history_v1';
+    const STEPS_KEY = 'sh_steps_v1';
+    const STEPS_PER_REWARD = 5;
     const CADENCE_DAYS = {
       weekly: 7,
       fortnightly: 14,
@@ -1716,6 +1719,8 @@
 
     let habits = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || structuredClone(DEFAULT_HABITS);
     let historyLog = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
+    let rewardSteps = parseInt(localStorage.getItem(STEPS_KEY) || '0', 10) || 0;
+    let rewardDeck = [];
     let activeTab = 'all';
     let openSteps = {};
     let editingId = null;
@@ -1727,6 +1732,14 @@
     function save() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(habits));
       localStorage.setItem(LOG_KEY, JSON.stringify(historyLog));
+      localStorage.setItem(STEPS_KEY, String(rewardSteps));
+    }
+
+    function getNextHabitReward() {
+      if (!rewardDeck.length) {
+        rewardDeck = [...HABIT_REWARDS].sort(() => Math.random() - 0.5);
+      }
+      return rewardDeck.pop();
     }
 
     function flashButtonLabel(btn, tempText, fallbackText) {
@@ -1769,11 +1782,17 @@
       hideRewardToast();
     }
 
-    function showRewardToast(title, undoFn) {
-      const tip = HABIT_REWARDS[Math.floor(Math.random() * HABIT_REWARDS.length)];
+    function showRewardToast(title, undoFn, unlockedReward = false) {
       const total = historyLog.length;
       const ms = getMilestoneLabel(total);
-      showToast(`✓ ${title} logged! ${ms ? `(${total} total · ${ms}) — ` : ''}${tip}`, undoFn, 7500);
+      const msPart = ms ? ` (${total} total · ${ms})` : '';
+      if (unlockedReward) {
+        const tip = getNextHabitReward();
+        showToast(`🎉 ${STEPS_PER_REWARD} steps done! ${title ? `✓ ${title} logged${msPart} — ` : ''}Reward idea: ${tip}`, undoFn, 8000);
+      } else {
+        const rem = STEPS_PER_REWARD - (rewardSteps % STEPS_PER_REWARD);
+        showToast(`✓ ${title} logged!${msPart} · ${rem} more ${rem === 1 ? 'step' : 'steps'} to your next reward.`, undoFn, 6000);
+      }
     }
 
     function hideRewardToast() {
@@ -1932,6 +1951,8 @@
       if (!h) return;
       const prevLastDone = h.lastDone;
       const prevSteps = structuredClone(h.steps || []);
+      const prevRewardSteps = rewardSteps;
+      const hadTickedSteps = Array.isArray(h.steps) && h.steps.some(s => s.done);
       const wasOpen = Boolean(openSteps[id]);
 
       h.lastDone = todayISO();
@@ -1944,6 +1965,12 @@
       const logEntry = { id: h.id, title: h.title, date: todayISO(), ts: Date.now() };
       historyLog.push(logEntry);
 
+      let unlockedReward = false;
+      if (!hadTickedSteps) {
+        rewardSteps++;
+        unlockedReward = rewardSteps % STEPS_PER_REWARD === 0;
+      }
+
       showRewardToast(h.title, () => {
         const target = habits.find(x => x.id === id);
         if (target) {
@@ -1951,11 +1978,12 @@
           target.steps = prevSteps;
           if (wasOpen) openSteps[id] = true;
         }
+        rewardSteps = prevRewardSteps;
         const idx = historyLog.lastIndexOf(logEntry);
         if (idx !== -1) historyLog.splice(idx, 1);
         save();
         render();
-      });
+      }, unlockedReward);
       chime();
       save();
       render();
@@ -1965,7 +1993,14 @@
       unlockAudio();
       const h = habits.find(x => x.id === habitId);
       if (!h || !h.steps[stepIdx]) return;
-      h.steps[stepIdx].done = !h.steps[stepIdx].done;
+      const wasDone = h.steps[stepIdx].done;
+      h.steps[stepIdx].done = !wasDone;
+      if (!wasDone) {
+        rewardSteps++;
+        if (rewardSteps % STEPS_PER_REWARD === 0) {
+          showRewardToast('', null, true);
+        }
+      }
       chime();
       save();
       render();
@@ -2074,6 +2109,7 @@
       if (!confirm('Reset all Small Habits data back to defaults?')) return;
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(LOG_KEY);
+      localStorage.removeItem(STEPS_KEY);
       localStorage.removeItem('sh_guide_seen_v1');
       location.reload();
     }
