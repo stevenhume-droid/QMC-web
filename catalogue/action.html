@@ -87,6 +87,23 @@
   }
   @media (max-width: 820px) { main { grid-template-columns: 1fr; } }
 
+  /* Focus Mode */
+  body.focus-mode main {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+  }
+  body.focus-mode .panel-dump {
+    display: none;
+  }
+  .focus-mode-bar {
+    display: none;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+  body.focus-mode .focus-mode-bar {
+    display: flex;
+  }
+
   .panel {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -185,8 +202,6 @@
     background: linear-gradient(135deg, var(--plum) 0%, var(--step-2) 55%, var(--amber) 100%);
     box-shadow: 0 4px 14px rgba(95, 44, 118, 0.22);
   }
-
-  .export-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 
   /* Focus Card + Timer */
   .focus-card {
@@ -304,7 +319,7 @@
   </header>
 
   <main>
-    <section class="panel">
+    <section class="panel panel-dump">
       <div class="panel-header">
         <div>
           <h2>1. Brain Dump &amp; Triage</h2>
@@ -347,14 +362,13 @@
       </div>
 
       <button class="cta-pick" onclick="pickTask()">Pick One For Me</button>
-
-      <div class="export-row">
-        <button type="button" class="sm" style="flex:1;" onclick="copyTasksText()" id="copyExportBtn">Copy for Google / MS To Do</button>
-        <button type="button" class="sm" style="flex:1;" onclick="exportICS()">Export .ics (Calendar)</button>
-      </div>
     </section>
 
     <section class="panel">
+      <div class="focus-mode-bar">
+        <button type="button" class="sm" onclick="exitFocusMode()">← Back to Task List</button>
+      </div>
+
       <div class="focus-card">
         <div class="focus-label">Focusing On Right Now</div>
         <h3 class="focus-task" id="pickedTitle">Tap "Pick One For Me"</h3>
@@ -470,6 +484,15 @@
 
   function closeAddToHome() {
     document.getElementById('homeModal').style.display = 'none';
+  }
+
+  function enterFocusMode() {
+    document.body.classList.add('focus-mode');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function exitFocusMode() {
+    document.body.classList.remove('focus-mode');
   }
 
   const CIRC = 2 * Math.PI * 52;
@@ -859,6 +882,7 @@
     applySuggestedTime(task.energy);
     renderFocusCard();
     renderTasks();
+    enterFocusMode();
   }
 
   function pickTask(excludeCurrent = false) {
@@ -871,6 +895,7 @@
     applySuggestedTime(chosen.energy);
     renderFocusCard();
     renderTasks();
+    enterFocusMode();
   }
 
   function completePicked() {
@@ -879,6 +904,7 @@
     removeTask(pickedId);
     resetTimer();
     renderWins();
+    exitFocusMode();
     chime();
   }
 
@@ -951,61 +977,6 @@
     document.getElementById('timeDisplay').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     const frac = totalSec ? remainSec / totalSec : 0;
     document.getElementById('progressRing').style.strokeDashoffset = CIRC * (1 - frac);
-  }
-
-  function copyTasksText() {
-    if (!tasks.length) return;
-    const lines = tasks.map(t => {
-      const head = `${t.text} [${t.energy === 'low' ? 'Low Energy' : 'Normal'}]`;
-      const subs = (t.minis || []).map(m => `  - [${m.done ? 'x' : ' '}] ${m.text}`);
-      return [head, ...subs].join('\n');
-    }).join('\n\n');
-
-    navigator.clipboard.writeText(lines).then(() => {
-      const btn = document.getElementById('copyExportBtn');
-      const old = btn.textContent;
-      btn.textContent = 'Copied! Paste into Tasks ✓';
-      setTimeout(() => { btn.textContent = old; }, 2200);
-    });
-  }
-
-  function exportICS() {
-    if (!tasks.length) return;
-    const now = new Date();
-    const pad = n => String(n).padStart(2, '0');
-    const stamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}00Z`;
-    const dateOnly = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
-
-    const events = tasks.map((t, i) => {
-      const desc = (t.minis || [])
-        .map(m => `${m.done ? '[x]' : '[ ]'} ${m.text}`)
-        .join('\\n');
-      const safeTitle = t.text.replace(/[,;]/g, ' ');
-      return [
-        'BEGIN:VEVENT',
-        `UID:calmtools-${t.id}-${i}@local`,
-        `DTSTAMP:${stamp}`,
-        `DTSTART;VALUE=DATE:${dateOnly}`,
-        `SUMMARY:${safeTitle}`,
-        desc ? `DESCRIPTION:${desc}` : '',
-        'END:VEVENT'
-      ].filter(Boolean).join('\r\n');
-    });
-
-    const ics = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//calmtools studio//Task Roulette//EN',
-      ...events,
-      'END:VCALENDAR'
-    ].join('\r\n');
-
-    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'calmtools-tasks.ics';
-    a.click();
-    URL.revokeObjectURL(a.href);
   }
 
   function chime() {
