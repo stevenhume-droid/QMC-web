@@ -81,28 +81,38 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       text-decoration: none;
       color: var(--plum);
+    }
+
+    .brand-logo-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(61, 29, 82, 0.1);
+      flex-shrink: 0;
+      display: block;
     }
 
     .brand-text {
       display: flex;
       flex-direction: column;
-      line-height: 1;
+      line-height: 1.05;
     }
 
     .brand-name {
-      font-weight: 500;
-      font-size: 1.15rem;
+      font-weight: 600;
+      font-size: 1.2rem;
       letter-spacing: -0.02em;
       color: var(--plum);
     }
 
     .brand-sub {
-      font-weight: 400;
-      font-size: 0.58rem;
-      letter-spacing: 0.36em;
+      font-weight: 500;
+      font-size: 0.6rem;
+      letter-spacing: 0.24em;
       color: var(--studio-lav);
       text-transform: uppercase;
       margin-top: 3px;
@@ -1487,7 +1497,7 @@
           alt="Small Wins icon" class="app-icon-preview">
         <div>
           <h3>How Small Wins Works</h3>
-          <div class="modal-brand-sub">calmtools studio</div>
+          <div class="modal-brand-sub">Small Wins · Focus Tool</div>
         </div>
       </div>
       <p style="margin:0 0 6px;">A calm, low-stimulation focus tool built to remove decision paralysis—one tiny step at a time.</p>
@@ -1535,20 +1545,12 @@
   <header>
     <div class="brand-wrap">
       <div class="brand">
-        <svg width="38" height="32" viewBox="0 0 38 32" fill="none" aria-hidden="true">
-          <rect x="0" y="19" width="8" height="8" rx="2.2" fill="#bda0d5" />
-          <rect x="10" y="13" width="10" height="10" rx="2.6" fill="#8e5fbd" />
-          <rect x="22" y="6" width="12" height="12" rx="3" fill="#5f2c76" />
-          <rect x="30" y="0" width="6" height="6" rx="1.8" fill="#e4a451" />
-        </svg>
+        <img src="small-wins-design-pack/small-wins-design-pack/small-wins-apple-touch-icon-180-ios.png"
+          alt="Small Wins logo" class="brand-logo-img">
         <div class="brand-text">
-          <span class="brand-name">calmtools</span>
-          <span class="brand-sub">studio</span>
+          <span class="brand-name">Small Wins</span>
+          <span class="brand-sub">Focus Tool · v2.4</span>
         </div>
-      </div>
-      <div class="app-pill">
-        <strong>SMALL WINS</strong>
-        <span>v2.4 · Focus Tool</span>
       </div>
     </div>
 
