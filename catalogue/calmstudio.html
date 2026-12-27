@@ -845,78 +845,103 @@
     }
   ];
 
-  // Curated starter list of typical ADHD tasks broken into low-friction micro-steps
+  // Curated starter list formatted as phased checklists matching the reset pills
   const EXAMPLE_TASKS = [
     {
       text: "Empty the dishwasher",
       energy: "low",
+      suggestedMins: 5,
+      badge: "2-Phase Task · 5m",
+      completeNote: "Dishwasher emptied. Nice quick win. ★",
       minis: [
-        { text: "Clear just the top rack", done: false },
-        { text: "Put away mugs and glasses", done: false },
-        { text: "Unload cutlery basket", done: false }
+        { text: "Clear just the top rack", done: false, phase: "1", phaseTitle: "Start Here", cue: "Easy stuff first." },
+        { text: "Put away mugs and glasses", done: false, phase: "1", phaseTitle: "Start Here", cue: "Easy stuff first." },
+        { text: "Unload the bottom rack", done: false, phase: "2", phaseTitle: "Finish", cue: "Close the loop." },
+        { text: "Unload cutlery basket", done: false, phase: "2", phaseTitle: "Finish", cue: "Close the loop." }
       ]
     },
     {
       text: "Load the dishwasher",
       energy: "low",
+      suggestedMins: 5,
+      badge: "2-Phase Task · 5m",
+      completeNote: "Kitchen reset started. Machine is running. ★",
       minis: [
-        { text: "Gather stray mugs & glasses to the sink", done: false },
-        { text: "Scrape plates & load bottom rack", done: false },
-        { text: "Add tablet & press start", done: false }
+        { text: "Gather stray mugs & glasses to the sink", done: false, phase: "1", phaseTitle: "Gather", cue: "Bring them to one spot." },
+        { text: "Scrape plates & load bottom rack", done: false, phase: "2", phaseTitle: "Load & Start", cue: "Good enough is fine." },
+        { text: "Add tablet & press start", done: false, phase: "2", phaseTitle: "Load & Start", cue: "Good enough is fine." }
       ]
     },
     {
       text: "Do the food shop",
       energy: "med",
+      suggestedMins: 25,
+      badge: "3-Phase Task · 25m",
+      completeNote: "Food sorted. Dinner panic avoided. ★",
       minis: [
-        { text: "Prepare shopping list (check fridge & basics)", done: false },
-        { text: "Grab reusable bags & list", done: false },
-        { text: "Do the shop / place online order", done: false },
-        { text: "Put cold stuff away first", done: false }
+        { text: "Check fridge & basics (milk, bread, safe foods)", done: false, phase: "1", phaseTitle: "Prep", cue: "Make the list before you go." },
+        { text: "Grab reusable bags & list", done: false, phase: "1", phaseTitle: "Prep", cue: "Make the list before you go." },
+        { text: "Do the shop / place online order", done: false, phase: "2", phaseTitle: "Shop", cue: "Stick to the list." },
+        { text: "Put cold stuff away first", done: false, phase: "3", phaseTitle: "Unpack", cue: "Stop after the fridge if tired." }
       ]
     },
     {
       text: "Tackle the 'doom pile' on the chair",
       energy: "low",
+      suggestedMins: 10,
+      badge: "3-Phase Reset · 10m",
+      completeNote: "Chair reclaimed. That counts. ★",
       minis: [
-        { text: "Move dirty clothes into the hamper", done: false },
-        { text: "Put obvious rubbish in the bin", done: false },
-        { text: "Fold or hang just 3 items", done: false }
+        { text: "Put obvious rubbish in the bin", done: false, phase: "1", phaseTitle: "Clear", cue: "Rubbish only." },
+        { text: "Move dirty clothes into the hamper", done: false, phase: "2", phaseTitle: "Sort", cue: "One category at a time." },
+        { text: "Fold or hang just 3 clean items", done: false, phase: "3", phaseTitle: "Put Back", cue: "3 items is enough." }
       ]
     },
     {
       text: "Reply to overdue messages",
       energy: "low",
+      suggestedMins: 5,
+      badge: "2-Phase Task · 5m",
+      completeNote: "Message sent. Off your mind. ★",
       minis: [
-        { text: "Open the app and pick the easiest one", done: false },
-        { text: "Send a 1-sentence reply", done: false }
+        { text: "Open the app and pick the single easiest one", done: false, phase: "1", phaseTitle: "Start Here", cue: "Ignore the rest for now." },
+        { text: "Send a 1-sentence reply (doesn't need to be perfect)", done: false, phase: "2", phaseTitle: "Action", cue: "Short and sent beats perfect." }
       ]
     },
     {
       text: "Reset the kitchen worktop",
       energy: "med",
+      suggestedMins: 10,
+      badge: "3-Phase Reset · 10m",
+      completeNote: "Clear surface, clearer head. ★",
       minis: [
-        { text: "Throw out wrappers and rubbish only", done: false },
-        { text: "Move all dishes next to the sink", done: false },
-        { text: "Quick wipe of the kettle spot", done: false }
+        { text: "Throw out wrappers and rubbish only", done: false, phase: "1", phaseTitle: "Clear", cue: "Bin the easy stuff." },
+        { text: "Move all dishes next to the sink", done: false, phase: "2", phaseTitle: "Group", cue: "Don't wash them yet." },
+        { text: "Quick wipe of the kettle spot", done: false, phase: "3", phaseTitle: "Clean", cue: "Just one clear patch." }
       ]
     },
     {
       text: "Sort the admin / emails backlog",
       energy: "med",
+      suggestedMins: 15,
+      badge: "3-Phase Task · 15m",
+      completeNote: "Admin triaged. Close the tab. ★",
       minis: [
-        { text: "Set 5 mins & archive spam only", done: false },
-        { text: "Flag the 1 email that actually matters", done: false },
-        { text: "Draft a rough reply (don't send yet)", done: false }
+        { text: "Set 5 mins & archive spam/newsletters only", done: false, phase: "1", phaseTitle: "Clear", cue: "Clear the noise first." },
+        { text: "Flag the 1 email that actually matters", done: false, phase: "2", phaseTitle: "Triage", cue: "Find just one." },
+        { text: "Draft a rough reply (don't even hit send yet)", done: false, phase: "3", phaseTitle: "Action", cue: "Low-pressure draft." }
       ]
     },
     {
       text: "Start a laundry load",
       energy: "low",
+      suggestedMins: 5,
+      badge: "2-Phase Task · 5m",
+      completeNote: "Washer is on. Big win. ★",
       minis: [
-        { text: "Gather darks into one basket", done: false },
-        { text: "Put clothes in & add detergent", done: false },
-        { text: "Press start", done: false }
+        { text: "Gather darks into one basket", done: false, phase: "1", phaseTitle: "Gather", cue: "One quick sweep." },
+        { text: "Put clothes in & add detergent", done: false, phase: "2", phaseTitle: "Start", cue: "Just get it running." },
+        { text: "Press start", done: false, phase: "2", phaseTitle: "Start", cue: "Just get it running." }
       ]
     }
   ];
@@ -1038,6 +1063,9 @@
           id: now + i,
           text: ex.text,
           energy: ex.energy,
+          suggestedMins: ex.suggestedMins,
+          badge: ex.badge,
+          completeNote: ex.completeNote,
           minis: ex.minis.map(m => ({ ...m, done: false }))
         });
         added++;
