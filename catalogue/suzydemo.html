@@ -1087,6 +1087,28 @@
     footer {
       text-align: center;
       padding: 12px 16px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reset-link {
+      background: transparent;
+      border: none;
+      padding: 2px 6px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      opacity: 0.8;
+    }
+
+    .reset-link:hover {
+      color: var(--danger);
+      opacity: 1;
     }
 
     .tip-pill {
@@ -1334,6 +1356,18 @@
       color: var(--muted);
       line-height: 1.4;
     }
+
+    .guide-danger-row {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 
@@ -1396,6 +1430,10 @@
       <div style="display:flex;gap:8px;">
         <button type="button" class="amber-btn" style="flex:1;" onclick="startFirstResetFromGuide()">Try Sunday Reset →</button>
         <button type="button" class="primary" style="flex:1;" onclick="closeGuideModal()">Got it</button>
+      </div>
+      <div class="guide-danger-row">
+        <span>Want a fresh start?</span>
+        <button type="button" class="ghost sm" style="color:var(--danger);" onclick="resetAppData()">Reset Data</button>
       </div>
     </div>
   </div>
@@ -1626,6 +1664,7 @@
 
   <footer>
     <button type="button" class="tip-pill" id="quotePill" onclick="nextQuote()" title="Tap for another quote"></button>
+    <button type="button" class="reset-link" onclick="resetAppData()">Reset Data</button>
   </footer>
 
   <script>
@@ -1732,6 +1771,15 @@
       dismissWelcomeGuide();
       document.getElementById('guideModal').style.display = 'none';
       loadSundayReset();
+    }
+
+    function resetAppData() {
+      if (!confirm('Reset all Small Wins tasks, wins, and streak data back to defaults?')) return;
+      localStorage.removeItem('sw_demo_tasks_v1');
+      localStorage.removeItem('sw_demo_wins_v1');
+      localStorage.removeItem('sw_demo_focus_mins_v1');
+      localStorage.removeItem('sw_demo_guide_seen_v1');
+      location.reload();
     }
 
     function syncStickyOffsets() {
