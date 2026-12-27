@@ -130,7 +130,7 @@
     color: var(--plum);
   }
 
-  /* Add Habit Accordion */
+  /* Add Habit Panel */
   .add-panel {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -366,7 +366,7 @@
   <section class="summary-card">
     <div>
       <h1>No red overdue alerts. Just gentle drift.</h1>
-      <p>Tap <strong>Done Today ✓</strong> whenever you complete a habit—the cycle quietly resets from today.</p>
+      <p>Tap <strong>Mark Done</strong> whenever you complete a habit—the cycle quietly resets from today.</p>
     </div>
     <button type="button" class="sm" onclick="loadSampleHabits()">Load Housework Defaults</button>
   </section>
@@ -659,7 +659,10 @@
               </div>
             </div>
             <div class="habit-actions">
-              <button type="button" class="${st.key === 'ready' ? 'amber-btn' : 'primary'} sm" onclick="markDoneToday('${h.id}')">Done Today ✓</button>
+              ${st.elapsed === 0
+                ? `<span class="status-badge fresh" style="padding:7px 12px;">✓ Done today</span>`
+                : `<button type="button" class="${st.key === 'ready' ? 'amber-btn' : 'primary'} sm" onclick="markDoneToday('${h.id}')">Mark Done</button>`
+              }
               <button type="button" class="ghost sm" onclick="deleteHabit('${h.id}')" title="Delete habit">✕</button>
             </div>
           </div>
