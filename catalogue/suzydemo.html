@@ -5,10 +5,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Small Wins">
   <meta name="theme-color" content="#f7f3fe">
   <title>Small Wins v2.4 — calmtools studio</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="small-wins-design-pack/small-wins-design-pack/small-wins-apple-touch-icon-180-ios.png">
+  <link rel="icon" type="image/x-icon" href="small-wins-design-pack/small-wins-design-pack/small-wins-favicon.ico">
+  <link rel="icon" type="image/png" sizes="192x192" href="small-wins-design-pack/small-wins-design-pack/small-wins-app-icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="small-wins-design-pack/small-wins-design-pack/small-wins-app-icon-512.png">
+  <meta property="og:title" content="Small Wins — calmtools studio">
+  <meta property="og:description" content="A calm, low-stimulation focus tool built around progressive disclosure and gentle rewards.">
+  <meta property="og:image" content="small-wins-design-pack/small-wins-design-pack/small-wins-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,7 +30,7 @@
       --plum-dark: #3d1d52;
       --amber: #e4a451;
       --amber-soft: #fdf4e7;
-      --studio-lav: #b49bd0;
+      --studio-lav: #7a4aa8;
       --border: #e5ddf0;
       --text: #2a1838;
       --muted: #6e5c82;
@@ -1402,6 +1410,42 @@
       font-size: 0.75rem;
       color: var(--muted);
     }
+
+    .modal-brand-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .modal-brand-head h3 {
+      margin: 0;
+    }
+
+    .modal-brand-sub {
+      font-size: 0.74rem;
+      color: var(--studio-lav);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .app-icon-preview {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(61, 29, 82, 0.12);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .app-icon-preview.lg {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+    }
   </style>
 </head>
 
@@ -1409,6 +1453,8 @@
 
   <div id="gate">
     <div class="gate-card">
+      <img src="small-wins-design-pack/small-wins-design-pack/small-wins-apple-touch-icon-180-ios.png"
+        alt="Small Wins app icon" class="app-icon-preview lg" style="margin:0 auto 12px;">
       <h2 style="margin:0 0 6px;color:var(--plum-dark);">Unlock Small Wins</h2>
       <p style="font-size:0.85rem;color:var(--muted);margin:0 0 16px;">Enter the license key from your calmtools studio
         receipt email.</p>
@@ -1420,8 +1466,15 @@
 
   <div id="homeModal" onclick="if(event.target===this) closeAddToHome()">
     <div class="home-card">
-      <h3>Add to Home Screen</h3>
-      <p id="homeIntro">Keep Small Wins one tap away—no app store needed.</p>
+      <div class="modal-brand-head">
+        <img src="small-wins-design-pack/small-wins-design-pack/small-wins-apple-touch-icon-180-ios.png"
+          alt="Small Wins home screen icon" class="app-icon-preview lg">
+        <div>
+          <h3>Add to Home Screen</h3>
+          <div class="modal-brand-sub">Small Wins · Focus Tool</div>
+        </div>
+      </div>
+      <p id="homeIntro" style="margin:0 0 6px;">Keep Small Wins one tap away—no app store needed.</p>
       <div id="homeSteps"></div>
       <button type="button" class="primary" style="width:100%;" onclick="closeAddToHome()">Got it</button>
     </div>
@@ -1429,7 +1482,14 @@
 
   <div id="guideModal" onclick="if(event.target===this) closeGuideModal()">
     <div class="home-card">
-      <h3>How Small Wins Works</h3>
+      <div class="modal-brand-head">
+        <img src="small-wins-design-pack/small-wins-design-pack/small-wins-apple-touch-icon-180-ios.png"
+          alt="Small Wins icon" class="app-icon-preview">
+        <div>
+          <h3>How Small Wins Works</h3>
+          <div class="modal-brand-sub">calmtools studio</div>
+        </div>
+      </div>
       <p style="margin:0 0 6px;">A calm, low-stimulation focus tool built to remove decision paralysis—one tiny step at a time.</p>
       <div class="guide-list">
         <div class="guide-item">
