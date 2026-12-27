@@ -1172,14 +1172,14 @@
           <span class="welcome-num n2">2</span>
           <div>
             <strong>Tiny Steps &amp; Inline Editing</strong>
-            <span>Open a habit's mini-steps to chip away gently, or tap <strong>✎</strong> to adjust its cadence
-              (Weekly to Yearly / Custom days) or last-done date.</span>
+            <span>Open a habit's mini-steps to chip away gently, or tap <strong>✎</strong> to adjust its repeat
+              schedule (Weekly to Yearly / Custom days) or last-done date.</span>
           </div>
         </div>
         <div class="guide-item">
           <span class="welcome-num n3">3</span>
           <div>
-            <strong>Weekly Rhythm &amp; Pick One Due</strong>
+            <strong>Weekly Progress &amp; Pick One Due</strong>
             <span>Every logged habit fills a square in your 7-day bar (up to the gold bonus block). Feeling stuck? Tap
               <strong>Pick One Due For Me</strong> to focus on just one.</span>
           </div>
@@ -1219,7 +1219,7 @@
       </div>
       <div class="app-pill">
         <strong>SMALL HABITS</strong>
-        <span>v1.4 · Gentle Rhythms</span>
+        <span>v1.4 · Recurring Habits</span>
       </div>
     </div>
 
@@ -1330,8 +1330,8 @@
     </section>
 
     <div class="controls-row">
-      <div class="tabs" role="tablist" aria-label="Habit cadence filter">
-        <button type="button" class="tab-btn active" data-cat="all" onclick="setTab('all', this)">All Rhythms</button>
+      <div class="tabs" role="tablist" aria-label="Habit schedule filter">
+        <button type="button" class="tab-btn active" data-cat="all" onclick="setTab('all', this)">All Habits</button>
         <button type="button" class="tab-btn" data-cat="due" onclick="setTab('due', this)">Due Now</button>
         <button type="button" class="tab-btn" data-cat="weekly" onclick="setTab('weekly', this)">Weekly</button>
         <button type="button" class="tab-btn" data-cat="fortnightly"
@@ -1634,7 +1634,7 @@
     const SMALL_HABITS_QUOTES = [
       { label: "Gentle Rule", text: "Missed a week? It doesn't matter. Doing it today counts just the same." },
       { label: "Gentle Rule", text: "A 50% reset done today beats a 100% deep clean put off for a month." },
-      { label: "Small Habits", text: "Rhythms bend; they don't break. Pick up wherever you are." },
+      { label: "Small Habits", text: "Habits bend; they don't break. Pick up wherever you are." },
       { label: "Small Habits", text: "Future-you only needs one small reset at a time." },
       { label: "Gentle Rule", text: "Done on day 11 of a 7-day cycle is still done. ★" },
       { label: "Small Habits", text: "Quiet maintenance keeps life lighter without needing a big weekend blitz." }
@@ -1682,7 +1682,7 @@
       if (total >= 50) return 'Quiet consistency ★';
       if (total >= 30) return 'Home in sync';
       if (total >= 15) return 'Steady hand';
-      if (total >= 5) return 'Finding the rhythm';
+      if (total >= 5) return 'Building the habit';
       return '';
     }
 
@@ -2090,8 +2090,8 @@
 
       if (!shown.length) {
         listEl.innerHTML = activeTab === 'due'
-          ? `<div class="empty-state"><span>★ Nothing due for a reset right now. Enjoy the breathing room!</span><button type="button" class="sm" onclick="setTab('all')">View All Rhythms</button></div>`
-          : `<div class="empty-state"><span>No habits in this rhythm yet. Add one above or load the housework defaults.</span><button type="button" class="sm" onclick="toggleAddDrawer(true)">+ Add Habit</button></div>`;
+          ? `<div class="empty-state"><span>★ Nothing due for a reset right now. Enjoy the breathing room!</span><button type="button" class="sm" onclick="setTab('all')">View All Habits</button></div>`
+          : `<div class="empty-state"><span>No habits in this schedule yet. Add one above or load the housework defaults.</span><button type="button" class="sm" onclick="toggleAddDrawer(true)">+ Add Habit</button></div>`;
         return;
       }
 
@@ -2182,7 +2182,7 @@
                   ? `<span class="status-badge fresh" style="padding:7px 12px;">✓ Done today</span>`
                   : `<button type="button" class="${st.key === 'ready' ? 'amber-btn' : 'primary'} sm" onclick="markDoneToday('${escapeAttr(h.id)}')">Mark Done</button>`
                 }
-                <button type="button" class="ghost sm" onclick="startEdit('${escapeAttr(h.id)}')" title="Edit habit, cadence, date or steps" aria-label="Edit habit">✎</button>
+                <button type="button" class="ghost sm" onclick="startEdit('${escapeAttr(h.id)}')" title="Edit habit, schedule, date or steps" aria-label="Edit habit">✎</button>
                 <button type="button" class="ghost sm" onclick="deleteHabit('${escapeAttr(h.id)}')" title="Delete habit" aria-label="Delete habit">✕</button>
               </div>
             </div>
