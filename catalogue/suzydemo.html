@@ -234,6 +234,21 @@
   .focus-minis {
     display: flex; flex-direction: column; gap: 6px; margin: 10px 0 14px; text-align: left;
   }
+  .phase-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 2px;
+  }
+  .phase-toggle-all {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--step-2);
+    background: transparent;
+    border: none;
+    padding: 2px 4px;
+    cursor: pointer;
+    text-decoration: underline;
+  }
   .focus-mini-item {
     display: flex; align-items: center; gap: 8px; padding: 7px 10px;
     background: rgba(255,255,255,0.85); border: 1px solid var(--border); border-radius: 9px;
@@ -250,11 +265,52 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
+    transition: opacity 0.2s ease, background 0.2s ease;
+  }
+  .phase-group.collapsed {
+    opacity: 0.78;
+    background: rgba(255,255,255,0.5);
+  }
+  .phase-group.phase-done {
+    border-color: var(--amber);
+    background: var(--amber-soft);
+    opacity: 0.9;
   }
   .phase-header {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .phase-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .phase-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .phase-chevron {
+    font-size: 0.72rem;
+    color: var(--plum);
+  }
+  .phase-items {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .phase-group.collapsed .phase-items {
+    display: none;
   }
   .phase-num {
     width: 24px;
@@ -759,6 +815,10 @@
   let focusMinsData = JSON.parse(localStorage.getItem('sw_demo_focus_mins_v1') || '{}');
   let isBreakMode = false;
 
+  // Tracks which phases the user manually expanded/maximised (or "Expand all")
+  let manualPhaseOverrides = {};
+  let expandAllPhases = false;
+
   let currentEnergy = 'low';
   let pickedId = null;
   let editingId = null;
@@ -912,6 +972,17 @@
     if (pickedId === id) renderFocusCard();
   }
 
+  function togglePhase(phaseKey, isCurrentlyCollapsed) {
+    manualPhaseOverrides[phaseKey] = isCurrentlyCollapsed ? 'open' : 'closed';
+    renderFocusCard();
+  }
+
+  function toggleExpandAllPhases() {
+    expandAllPhases = !expandAllPhases;
+    manualPhaseOverrides = {};
+    renderFocusCard();
+  }
+
   function toggleMiniDone(taskId, miniIdx) {
     const task = tasks.find(t => t.id === taskId);
     if (!task || !task.minis[miniIdx]) return;
@@ -1012,7 +1083,7 @@
 
     const hasPhases = task.minis && task.minis.some(m => m.phase);
     if (hasPhases) {
-      hintEl.textContent = `Go one phase at a time. Stop when you've done enough. Suggested: ${sugMins} min.`;
+      hintEl.textContent = `One phase at a time. Tap any heading to maximise. Suggested: ${sugMins} min.`;
       const groups = [];
       task.minis.forEach((m, i) => {
         const key = m.phase || '0';
@@ -1024,24 +1095,60 @@
         g.items.push({ ...m, idx: i });
       });
 
+      // Active phase = first phase that still has unchecked items
+      const activeGroup = groups.find(g => g.items.some(item => !item.done));
+      const activeKey = activeGroup ? activeGroup.key : null;
       const allDone = task.minis.every(m => m.done);
-      minisEl.innerHTML = groups.map(g => `
-        <div class="phase-group">
-          <div class="phase-header">
-            <span class="phase-num p${escapeAttr(g.key)}">${escapeHtml(g.key)}</span>
-            <div class="phase-titles">
-              <span class="phase-name">${escapeHtml(g.title)}</span>
-              ${g.cue ? `<span class="phase-cue">${escapeHtml(g.cue)}</span>` : ''}
+
+      const toolbar = `<div class="phase-toolbar">
+        <button type="button" class="phase-toggle-all" onclick="toggleExpandAllPhases()">
+          ${expandAllPhases ? 'Focus current phase only' : 'Expand all phases'}
+        </button>
+      </div>`;
+
+      minisEl.innerHTML = toolbar + groups.map(g => {
+        const phaseDoneCount = g.items.filter(item => item.done).length;
+        const isPhaseComplete = phaseDoneCount === g.items.length;
+
+        let isCollapsed;
+        if (manualPhaseOverrides[g.key] === 'open') {
+          isCollapsed = false;
+        } else if (manualPhaseOverrides[g.key] === 'closed') {
+          isCollapsed = true;
+        } else if (expandAllPhases) {
+          isCollapsed = false;
+        } else {
+          isCollapsed = g.key !== activeKey;
+        }
+
+        const stateClass = `${isCollapsed ? 'collapsed' : ''} ${isPhaseComplete ? 'phase-done' : ''}`.trim();
+
+        return `
+          <div class="phase-group ${stateClass}">
+            <div class="phase-header" onclick="togglePhase('${escapeAttr(g.key)}', ${isCollapsed})" title="Tap to expand or collapse this phase">
+              <div class="phase-header-left">
+                <span class="phase-num p${escapeAttr(g.key)}">${isPhaseComplete ? '✓' : escapeHtml(g.key)}</span>
+                <div class="phase-titles">
+                  <span class="phase-name">${escapeHtml(g.title)}</span>
+                  ${g.cue ? `<span class="phase-cue">${escapeHtml(g.cue)}</span>` : ''}
+                </div>
+              </div>
+              <div class="phase-meta">
+                <span>${phaseDoneCount}/${g.items.length}</span>
+                <span class="phase-chevron">${isCollapsed ? '▸' : '▾'}</span>
+              </div>
+            </div>
+            <div class="phase-items">
+              ${g.items.map(item => `
+                <label class="focus-mini-item ${item.done ? 'done' : ''}">
+                  <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleMiniDone(${task.id}, ${item.idx})">
+                  <span>${escapeHtml(item.text)}</span>
+                </label>
+              `).join('')}
             </div>
           </div>
-          ${g.items.map(item => `
-            <label class="focus-mini-item ${item.done ? 'done' : ''}">
-              <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleMiniDone(${task.id}, ${item.idx})">
-              <span>${escapeHtml(item.text)}</span>
-            </label>
-          `).join('')}
-        </div>
-      `).join('') + (allDone ? `<div class="phase-complete-note">${escapeHtml(task.completeNote || 'All done. This counts. ★')}</div>` : '');
+        `;
+      }).join('') + (allDone ? `<div class="phase-complete-note">${escapeHtml(task.completeNote || 'All done. This counts. ★')}</div>` : '');
     } else if (task.minis && task.minis.length) {
       hintEl.textContent = `Suggested: ${sugMins} min (or tap another preset below). Tick off a tiny step to bank a win.`;
       minisEl.innerHTML = task.minis.map((m, i) => `
@@ -1066,6 +1173,8 @@
     const task = tasks.find(t => t.id === id);
     if (!task) return;
     pickedId = id;
+    manualPhaseOverrides = {};
+    expandAllPhases = false;
     applySuggestedTime(task);
     renderFocusCard();
     renderTasks();
@@ -1079,6 +1188,8 @@
     if (excludeCurrent && pool.length > 1) pool = pool.filter(t => t.id !== pickedId);
     const chosen = pool[Math.floor(Math.random() * pool.length)];
     pickedId = chosen.id;
+    manualPhaseOverrides = {};
+    expandAllPhases = false;
     applySuggestedTime(chosen);
     renderFocusCard();
     renderTasks();
