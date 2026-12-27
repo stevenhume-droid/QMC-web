@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Small Habits">
 <meta name="theme-color" content="#f7f3fe">
-<title>Small Habits v1.0 — calmtools studio</title>
+<title>Small Habits v1.2 — calmtools studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -66,7 +66,20 @@
   .app-pill { border-left: 1px solid var(--border); padding-left: 14px; display: flex; flex-direction: column; }
   .app-pill strong { font-size: 0.78rem; letter-spacing: 0.06em; color: var(--plum-dark); }
   .app-pill span { font-size: 0.72rem; color: var(--muted); }
-  .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+  /* Rewards Bar & Toast */
+  .rhythm-box { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 500; color: var(--plum-dark); }
+  .rhythm-squares { display: flex; gap: 3px; align-items: flex-end; }
+  .rhythm-sq { border-radius: 3px; background: var(--border); transition: background 0.25s ease; }
+  .rhythm-sq.s1 { width: 8px; height: 8px; }
+  .rhythm-sq.s2 { width: 10px; height: 10px; }
+  .rhythm-sq.s3 { width: 12px; height: 12px; }
+  .rhythm-sq.active.s1 { background: var(--step-1); }
+  .rhythm-sq.active.s2 { background: var(--step-2); }
+  .rhythm-sq.active.s3 { background: var(--plum); }
+  .rhythm-sq.active.bonus { background: var(--amber); }
+
   .stat-pill {
     font-size: 0.76rem; font-weight: 600; color: var(--plum);
     background: var(--fresh-bg); padding: 6px 12px; border-radius: 999px;
@@ -74,6 +87,24 @@
   .stat-pill.ready {
     background: var(--amber-soft); color: #8c5915; border: 1px solid var(--amber);
   }
+
+  .reward-toast {
+    display: none;
+    position: sticky;
+    top: 61px;
+    z-index: 95;
+    background: var(--amber-soft);
+    border-bottom: 1.5px solid var(--amber);
+    color: #8c5915;
+    padding: 10px 24px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 6px 18px rgba(228, 164, 81, 0.2);
+  }
+  .reward-toast.show { display: flex; }
 
   /* Main Container */
   main {
@@ -333,9 +364,42 @@
     color: var(--muted);
   }
   .tip-pill strong { color: var(--plum); }
+
+  /* Add to Home Modal */
+  #homeModal {
+    position: fixed;
+    inset: 0;
+    background: rgba(42, 24, 56, 0.35);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 998;
+  }
+  .home-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    max-width: 360px;
+    width: 100%;
+    box-shadow: 0 12px 32px rgba(61, 29, 82, 0.14);
+  }
+  .home-card h3 { margin: 0 0 8px; color: var(--plum-dark); font-size: 1.05rem; }
+  .home-card p, .home-card li { font-size: 0.84rem; color: var(--muted); }
+  .home-card ol { padding-left: 18px; margin: 10px 0 16px; display: flex; flex-direction: column; gap: 6px; }
 </style>
 </head>
 <body>
+
+<div id="homeModal" onclick="if(event.target===this) closeAddToHome()">
+  <div class="home-card">
+    <h3>Add to Home Screen</h3>
+    <p id="homeIntro">Keep Small Habits one tap away—no app store needed.</p>
+    <div id="homeSteps"></div>
+    <button type="button" class="primary" style="width:100%;" onclick="closeAddToHome()">Got it</button>
+  </div>
+</div>
 
 <header>
   <div class="brand-wrap">
@@ -353,14 +417,32 @@
     </div>
     <div class="app-pill">
       <strong>SMALL HABITS</strong>
-      <span>v1.0 · Small Habits</span>
+      <span>v1.2 · Gentle Rhythms</span>
     </div>
   </div>
   <div class="header-right">
+    <div class="rhythm-box">
+      <span id="rhythmLabel">This week: 0</span>
+      <div class="rhythm-squares" id="rhythmSquares">
+        <div class="rhythm-sq s1"></div>
+        <div class="rhythm-sq s1"></div>
+        <div class="rhythm-sq s2"></div>
+        <div class="rhythm-sq s2"></div>
+        <div class="rhythm-sq s3"></div>
+        <div class="rhythm-sq s3"></div>
+        <div class="rhythm-sq s3 bonus"></div>
+      </div>
+    </div>
     <div class="stat-pill" id="freshCount">0 fresh</div>
     <div class="stat-pill ready" id="readyCount">0 ready when you are</div>
+    <button type="button" class="sm" onclick="openAddToHome()" title="Add Small Habits to your home screen">+ Add to Home</button>
   </div>
 </header>
+
+<div class="reward-toast" id="rewardToast">
+  <span id="rewardToastText"></span>
+  <button type="button" class="ghost sm" onclick="hideRewardToast()" style="color:#8c5915;">Dismiss</button>
+</div>
 
 <main>
   <section class="summary-card">
@@ -372,7 +454,7 @@
   </section>
 
   <div class="tabs" role="tablist" aria-label="Habit cadence filter">
-    <button type="button" class="tab-btn active" data-cat="all" onclick="setTab('all', this)">All Habits</button>
+    <button type="button" class="tab-btn active" data-cat="all" onclick="setTab('all', this)">All Rhythms</button>
     <button type="button" class="tab-btn" data-cat="weekly" onclick="setTab('weekly', this)">Weekly</button>
     <button type="button" class="tab-btn" data-cat="fortnightly" onclick="setTab('fortnightly', this)">Fortnightly</button>
     <button type="button" class="tab-btn" data-cat="monthly" onclick="setTab('monthly', this)">Monthly</button>
@@ -402,7 +484,55 @@
 </footer>
 
 <script>
+  // Add to Home Screen logic (matches Small Wins)
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  async function openAddToHome() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      return;
+    }
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+    const isAndroid = /Android/.test(ua);
+    const stepsEl = document.getElementById('homeSteps');
+
+    if (isIOS) {
+      stepsEl.innerHTML = `
+        <ol>
+          <li>Tap the <strong>Share</strong> icon in Safari's toolbar (square with arrow pointing up).</li>
+          <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+          <li>Tap <strong>Add</strong> in the top-right corner.</li>
+        </ol>`;
+    } else if (isAndroid) {
+      stepsEl.innerHTML = `
+        <ol>
+          <li>Tap the <strong>three dots (⋮)</strong> menu in Chrome.</li>
+          <li>Tap <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>
+          <li>Confirm by tapping <strong>Add</strong>.</li>
+        </ol>`;
+    } else {
+      stepsEl.innerHTML = `
+        <ol>
+          <li>Press <strong>Ctrl + D</strong> (Windows) or <strong>Cmd + D</strong> (Mac) to bookmark this page.</li>
+          <li>On a phone or tablet, open your live link to add it as a home screen icon.</li>
+        </ol>`;
+    }
+    document.getElementById('homeModal').style.display = 'flex';
+  }
+
+  function closeAddToHome() {
+    document.getElementById('homeModal').style.display = 'none';
+  }
+
   const STORAGE_KEY = 'sh_habits_v1';
+  const LOG_KEY = 'sh_history_v1';
   const CADENCE_DAYS = { weekly: 7, fortnightly: 14, monthly: 30, seasonal: 90 };
   const CADENCE_LABELS = { weekly: 'Weekly', fortnightly: 'Fortnightly', monthly: 'Monthly', seasonal: 'Seasonal' };
 
@@ -485,12 +615,66 @@
     }
   ];
 
+  const HABIT_REWARDS = [
+    "Put your feet up for 5 minutes with a hot drink.",
+    "Enjoy the fresh-reset feeling—no extra chores today.",
+    "Have a cold glass of water or a quick snack.",
+    "Play one favourite song while you admire the tidy spot.",
+    "Close the app and step away guilt-free."
+  ];
+
   let habits = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || structuredClone(DEFAULT_HABITS);
+  let historyLog = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
   let activeTab = 'all';
   let openSteps = {};
+  let toastTimer = null;
 
   function save() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(habits));
+    localStorage.setItem(LOG_KEY, JSON.stringify(historyLog));
+  }
+
+  function getWeekCount() {
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    const weekAgo = new Date(now);
+    weekAgo.setDate(now.getDate() - 6);
+    const cutoff = weekAgo.toISOString().slice(0, 10);
+    return historyLog.filter(entry => entry.date >= cutoff).length;
+  }
+
+  function getMilestoneLabel(total) {
+    if (total >= 50) return 'Quiet consistency ★';
+    if (total >= 30) return 'Home in sync';
+    if (total >= 15) return 'Steady hand';
+    if (total >= 5) return 'Finding the rhythm';
+    return '';
+  }
+
+  function showRewardToast(title) {
+    const tip = HABIT_REWARDS[Math.floor(Math.random() * HABIT_REWARDS.length)];
+    const total = historyLog.length;
+    const ms = getMilestoneLabel(total);
+    document.getElementById('rewardToastText').textContent =
+      `✓ ${title} logged! ${ms ? `(${total} total · ${ms}) — ` : ''}${tip}`;
+    document.getElementById('rewardToast').classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideRewardToast, 6000);
+  }
+
+  function hideRewardToast() {
+    document.getElementById('rewardToast').classList.remove('show');
+  }
+
+  function renderRewards() {
+    const weekCount = getWeekCount();
+    const total = historyLog.length;
+    const ms = getMilestoneLabel(total);
+    document.getElementById('rhythmLabel').textContent =
+      `This week: ${weekCount}` + (ms ? ` · ${ms}` : '');
+    document.querySelectorAll('#rhythmSquares .rhythm-sq').forEach((sq, idx) => {
+      sq.classList.toggle('active', idx < weekCount);
+    });
   }
 
   function getStatus(habit) {
@@ -544,6 +728,8 @@
       h.steps.forEach(s => s.done = false);
     }
     delete openSteps[id];
+    historyLog.push({ id: h.id, title: h.title, date: todayISO() });
+    showRewardToast(h.title);
     chime();
     save();
     render();
@@ -587,6 +773,7 @@
   function resetAppData() {
     if (!confirm('Reset all Small Habits data back to defaults?')) return;
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(LOG_KEY);
     location.reload();
   }
 
@@ -618,6 +805,7 @@
   }
 
   function render() {
+    renderRewards();
     const freshTotal = habits.filter(h => getStatus(h).key === 'fresh').length;
     const readyTotal = habits.filter(h => getStatus(h).key === 'ready').length;
     document.getElementById('freshCount').textContent = `${freshTotal} fresh`;
