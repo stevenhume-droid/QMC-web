@@ -288,11 +288,16 @@
         <span id="winsLabel">Today's Wins: 0 steps</span>
         <div class="win-squares" id="winSquares">
           <div class="win-sq s1"></div>
+          <div class="win-sq s1"></div>
+          <div class="win-sq s2"></div>
           <div class="win-sq s2"></div>
           <div class="win-sq s3"></div>
+          <div class="win-sq s3"></div>
           <div class="win-sq s1 bonus"></div>
+          <div class="win-sq s2 bonus"></div>
         </div>
       </div>
+      <div class="license-badge" id="streakBadge" title="Consecutive days with at least 1 win">🔥 0 day streak</div>
       <button type="button" class="sm" onclick="openAddToHome()" title="Add Task Roulette to your home screen">+ Add to Home</button>
       <div class="license-badge">Personal Copy ✓</div>
     </div>
@@ -877,10 +882,35 @@
     chime();
   }
 
+  function getStreak() {
+    const d = new Date();
+    const fmt = date => date.toISOString().slice(0, 10);
+
+    // If nothing completed today yet, start checking from yesterday so the streak stays alive all day
+    if (!(winsData[fmt(d)] > 0)) {
+      d.setDate(d.getDate() - 1);
+    }
+
+    let streak = 0;
+    while (winsData[fmt(d)] > 0) {
+      streak++;
+      d.setDate(d.getDate() - 1);
+    }
+    return streak;
+  }
+
   function renderWins() {
     const count = winsData[todayKey] || 0;
-    document.getElementById('winsLabel').textContent = `Today's Wins: ${count} ${count === 1 ? 'step' : 'steps'}`;
+    const totalSq = document.querySelectorAll('#winSquares .win-sq').length;
+    const label = `Today's Wins: ${count} ${count === 1 ? 'step' : 'steps'}` + (count >= totalSq ? ' ★' : '');
+    document.getElementById('winsLabel').textContent = label;
     document.querySelectorAll('#winSquares .win-sq').forEach((sq, idx) => sq.classList.toggle('active', idx < count));
+
+    const streak = getStreak();
+    const badge = document.getElementById('streakBadge');
+    if (badge) {
+      badge.textContent = streak === 1 ? '🔥 1 day streak' : `🔥 ${streak} day streak`;
+    }
   }
 
   function setMinutes(mins, btn) {
