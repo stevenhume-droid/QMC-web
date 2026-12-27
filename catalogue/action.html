@@ -203,6 +203,24 @@
     box-shadow: 0 4px 14px rgba(95, 44, 118, 0.22);
   }
 
+  /* Break Banner */
+  .break-banner {
+    display: none;
+    background: var(--amber-soft);
+    border: 1.5px solid var(--amber);
+    color: #8c5915;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin: 0 0 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .break-banner.show { display: flex; }
+
   /* Focus Card + Timer */
   .focus-card {
     background: linear-gradient(160deg, #f3ecfc 0%, #ffffff 70%, #fdf4e7 100%);
@@ -212,7 +230,7 @@
   .focus-task { font-size: 1.25rem; font-weight: 700; color: var(--plum-dark); margin: 0; }
   .focus-hint { font-size: 0.8rem; color: var(--muted); margin: 6px 0 12px; min-height: 16px; }
 
-  /* Tiny steps inside Focus Card */
+  /* Tiny steps & Chunked Phases inside Focus Card */
   .focus-minis {
     display: flex; flex-direction: column; gap: 6px; margin: 10px 0 14px; text-align: left;
   }
@@ -223,6 +241,52 @@
   }
   .focus-mini-item.done { background: var(--amber-soft); border-color: var(--amber); color: #8c5915; text-decoration: line-through; }
   .focus-mini-item input[type="checkbox"] { accent-color: var(--plum); width: 15px; height: 15px; cursor: pointer; flex-shrink: 0; }
+
+  .phase-group {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    background: rgba(255,255,255,0.75);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .phase-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--plum);
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .phase-num.p1 { background: #b54a5a; }
+  .phase-num.p2 { background: #e4a451; }
+  .phase-num.p3 { background: #6aa175; }
+  .phase-num.p4 { background: #8e5fbd; }
+  .phase-num.p5 { background: #4c8c9c; }
+  .phase-titles { display: flex; flex-direction: column; line-height: 1.2; }
+  .phase-name { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--plum-dark); }
+  .phase-cue { font-size: 0.7rem; color: var(--muted); }
+  .phase-complete-note {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--plum);
+    background: #efe7fa;
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-top: 2px;
+  }
 
   .focus-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 
@@ -326,6 +390,7 @@
           <p class="panel-sub">Dump nagging tasks. Tap any task to focus on it, or roll the wheel.</p>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="example-link" onclick="loadOneRoomReset()" title="Load a guided 5-phase One-Room Cleaning Checklist">One-Room Reset</button>
           <button type="button" class="example-link" onclick="loadExamples()" title="Load 8 typical ADHD tasks with broken-down steps">Load Examples</button>
           <button type="button" class="example-link" onclick="loadLaunchTasks()" title="Load GitHub, Cloudflare, Storefront & Vinted/eBay launch tasks">Load Launch Tasks</button>
         </div>
@@ -356,7 +421,8 @@
       <div id="emptyState" class="empty-state">
         <span>No tasks yet. Add one tiny step above—or try a starter list:</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-          <button type="button" class="amber-btn sm" onclick="loadExamples()">Load ADHD Example Tasks</button>
+          <button type="button" class="amber-btn sm" onclick="loadOneRoomReset()">One-Room Reset</button>
+          <button type="button" class="example-link" onclick="loadExamples()">Load ADHD Examples</button>
           <button type="button" class="example-link" onclick="loadLaunchTasks()">Load Launch Tasks</button>
         </div>
       </div>
@@ -367,6 +433,14 @@
     <section class="panel">
       <div class="focus-mode-bar">
         <button type="button" class="sm" onclick="exitFocusMode()">← Back to Task List</button>
+      </div>
+
+      <div class="break-banner" id="breakBanner">
+        <span id="breakText">🎉 25 focus mins hit — you earned a 5 min break!</span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="amber-btn sm" onclick="startRewardBreak(5)">Start 5m Break</button>
+          <button type="button" class="ghost sm" onclick="dismissBreak()">Dismiss</button>
+        </div>
       </div>
 
       <div class="focus-card">
@@ -407,7 +481,7 @@
   </main>
 
   <footer>
-    <div class="tip-pill"><strong>Dopamine Tip:</strong> Tick off a tiny step to bank a win—the main task stays active until you're ready to finish it.</div>
+    <div class="tip-pill"><strong>Dopamine Tip:</strong> One room is enough. Stop when you've done enough—every tiny step counts.</div>
   </footer>
 
 <script>
@@ -497,6 +571,33 @@
 
   const CIRC = 2 * Math.PI * 52;
   const todayKey = new Date().toISOString().slice(0, 10);
+
+  // Guided 5-phase One-Room Cleaning Checklist (ADHD-friendly chunked template)
+  const ONE_ROOM_RESET = {
+    text: "One-Room Reset Checklist",
+    energy: "med",
+    minis: [
+      { text: "Grab a rubbish bag", done: false, phase: "1", phaseTitle: "Start Here", cue: "Make it easier to begin." },
+      { text: "Pick up rubbish", done: false, phase: "1", phaseTitle: "Start Here", cue: "Make it easier to begin." },
+      { text: "Gather dishes & cups", done: false, phase: "1", phaseTitle: "Start Here", cue: "Make it easier to begin." },
+
+      { text: "Pick up floor items", done: false, phase: "2", phaseTitle: "Clear", cue: "Make some breathing room." },
+      { text: "Clear one surface", done: false, phase: "2", phaseTitle: "Clear", cue: "Make some breathing room." },
+      { text: "Gather things for other rooms", done: false, phase: "2", phaseTitle: "Clear", cue: "Make some breathing room." },
+
+      { text: "Wipe one surface", done: false, phase: "3", phaseTitle: "Clean", cue: "Clean what you can see." },
+      { text: "Dust one area", done: false, phase: "3", phaseTitle: "Clean", cue: "Clean what you can see." },
+      { text: "Sweep or vacuum", done: false, phase: "3", phaseTitle: "Clean", cue: "Clean what you can see." },
+
+      { text: "Put easy things away", done: false, phase: "4", phaseTitle: "Put Back", cue: "Easy things first." },
+      { text: "Group similar things", done: false, phase: "4", phaseTitle: "Put Back", cue: "Easy things first." },
+      { text: "Basket the 'not sure' items", done: false, phase: "4", phaseTitle: "Put Back", cue: "Easy things first." },
+
+      { text: "Take out the rubbish", done: false, phase: "5", phaseTitle: "Finish", cue: "Close the loop. Stop here." },
+      { text: "Move 'other room' items out", done: false, phase: "5", phaseTitle: "Finish", cue: "Close the loop. Stop here." },
+      { text: "Put supplies away", done: false, phase: "5", phaseTitle: "Finish", cue: "Close the loop. Stop here." }
+    ]
+  };
 
   // Curated starter list of typical ADHD tasks broken into low-friction micro-steps
   const EXAMPLE_TASKS = [
@@ -631,7 +732,11 @@
     return t;
   });
 
+  const BREAK_GOAL_MINS = 25;
   let winsData = JSON.parse(localStorage.getItem('tr_wins_v2') || '{}');
+  let focusMinsData = JSON.parse(localStorage.getItem('tr_focus_mins_v1') || '{}');
+  let isBreakMode = false;
+
   let currentEnergy = 'low';
   let pickedId = null;
   let editingId = null;
@@ -645,6 +750,7 @@
   function saveState() {
     localStorage.setItem('tr_tasks_v2', JSON.stringify(tasks));
     localStorage.setItem('tr_wins_v2', JSON.stringify(winsData));
+    localStorage.setItem('tr_focus_mins_v1', JSON.stringify(focusMinsData));
   }
 
   function setEnergy(level) {
@@ -663,7 +769,7 @@
           id: now + i,
           text: ex.text,
           energy: ex.energy,
-          minis: ex.minis.map(m => ({ text: m.text, done: false }))
+          minis: ex.minis.map(m => ({ ...m, done: false }))
         });
         added++;
       }
@@ -672,6 +778,23 @@
       saveState();
       renderTasks();
     }
+  }
+
+  function loadOneRoomReset() {
+    const existing = tasks.find(t => t.text.toLowerCase() === ONE_ROOM_RESET.text.toLowerCase());
+    if (existing) {
+      selectTask(existing.id);
+      return;
+    }
+    const newId = Date.now();
+    tasks.unshift({
+      id: newId,
+      text: ONE_ROOM_RESET.text,
+      energy: ONE_ROOM_RESET.energy,
+      minis: ONE_ROOM_RESET.minis.map(m => ({ ...m, done: false }))
+    });
+    saveState();
+    selectTask(newId);
   }
 
   function loadExamples() {
@@ -729,7 +852,13 @@
     miniInputs.forEach(inp => {
       const val = inp.value.trim();
       if (val) {
-        updatedMinis.push({ text: val, done: inp.dataset.done === 'true' });
+        const entry = { text: val, done: inp.dataset.done === 'true' };
+        if (inp.dataset.phase) {
+          entry.phase = inp.dataset.phase;
+          entry.phaseTitle = inp.dataset.phaseTitle || '';
+          entry.cue = inp.dataset.cue || '';
+        }
+        updatedMinis.push(entry);
       }
     });
     task.minis = updatedMinis;
@@ -791,7 +920,7 @@
       if (editingId === t.id) {
         const miniRows = t.minis.map((m, i) => `
           <div class="edit-mini-row">
-            <input type="text" class="edit-mini-input-${t.id}" data-done="${m.done}" value="${escapeAttr(m.text)}" maxlength="80">
+            <input type="text" class="edit-mini-input-${t.id}" data-done="${m.done}" data-phase="${escapeAttr(m.phase || '')}" data-phase-title="${escapeAttr(m.phaseTitle || '')}" data-cue="${escapeAttr(m.cue || '')}" value="${escapeAttr(m.text)}" maxlength="80">
             <button type="button" class="ghost sm" onclick="removeMiniInEdit(${t.id}, ${i})" title="Remove tiny step">✕</button>
           </div>
         `).join('');
@@ -817,9 +946,13 @@
           </div>
         `;
       } else {
-        const miniChips = t.minis.length
-          ? `<div class="task-mini-preview">${t.minis.map(m => `<span class="mini-chip ${m.done ? 'done' : ''}">${m.done ? '✓ ' : ''}${escapeHtml(m.text)}</span>`).join('')}</div>`
-          : '';
+        const doneCount = (t.minis || []).filter(m => m.done).length;
+        const isPhased = (t.minis || []).some(m => m.phase);
+        const miniChips = isPhased
+          ? `<div class="task-mini-preview"><span class="mini-chip">5-Phase Reset · ${doneCount}/${t.minis.length} steps done</span></div>`
+          : (t.minis.length
+            ? `<div class="task-mini-preview">${t.minis.map(m => `<span class="mini-chip ${m.done ? 'done' : ''}">${m.done ? '✓ ' : ''}${escapeHtml(m.text)}</span>`).join('')}</div>`
+            : '');
 
         li.innerHTML = `
           <div class="task-top">
@@ -855,7 +988,40 @@
 
     const sugMins = task.energy === 'low' ? 5 : 15;
     titleEl.textContent = task.text;
-    if (task.minis && task.minis.length) {
+
+    const hasPhases = task.minis && task.minis.some(m => m.phase);
+    if (hasPhases) {
+      hintEl.textContent = `One room. One checklist. Stop when you've done enough. Suggested: ${sugMins} min.`;
+      const groups = [];
+      task.minis.forEach((m, i) => {
+        const key = m.phase || '0';
+        let g = groups.find(x => x.key === key);
+        if (!g) {
+          g = { key, title: m.phaseTitle || 'Step', cue: m.cue || '', items: [] };
+          groups.push(g);
+        }
+        g.items.push({ ...m, idx: i });
+      });
+
+      const allDone = task.minis.every(m => m.done);
+      minisEl.innerHTML = groups.map(g => `
+        <div class="phase-group">
+          <div class="phase-header">
+            <span class="phase-num p${escapeAttr(g.key)}">${escapeHtml(g.key)}</span>
+            <div class="phase-titles">
+              <span class="phase-name">${escapeHtml(g.title)}</span>
+              ${g.cue ? `<span class="phase-cue">${escapeHtml(g.cue)}</span>` : ''}
+            </div>
+          </div>
+          ${g.items.map(item => `
+            <label class="focus-mini-item ${item.done ? 'done' : ''}">
+              <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleMiniDone(${task.id}, ${item.idx})">
+              <span>${escapeHtml(item.text)}</span>
+            </label>
+          `).join('')}
+        </div>
+      `).join('') + (allDone ? `<div class="phase-complete-note">One room is enough. This counts. ★</div>` : '');
+    } else if (task.minis && task.minis.length) {
       hintEl.textContent = `Suggested: ${sugMins} min (or tap another preset below). Tick off a tiny step to bank a win.`;
       minisEl.innerHTML = task.minis.map((m, i) => `
         <label class="focus-mini-item ${m.done ? 'done' : ''}">
@@ -940,6 +1106,8 @@
   }
 
   function setMinutes(mins, btn) {
+    isBreakMode = false;
+    document.getElementById('progressRing').setAttribute('stroke', '#5f2c76');
     document.querySelectorAll('.presets button').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     pauseTimer();
@@ -951,12 +1119,44 @@
   function toggleTimer() {
     if (timer) return;
     if (remainSec <= 0) remainSec = totalSec;
-    document.getElementById('startBtn').textContent = 'Running...';
+    document.getElementById('startBtn').textContent = isBreakMode ? 'Resting...' : 'Running...';
     timer = setInterval(() => {
       remainSec--;
       updateTimerUI();
-      if (remainSec <= 0) { pauseTimer(); chime(); }
+      if (remainSec <= 0) {
+        pauseTimer();
+        chime();
+        if (!isBreakMode) {
+          const earnedMins = Math.round(totalSec / 60);
+          const prev = focusMinsData[todayKey] || 0;
+          const next = prev + earnedMins;
+          focusMinsData[todayKey] = next;
+          saveState();
+          if (Math.floor(next / BREAK_GOAL_MINS) > Math.floor(prev / BREAK_GOAL_MINS)) {
+            document.getElementById('breakText').textContent = `🎉 ${next} focus mins today — you earned a 5 min break!`;
+            document.getElementById('breakBanner').classList.add('show');
+          }
+        } else {
+          isBreakMode = false;
+          document.getElementById('progressRing').setAttribute('stroke', '#5f2c76');
+        }
+      }
     }, 1000);
+  }
+
+  function startRewardBreak(mins) {
+    isBreakMode = true;
+    document.getElementById('breakBanner').classList.remove('show');
+    pauseTimer();
+    totalSec = mins * 60;
+    remainSec = totalSec;
+    document.getElementById('progressRing').setAttribute('stroke', '#e4a451');
+    updateTimerUI();
+    toggleTimer();
+  }
+
+  function dismissBreak() {
+    document.getElementById('breakBanner').classList.remove('show');
   }
 
   function pauseTimer() {
