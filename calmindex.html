@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3fe">
+  <meta name="description" content="A calm, low-stimulation focus tool for making small wins feel possible.">
+  <title>Small Wins v2.4 — calmtools studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f3fe;
+      --surface: #ffffff;
+      --step-1: #bda0d5;
+      --step-2: #8e5fbd;
+      --plum: #5f2c76;
+      --plum-dark: #3d1d52;
+      --amber: #e4a451;
+      --amber-soft: #fdf4e7;
+      --studio-lav: #b49bd0;
+      --border: #e5ddf0;
+      --text: #2a1838;
+      --muted: #6e5c82;
+      --danger: #b54a5a;
+      --shadow: 0 12px 35px rgba(62, 31, 82, .07);
+      font-family: "Montserrat", "Avenir Next", Avenir, system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); }
+    button, input, textarea, select { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 3px solid rgba(142, 95, 189, .35); outline-offset: 3px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--border); backdrop-filter: blur(14px);
+    }
+    .header-inner {
+      width: min(1240px, calc(100% - 40px)); min-height: 76px; margin: auto;
+      display: grid; grid-template-columns: auto minmax(240px, 1fr) auto; gap: 28px; align-items: center;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .brand-mark { width: 43px; height: 39px; flex: none; }
+    .brand-name { font-weight: 800; font-size: 15px; line-height: 1.03; letter-spacing: -.5px; }
+    .brand-name span { display: block; color: var(--muted); font-weight: 500; font-size: 10px; letter-spacing: 1.4px; margin-top: 4px; }
+    .app-pill { border: 1px solid var(--border); border-radius: 999px; padding: 7px 10px; font-size: 9px; color: var(--muted); font-weight: 700; letter-spacing: .3px; }
+    .today { min-width: 0; }
+    .today-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 7px; }
+    .today-title { font-size: 11px; font-weight: 800; }
+    .milestone { font-size: 10px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .step-bar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; height: 10px; }
+    .step-block { background: #eee8f4; border-radius: 5px; transition: background .25s, transform .25s; }
+    .step-block.filled { transform: translateY(-1px); }
+    .step-block:nth-child(-n+3).filled { background: var(--step-1); }
+    .step-block:nth-child(n+4):nth-child(-n+6).filled { background: var(--step-2); }
+    .step-block:nth-child(n+7):nth-child(-n+9).filled { background: var(--plum); }
+    .step-block:nth-child(n+10).filled { background: var(--amber); }
+    .header-actions { display: flex; gap: 9px; align-items: center; }
+    .streak-pill { white-space: nowrap; padding: 9px 11px; border-radius: 999px; background: #fff7ec; color: #825221; font-size: 10px; font-weight: 700; }
+    .button {
+      border: 0; border-radius: 12px; background: var(--plum); color: white; padding: 11px 15px;
+      font-weight: 700; font-size: 11px; cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s;
+    }
+    .button:hover { background: var(--plum-dark); transform: translateY(-1px); box-shadow: 0 5px 12px rgba(61,29,82,.14); }
+    .button.secondary { background: #f1eafa; color: var(--plum); }
+    .button.secondary:hover { background: #e8def3; }
+    .button.subtle { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .button.subtle:hover { background: #faf7fd; box-shadow: none; }
+    .button.amber { background: var(--amber); color: #3a2815; }
+    .button.amber:hover { background: #d9973e; }
+    .button.small { padding: 8px 11px; font-size: 10px; border-radius: 10px; }
+    .button:disabled { opacity: .48; cursor: not-allowed; transform: none; box-shadow: none; }
+    .break-banner {
+      position: sticky; top: 76px; z-index: 90; display: none; background: var(--amber-soft);
+      border-bottom: 1px solid #f1dfbf; color: #5f421d; padding: 10px max(20px, calc((100% - 1240px)/2));
+      align-items: center; gap: 14px; box-shadow: 0 5px 12px rgba(61,29,82,.04);
+    }
+    .break-banner.visible { display: flex; }
+    .break-message { flex: 1; font-size: 11px; line-height: 1.5; }
+    .break-message strong { font-size: 11px; margin-right: 5px; }
+    .break-actions { display: flex; gap: 8px; }
+    main { width: min(1240px, calc(100% - 40px)); margin: 26px auto 50px; }
+    .intro { margin: 0 0 22px; display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+    .eyebrow { color: var(--step-2); font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; font-size: 9px; }
+    h1 { font-size: clamp(24px, 3vw, 33px); letter-spacing: -1.2px; margin: 5px 0 6px; }
+    .intro p { color: var(--muted); margin: 0; max-width: 520px; font-size: 12px; line-height: 1.65; }
+    .preset-shortcuts { display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-end; }
+    .pill-button {
+      border: 1px solid var(--border); background: rgba(255,255,255,.8); color: var(--muted);
+      padding: 8px 11px; border-radius: 999px; cursor: pointer; font-size: 10px; font-weight: 700;
+    }
+    .pill-button:hover { border-color: var(--studio-lav); color: var(--plum); background: white; }
+    .workspace { display: grid; grid-template-columns: 1.08fr .92fr; gap: 20px; align-items: start; }
+    .panel, .focus-card { background: var(--surface); border: 1px solid var(--border); border-radius: 21px; box-shadow: var(--shadow); }
+    .panel { padding: 22px; }
+    .panel-heading { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 17px; }
+    .section-label { color: var(--step-2); font-size: 9px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; }
+    h2 { font-size: 17px; margin: 4px 0 0; letter-spacing: -.5px; }
+    .quiet-copy { font-size: 10px; color: var(--muted); margin-top: 5px; line-height: 1.55; }
+    .field-label { display: block; font-size: 10px; color: var(--muted); font-weight: 700; margin-bottom: 7px; }
+    .text-input, .text-area, .select-input {
+      width: 100%; border: 1px solid var(--border); border-radius: 12px; padding: 12px 13px;
+      color: var(--text); background: #fdfbff; font-size: 12px;
+    }
+    .text-input::placeholder, .text-area::placeholder { color: #aa9bb7; }
+    .text-area { min-height: 68px; resize: vertical; }
+    .input-block { margin-bottom: 12px; }
+    .form-row { display: flex; align-items: end; gap: 10px; }
+    .form-row .input-block { flex: 1; }
+    .energy-row { display: flex; gap: 8px; align-items: center; margin: 2px 0 14px; }
+    .energy-choice {
+      border: 1px solid var(--border); background: white; padding: 8px 10px; color: var(--muted);
+      font-size: 10px; font-weight: 700; border-radius: 10px; cursor: pointer;
+    }
+    .energy-choice[aria-pressed="true"] { border-color: var(--studio-lav); color: var(--plum); background: #f7f1fc; }
+    .switch-line { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 10px; font-weight: 600; cursor: pointer; }
+    .switch-line input { accent-color: var(--plum); width: 15px; height: 15px; }
+    .form-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 2px 0 20px; }
+    .task-list-title { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border); }
+    .task-list-title strong { font-size: 11px; }
+    .task-list-title span { color: var(--muted); font-size: 10px; }
+    .task-list { display: grid; gap: 8px; margin-top: 11px; }
+    .task-row { display: flex; align-items: center; gap: 9px; padding: 11px 10px; border: 1px solid transparent; border-radius: 13px; background: #fcfaff; }
+    .task-row:hover { border-color: var(--border); background: #fff; }
+    .task-open { display: flex; align-items: center; flex: 1; min-width: 0; gap: 9px; text-align: left; background: transparent; border: 0; padding: 0; cursor: pointer; }
+    .play-dot { width: 27px; height: 27px; border-radius: 9px; background: #eee5f6; color: var(--plum); display: grid; place-items: center; font-size: 11px; flex: none; }
+    .task-copy { min-width: 0; }
+    .task-name { display: block; font-size: 11px; font-weight: 700; overflow-wrap: anywhere; }
+    .task-meta { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
+    .tag { border-radius: 999px; padding: 3px 7px; background: #f0e9f6; color: var(--muted); font-size: 8px; font-weight: 700; }
+    .tag.low { background: #eef5f1; color: #47745b; }
+    .tag.done { background: #fff1dc; color: #79521e; }
+    .task-actions { display: flex; gap: 2px; flex: none; }
+    .task-entry { display: grid; gap: 0; }
+    .inline-editor { background: white; border: 1px solid var(--border); border-top: 0; border-radius: 0 0 13px 13px; padding: 14px; margin: -8px 0 0; }
+    .inline-editor .field-label { font-size: 9px; margin-bottom: 5px; }
+    .inline-editor .text-input, .inline-editor .select-input { padding: 9px 10px; font-size: 10px; }
+    .inline-editor .edit-phase { margin: 8px 0; }
+    .inline-editor .edit-steps { margin: 8px 0; }
+    .inline-editor .edit-step-row { align-items: center; }
+    .inline-editor-actions { display: flex; justify-content: flex-end; gap: 7px; margin-top: 10px; }
+    .icon-button { border: 0; background: transparent; color: #998aa5; width: 28px; height: 28px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+    .icon-button:hover { background: #f0e9f6; color: var(--plum); }
+    .icon-button.delete:hover { background: #fff0f1; color: var(--danger); }
+    .empty-state { padding: 22px 14px; background: #fcfaff; border-radius: 15px; color: var(--muted); text-align: center; }
+    .empty-state strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 5px; }
+    .empty-state p { font-size: 10px; line-height: 1.6; margin: 0 0 14px; }
+    .empty-presets { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
+    .filter-note { font-size: 9px; color: var(--muted); margin: 7px 0 0; min-height: 12px; }
+    .focus-column { min-width: 0; }
+    .focus-card { padding: 22px; position: relative; overflow: hidden; }
+    .focus-card::before { content: ""; height: 4px; background: linear-gradient(90deg, var(--step-1), var(--step-2), var(--plum), var(--amber)); position: absolute; inset: 0 0 auto; }
+    .focus-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+    .focus-kicker { color: var(--step-2); text-transform: uppercase; letter-spacing: 1.2px; font-size: 9px; font-weight: 800; }
+    .focus-head h2 { font-size: 19px; line-height: 1.35; margin-top: 6px; overflow-wrap: anywhere; }
+    .focus-detail { color: var(--muted); font-size: 10px; margin-top: 5px; }
+    .timer-area { display: flex; gap: 23px; align-items: center; justify-content: center; padding: 18px 0 14px; }
+    .timer-ring { width: 146px; height: 146px; flex: none; position: relative; }
+    .timer-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring-track, .ring-progress { fill: none; stroke-width: 7; }
+    .ring-track { stroke: #eee8f4; }
+    .ring-progress { stroke: var(--step-2); stroke-linecap: round; stroke-dasharray: 326.73; stroke-dashoffset: 326.73; transition: stroke-dashoffset .4s linear, stroke .25s; }
+    .timer-ring.break .ring-progress { stroke: var(--amber); }
+    .timer-readout { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+    .timer-time { font-size: 27px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -1px; }
+    .timer-caption { color: var(--muted); font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-top: 1px; }
+    .timer-controls { display: grid; gap: 7px; flex: 1; max-width: 180px; }
+    .preset-label { font-size: 9px; color: var(--muted); font-weight: 700; margin-bottom: 1px; }
+    .preset-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .time-preset { border: 1px solid var(--border); background: white; color: var(--muted); border-radius: 8px; padding: 7px 2px; font-size: 8px; cursor: pointer; }
+    .time-preset.active { background: #f1e9f8; color: var(--plum); border-color: var(--studio-lav); font-weight: 800; }
+    .timer-button-row { display: flex; gap: 7px; }
+    .timer-button-row .button { flex: 1; white-space: nowrap; padding: 10px 8px; font-size: 9px; }
+    .timer-button-row .button.subtle { flex: none; }
+    .timer-message { text-align: center; min-height: 14px; color: var(--muted); font-size: 9px; margin: -1px 0 12px; }
+    .focus-divider { border: 0; border-top: 1px solid var(--border); margin: 0 0 14px; }
+    .phase-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 9px; }
+    .phase-toolbar strong { font-size: 10px; }
+    .text-link { border: 0; padding: 3px; color: var(--step-2); background: transparent; cursor: pointer; font-size: 9px; font-weight: 700; }
+    .phase-list { display: grid; gap: 7px; }
+    .phase-card { border: 1px solid var(--border); border-radius: 13px; overflow: hidden; background: #fff; }
+    .phase-card.current { border-color: #cbb1df; box-shadow: 0 3px 12px rgba(95,44,118,.06); }
+    .phase-card.phase-complete { background: #fdfbff; }
+    .phase-heading {
+      width: 100%; min-height: 48px; display: flex; gap: 10px; align-items: center; text-align: left;
+      padding: 8px 11px; border: 0; background: transparent; cursor: pointer;
+    }
+    .phase-number { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; color: var(--plum); background: #eee5f6; font-size: 10px; font-weight: 800; flex: none; }
+    .phase-card:nth-child(2) .phase-number { background: #f0e5f7; }
+    .phase-card:nth-child(3) .phase-number { background: #e8dff1; }
+    .phase-card:nth-child(4) .phase-number { background: #e3d8ed; }
+    .phase-card:nth-child(5) .phase-number { background: #f9eddc; color: #80551c; }
+    .phase-title-wrap { min-width: 0; flex: 1; }
+    .phase-title { display: block; font-size: 9px; text-transform: uppercase; letter-spacing: .8px; font-weight: 800; }
+    .phase-cue { display: block; color: var(--muted); font-size: 9px; margin-top: 3px; line-height: 1.35; }
+    .phase-count { font-size: 9px; color: var(--muted); white-space: nowrap; }
+    .phase-check { color: #56836a; font-size: 13px; margin-left: 4px; }
+    .chevron { color: #9c8bab; font-size: 12px; transition: transform .2s; }
+    .phase-card.expanded .chevron { transform: rotate(180deg); }
+    .phase-items { padding: 0 11px 9px 48px; }
+    .mini-item { display: flex; align-items: flex-start; gap: 9px; padding: 7px 1px; border-top: 1px solid #f2edf6; }
+    .mini-item input { accent-color: var(--plum); margin: 2px 0 0; width: 14px; height: 14px; flex: none; cursor: pointer; }
+    .mini-item label { cursor: pointer; font-size: 10px; line-height: 1.5; }
+    .mini-item input:checked + label { color: #9a8ea4; text-decoration: line-through; }
+    .simple-minis { display: grid; gap: 4px; margin: 4px 0 12px; }
+    .completion-note { display: none; background: var(--amber-soft); color: #725020; border-radius: 12px; padding: 12px 13px; font-size: 10px; line-height: 1.6; margin: 12px 0; }
+    .completion-note.visible { display: block; }
+    .focus-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 14px; }
+    .focus-bottom .button { font-size: 9px; }
+    .nothing-selected { text-align: center; padding: 30px 12px 27px; }
+    .nothing-icon { width: 58px; height: 58px; background: #f3ecf9; color: var(--plum); border-radius: 19px; display: grid; place-items: center; margin: 0 auto 13px; font-size: 24px; }
+    .nothing-selected h2 { margin: 0 0 6px; }
+    .nothing-selected p { margin: 0 auto 16px; max-width: 270px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .nothing-selected .button { display: block; margin: auto; }
+    .quote-footer { width: min(1240px, calc(100% - 40px)); margin: 0 auto 24px; text-align: center; }
+    .quote-pill { border: 1px solid var(--border); background: rgba(255,255,255,.7); color: var(--muted); padding: 10px 16px; border-radius: 999px; font-size: 9px; line-height: 1.5; cursor: pointer; }
+    .quote-pill:hover { border-color: var(--studio-lav); color: var(--plum); }
+    .copyright { color: #a092ad; font-size: 8px; margin-top: 10px; letter-spacing: .3px; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(42,24,56,.36); padding: 18px; align-items: center; justify-content: center; }
+    .modal-backdrop.visible { display: flex; }
+    .modal { width: min(460px, 100%); background: white; border-radius: 20px; padding: 23px; box-shadow: 0 24px 80px rgba(42,24,56,.2); max-height: 88vh; overflow-y: auto; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 7px; }
+    .modal-head h2 { margin: 0; }
+    .modal-copy { font-size: 10px; line-height: 1.65; color: var(--muted); margin: 7px 0 14px; }
+    .install-step { padding: 11px 12px; background: #faf7fd; border-radius: 12px; margin: 7px 0; font-size: 10px; line-height: 1.6; }
+    .install-step strong { display: block; color: var(--plum); font-size: 10px; margin-bottom: 2px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .edit-steps { display: grid; gap: 7px; margin: 10px 0; }
+    .edit-step-row { display: flex; gap: 7px; }
+    .edit-step-row .text-input { padding: 9px; font-size: 10px; }
+    .edit-phase { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 5px 0; }
+    .toast { position: fixed; z-index: 250; bottom: 20px; left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 11px 15px; border-radius: 12px; color: white; background: var(--plum-dark); box-shadow: var(--shadow); font-size: 10px; transition: all .2s; }
+    .toast.visible { opacity: 1; transform: translate(-50%, 0); }
+    body.focus-mode main { width: min(640px, calc(100% - 32px)); margin-top: 22px; }
+    body.focus-mode .intro, body.focus-mode .brain-panel { display: none; }
+    body.focus-mode .workspace { display: block; }
+    body.focus-mode .focus-card { padding: 24px; }
+    .back-button { display: none; }
+    body.focus-mode .back-button { display: inline-flex; margin-bottom: 14px; }
+    .gate-overlay { display: none; position: fixed; inset: 0; z-index: 300; background: rgba(42,24,56,.65); align-items: center; justify-content: center; padding: 18px; }
+    .gate-overlay.visible { display: flex; }
+    .gate-card { width: min(390px, 100%); background: white; border-radius: 18px; padding: 24px; }
+    .gate-error { color: var(--danger); font-size: 10px; min-height: 16px; }
+    @media (max-width: 820px) {
+      .header-inner { width: calc(100% - 28px); grid-template-columns: 1fr auto; gap: 9px 14px; padding: 10px 0; }
+      .brand { grid-column: 1; grid-row: 1; }
+      .header-actions { grid-column: 2; grid-row: 1; }
+      .today { grid-column: 1 / -1; grid-row: 2; padding-bottom: 1px; }
+      .app-pill { display: none; }
+      .break-banner { top: 112px; padding: 10px 14px; }
+      main { width: calc(100% - 28px); margin-top: 20px; }
+      .intro { display: block; }
+      .preset-shortcuts { justify-content: flex-start; margin-top: 14px; }
+      .workspace { grid-template-columns: 1fr; }
+      .focus-column { grid-row: 1; }
+      .brain-panel { grid-row: 2; }
+      .quote-footer { width: calc(100% - 28px); }
+    }
+    @media (max-width: 500px) {
+      .brand-mark { width: 38px; }
+      .brand-name { font-size: 13px; }
+      .header-inner { min-height: 0; }
+      .streak-pill { font-size: 9px; padding: 8px 9px; }
+      #installButton { font-size: 9px; padding: 9px 10px; }
+      .panel, .focus-card { padding: 17px; border-radius: 17px; }
+      .form-row { align-items: stretch; flex-direction: column; gap: 0; }
+      .form-row > .button { width: 100%; margin-top: 0; }
+      .timer-area { gap: 12px; }
+      .timer-ring { width: 125px; height: 125px; }
+      .timer-time { font-size: 23px; }
+      .timer-controls { max-width: 160px; }
+      .timer-button-row .button { padding-inline: 5px; }
+      .focus-bottom { align-items: stretch; flex-direction: column; }
+      .focus-bottom .button { width: 100%; }
+      .break-banner.visible { flex-wrap: wrap; gap: 7px; }
+      .break-message { flex-basis: 100%; }
+      .break-actions { margin-left: auto; }
+      .phase-items { padding-left: 39px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="header-inner">
+      <div class="brand" aria-label="calmtools studio">
+        <svg class="brand-mark" viewBox="0 0 52 46" aria-hidden="true">
+          <rect x="2" y="31" width="13" height="13" rx="4" fill="var(--step-1)"/>
+          <rect x="16" y="22" width="13" height="22" rx="4" fill="var(--step-2)"/>
+          <rect x="30" y="12" width="13" height="32" rx="4" fill="var(--plum)"/>
+          <rect x="36" y="2" width="13" height="10" rx="4" fill="var(--amber)"/>
+        </svg>
+        <div class="brand-name">calmtools<span>studio</span></div>
+        <span class="app-pill">SMALL WINS · v2.4 · Focus Tool</span>
+      </div>
+      <div class="today">
+        <div class="today-top"><span class="today-title">Today's Wins</span><span class="milestone" id="milestone">One small thing is enough</span></div>
+        <div class="step-bar" id="stepBar" role="img" aria-label="0 of 12 wins today"></div>
+      </div>
+      <div class="header-actions">
+        <span class="streak-pill" id="streakPill">🔥 0 day streak</span>
+        <button class="button small" id="installButton" type="button">＋ Add to Home</button>
+      </div>
+    </div>
+  </header>
+  <aside class="break-banner" id="breakBanner" aria-live="polite">
+    <div class="break-message"><strong>Lovely work — your break is ready.</strong><span id="rewardText">Take a moment for yourself.</span></div>
+    <div class="break-actions">
+      <button class="button amber small" id="startBreakButton" type="button">Start 5m Break</button>
+      <button class="button subtle small" id="dismissBreakButton" type="button">Dismiss</button>
+    </div>
+  </aside>
+
+  <main>
+    <section class="intro">
+      <div>
+        <div class="eyebrow">A softer way to get started</div>
+        <h1>Small steps count.</h1>
+        <p>Get it out of your head, find one kind next step, and let that be enough for now.</p>
+      </div>
+      <div class="preset-shortcuts" aria-label="Quick start routines">
+        <button class="pill-button" data-preset="sunday" type="button">Sunday Reset</button>
+        <button class="pill-button" data-preset="sleep" type="button">Sleep Routine</button>
+        <button class="pill-button" data-preset="room" type="button">One-Room Reset</button>
+        <button class="pill-button" id="moreResetsButton" type="button">＋ More Resets</button>
+        <button class="pill-button" id="examplesButton" type="button">Load Examples</button>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel brain-panel" aria-labelledby="brainTitle">
+        <div class="panel-heading">
+          <div><div class="section-label">1. Brain Dump &amp; Triage</div><h2 id="brainTitle">What’s on your mind?</h2>
+            <div class="quiet-copy">No need to sort it all. Just choose one place to begin.</div>
+          </div>
+          <span class="tag" id="taskCount">0 tasks</span>
+        </div>
+        <form id="taskForm">
+          <div class="input-block">
+            <label class="field-label" for="taskInput">Main task</label>
+            <input class="text-input" id="taskInput" name="task" maxlength="160" placeholder="e.g. Clear the kitchen counter" required>
+          </div>
+          <div class="input-block">
+            <label class="field-label" for="tinyStepInput">First tiny step <span style="font-weight:400">(optional)</span></label>
+            <input class="text-input" id="tinyStepInput" maxlength="160" placeholder="e.g. Put one cup in the sink">
+          </div>
+          <div class="form-row">
+            <div class="input-block">
+              <span class="field-label">Energy today</span>
+              <div class="energy-row" role="group" aria-label="Task energy">
+                <button class="energy-choice" type="button" data-energy="low" aria-pressed="true">☁ Low Energy</button>
+                <button class="energy-choice" type="button" data-energy="med" aria-pressed="false">☀ Normal</button>
+              </div>
+            </div>
+            <button class="button" type="submit">＋ Add task</button>
+          </div>
+        </form>
+        <div class="form-actions">
+          <label class="switch-line"><input id="lowOnlyToggle" type="checkbox"> Low-Energy Mode Only</label>
+          <button class="button secondary small" id="pickButton" type="button">Pick One For Me</button>
+        </div>
+        <div class="task-list-title"><strong>Your task list</strong><span id="listCount">0 showing</span></div>
+        <p class="filter-note" id="filterNote" aria-live="polite"></p>
+        <div class="task-list" id="taskList"></div>
+      </section>
+
+      <section class="focus-column" aria-label="Focus card and timer">
+        <div class="focus-card" id="focusCard">
+          <button class="button subtle small back-button" id="backButton" type="button">← Back to Task List</button>
+          <div id="focusContent"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="quote-footer">
+    <button class="quote-pill" id="quoteButton" type="button"><strong>SMALL WINS NOTE</strong> · <span id="quoteText"></span> <span aria-hidden="true">↻</span></button>
+    <div class="copyright">calmtools studio · a little progress is still progress</div>
+  </footer>
+
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="modal">
+      <div class="modal-head"><h2 id="installTitle">Keep Small Wins close</h2><button class="icon-button" data-close-modal="installModal" aria-label="Close">✕</button></div>
+      <p class="modal-copy" id="installIntro">Add this page to your home screen for a calm little place to land.</p>
+      <div id="installInstructions"></div>
+      <div class="modal-actions"><button class="button subtle" data-close-modal="installModal" type="button">Maybe later</button></div>
+    </div>
+  </div>
+  <div class="gate-overlay" id="gate">
+    <form class="gate-card" id="gateForm">
+      <div class="modal-head"><h2>Unlock Small Wins</h2><button class="icon-button" type="button" id="closeGate" aria-label="Close">✕</button></div>
+      <p class="modal-copy">Enter your license key to continue.</p>
+      <input class="text-input" id="licenseKey" autocomplete="off" placeholder="License key" required>
+      <p class="gate-error" id="gateError" aria-live="polite"></p>
+      <button class="button" type="submit">Verify license</button>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+    // const ENABLE_GATE = true;
+    const ENABLE_GATE = false;
+    const STORAGE = {
+      tasks: "sw_demo_tasks_v1",
+      wins: "sw_demo_wins_v1",
+      focus: "sw_demo_focus_mins_v1",
+      license: "sw_demo_license_v1",
+      settings: "sw_demo_settings_v1"
+    };
+    const STEPS_PER_BREAK = 4;
+    const BREAK_GOAL_MINS = 25;
+    const SMALL_WINS_QUOTES = [
+      "You don’t have to do it all. Just the next little thing.",
+      "Starting counts. Pausing counts. You count.",
+      "Done is a direction, not a destination.",
+      "A tiny step is still a step forward.",
+      "Rest is part of the rhythm, not a reward you have to earn.",
+      "You’re allowed to make it easier for yourself.",
+      "Progress can be quiet and still be real.",
+      "One thing at a time is enough."
+    ];
+    const BREAK_REWARDS = [
+      "Have a cool glass of water or a cosy cup of tea.",
+      "Step outside for a little fresh air.",
+      "Let your shoulders drop and have a gentle stretch.",
+      "Rinse your face with cool water and reset.",
+      "Put on one upbeat song and enjoy it.",
+      "Give a pet, or someone you love, a little hug.",
+      "Find a crunchy snack and take a few slow bites.",
+      "Close your eyes and enjoy a minute of quiet."
+    ];
+    const PHASE_PRESETS = {
+      sunday: {
+        title: "Sunday Night Reset", energy: "low", suggestedMins: 15, badge: "Weekly reset",
+        completeNote: "The week is gently put away. You’ve made room for a fresh start.",
+        phases: [
+          ["Close the Week", "A soft landing for the week behind you.", ["Write down anything still on your mind", "Choose one thing that can wait"]],
+          ["Reset the Space", "A little breathing room is plenty.", ["Clear one visible surface", "Put away a few things that have a home"]],
+          ["Prep Tomorrow", "Make the first step easier for future you.", ["Check tomorrow’s calendar", "Set out one thing you’ll need"]],
+          ["Switch Off", "You can let today be done.", ["Dim a light or lower the volume", "Take one slow breath before bed"]]
+        ]
+      },
+      sleep: {
+        title: "Sleep Routine", energy: "low", suggestedMins: 10, badge: "Evening routine",
+        completeNote: "Everything is ready for rest. You can leave the rest until tomorrow.",
+        phases: [
+          ["Dim & Slow", "Let the day get a little quieter.", ["Dim the lights", "Set your phone to quiet or do not disturb"]],
+          ["Personal Care", "A few familiar comforts are enough.", ["Brush your teeth", "Wash your face or do one small care step"]],
+          ["Cozy Bedroom", "Make the landing spot feel kind.", ["Put water by the bed", "Move one thing off the pillow or blanket"]],
+          ["Lights Out", "You don’t need to solve anything else tonight.", ["Get comfortable", "Let your eyes rest"]]
+        ]
+      },
+      room: {
+        title: "One-Room Reset", energy: "med", suggestedMins: 25, badge: "Home reset",
+        completeNote: "This room has a little more room to breathe. That’s a real win.",
+        phases: [
+          ["Start Here", "Pick one small area, not the whole room.", ["Choose a surface or corner", "Bring a rubbish bag or basket"]],
+          ["Clear", "Only the obvious things for now.", ["Collect visible rubbish", "Gather dishes or cups"]],
+          ["Clean", "A quick pass is enough.", ["Wipe one surface", "Spot-clean one small area"]],
+          ["Put Back", "Give a few things a place to land.", ["Return items that have an easy home", "Put the rest together in one basket"]],
+          ["Finish", "Notice what feels a little better.", ["Take the bag or basket out of the room", "Stop when your timer ends"]]
+        ]
+      },
+      car: {
+        title: "Car Reset", energy: "low", suggestedMins: 15, badge: "Car reset",
+        completeNote: "Your car has a little more breathing room. Good enough is good.",
+        phases: [
+          ["Get Ready", "Take only what you need with you.", ["Bring a small rubbish bag", "Park somewhere comfortable"]],
+          ["Gather Rubbish", "Look at the easy-to-reach spots.", ["Collect wrappers and receipts", "Check the cup holders"]],
+          ["Bring Things In", "Only remove what belongs elsewhere.", ["Take out cups or dishes", "Bring one bag or item indoors"]],
+          ["Quick Tidy", "A little order changes the feel.", ["Straighten the front seat", "Put essentials back where you like them"]],
+          ["Finish", "No deep clean needed today.", ["Take the rubbish to a bin", "Close the doors and call it done"]]
+        ]
+      },
+      fridge: {
+        title: "Fridge Clear-Out", energy: "low", suggestedMins: 15, badge: "Kitchen reset",
+        completeNote: "You made the next meal a little easier. That’s plenty.",
+        phases: [
+          ["Settle In", "Keep this to one shelf if you want.", ["Grab a rubbish bag", "Choose one shelf or door section"]],
+          ["Clear Out", "Check only what’s easy to see.", ["Remove obvious empty containers", "Set aside anything clearly spoiled"]],
+          ["Wipe", "A quick wipe is enough.", ["Wipe one shelf or drawer", "Put the shelf items nearby"]],
+          ["Put Back", "Group a few things in a useful way.", ["Return the items you’re keeping", "Put frequently used things within reach"]],
+          ["Finish", "Your fridge doesn’t need to be perfect.", ["Take rubbish to the bin", "Choose one easy thing for your next meal"]]
+        ]
+      },
+      laundry: {
+        title: "Laundry Mountain", energy: "low", suggestedMins: 20, badge: "Laundry reset",
+        completeNote: "The laundry is in a better place than it was. That is enough for today.",
+        phases: [
+          ["Start Here", "Pick the kindest next step.", ["Find one laundry basket", "Choose one load or one small pile"]],
+          ["Sort", "Keep sorting simple.", ["Separate only obvious colours or delicates", "Check pockets if needed"]],
+          ["Wash", "Let the machine do the heavy lifting.", ["Load the washer", "Add detergent and start a cycle"]],
+          ["Dry", "Future you can finish one small part.", ["Move a finished load to the dryer or rack", "Set a gentle reminder if helpful"]],
+          ["Finish", "Folding can be a separate task.", ["Put one item away or leave the clean basket together", "Take a small breath"]]
+        ]
+      },
+      inbox: {
+        title: "Inbox & Paperwork Triage", energy: "low", suggestedMins: 15, badge: "Admin reset",
+        completeNote: "You gave your attention a clearer landing place. The rest can wait.",
+        phases: [
+          ["Open Gently", "You only need to look, not solve it all.", ["Open your inbox or paper pile", "Set a short timer"]],
+          ["Spot the Urgent", "Look for one real deadline.", ["Find anything due today or tomorrow", "Flag or set aside one urgent item"]],
+          ["Clear Easy Wins", "Only do the very quick ones.", ["Archive or recycle obvious clutter", "Reply to one message that takes under two minutes"]],
+          ["Make a List", "Write down what needs a longer focus.", ["Choose up to three follow-ups", "Add one next step for the biggest item"]],
+          ["Close It", "You can leave the inbox for now.", ["Close the tab or put papers away", "Notice that you showed up"]]
+        ]
+      },
+      goBag: {
+        title: "Go-Bag Prep", energy: "low", suggestedMins: 10, badge: "Ready to go",
+        completeNote: "You made leaving a little easier for yourself. Nicely done.",
+        phases: [
+          ["Choose a Landing Spot", "Pick the bag you already use.", ["Find your usual bag", "Put it by the door or your usual spot"]],
+          ["Everyday Essentials", "Just the things you reach for.", ["Add wallet and keys", "Add phone charger or headphones"]],
+          ["Plan for Today", "Check what this outing actually needs.", ["Add any tickets or documents", "Check the weather for one useful extra"]],
+          ["Comfort", "A small comfort can help.", ["Add water or a snack if useful", "Add medication or personal essentials"]],
+          ["Finish", "Ready enough is ready.", ["Put the bag where you’ll see it", "Take one look at tomorrow’s first step"]]
+        ]
+      },
+      lifeAdmin: {
+        title: "Brain-Fog Life Admin Reset", energy: "low", suggestedMins: 10, badge: "Life admin",
+        completeNote: "You’ve turned a foggy cloud into one or two clear next steps. That counts.",
+        phases: [
+          ["Empty Your Head", "Get it out of your working memory.", ["Write down the admin tasks on your mind", "Circle one thing that matters soon"]],
+          ["Find the Facts", "Only gather what you need to begin.", ["Find one relevant email or document", "Note any deadline or reference number"]],
+          ["Choose One Step", "Make the task smaller than it feels.", ["Write a first action that takes ten minutes or less", "Set a reminder if a date matters"]],
+          ["Do or Schedule", "Either choice is a win.", ["Complete one tiny admin action or book time", "Put needed materials in one place"]],
+          ["Close the Loop", "Let the rest wait safely.", ["Write down the next step", "Take a slow breath and stop"]]
+        ]
+      },
+      dishwasherEmpty: {
+        title: "Empty the dishwasher", energy: "low", suggestedMins: 5, badge: "Kitchen",
+        completeNote: "The clean dishes are away. You just made the next kitchen moment easier.",
+        phases: [["Unload the easy things", "Start with what has a clear home.", ["Put away cups and glasses", "Put away plates and bowls"]], ["Finish the load", "Anything you do counts.", ["Put away cutlery", "Leave tricky items for later if needed"]]]
+      },
+      dishwasherLoad: {
+        title: "Load the dishwasher", energy: "low", suggestedMins: 5, badge: "Kitchen",
+        completeNote: "A load is ready to go. That’s a solid small win.",
+        phases: [["Gather dishes", "Start with the dishes nearest you.", ["Collect dishes from one surface", "Scrape off any large food scraps"]], ["Load & start", "It doesn’t need to be perfectly arranged.", ["Load the dishwasher", "Add detergent and start it if ready"]]]
+      },
+      foodShop: {
+        title: "Do the food shop", energy: "med", suggestedMins: 25, badge: "Errands",
+        completeNote: "You’ve taken care of future-you. Nicely done.",
+        phases: [["Make it easier", "A short list is a useful list.", ["Check what you already have", "Write down a few meals or basics"]], ["Get ready", "Make the leaving part gentler.", ["Choose a shop and time", "Grab bags, wallet, and keys"]], ["Shop & return", "One aisle at a time is fine.", ["Get the essentials first", "Put chilled items away when home"]]]
+      },
+      doomPile: {
+        title: "Tackle the 'doom pile' on the chair", energy: "low", suggestedMins: 10, badge: "Home",
+        completeNote: "The chair is a little clearer. You didn’t need to solve every item today.",
+        phases: [["Make a landing zone", "Use a basket or a clear patch of floor.", ["Set out one empty basket", "Choose just the chair pile"]], ["Sort a little", "Only make easy decisions first.", ["Put obvious rubbish in the bin", "Move laundry into a hamper"]], ["Close it down", "Unclear things can stay together.", ["Put away a few items with clear homes", "Gather the rest into one basket"]]]
+      },
+      messages: {
+        title: "Reply to overdue messages", energy: "low", suggestedMins: 5, badge: "Messages",
+        completeNote: "You showed up for someone. A short reply is still a real reply.",
+        phases: [["Pick one", "You only need one conversation.", ["Open your messages", "Choose the easiest person to reply to"]], ["Send something kind", "It doesn’t need to be perfect.", ["Write a short honest reply", "Send it, or save a draft"]]]
+      },
+      worktop: {
+        title: "Reset the kitchen worktop", energy: "low", suggestedMins: 10, badge: "Kitchen",
+        completeNote: "You’ve made a little space to work with. Lovely.",
+        phases: [["Clear the obvious", "Start with rubbish and dishes.", ["Throw away visible rubbish", "Move cups and dishes to the sink"]], ["Make some space", "Choose one patch of counter.", ["Put away a few things with clear homes", "Group remaining items together"]], ["Quick finish", "A small wipe is a fresh start.", ["Wipe one clear patch", "Stop when it feels easier"]]]
+      },
+      adminEmail: {
+        title: "Sort the admin / emails backlog", energy: "low", suggestedMins: 15, badge: "Admin",
+        completeNote: "You’ve found a starting point. The backlog is not a measure of you.",
+        phases: [["Open one place", "Choose inbox or one paperwork pile.", ["Open the one place you want to sort", "Set a short timer"]], ["Triage gently", "Look for quick and urgent, not everything.", ["Mark one urgent item", "Archive or discard a few obvious items"]], ["Choose a next step", "Leave yourself a clear breadcrumb.", ["Write down one follow-up", "Close the inbox when the timer ends"]]]
+      },
+      laundryLoad: {
+        title: "Start a laundry load", energy: "low", suggestedMins: 5, badge: "Laundry",
+        completeNote: "The machine is doing its thing now. You can let it carry the next step.",
+        phases: [["Gather a load", "One basket is plenty.", ["Pick up one load of laundry", "Check for anything that needs special care"]], ["Start the machine", "It doesn’t need to be a full load.", ["Put clothes in the washer", "Add detergent and press start"]]]
+      }
+    };
+    const MORE_RESET_IDS = ["car", "fridge", "laundry", "inbox", "goBag", "lifeAdmin"];
+    const EXAMPLE_IDS = ["dishwasherEmpty", "dishwasherLoad", "foodShop", "doomPile", "messages", "worktop", "adminEmail", "laundryLoad"];
+
+    const todayKey = () => {
+      const date = new Date();
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    };
+    const uid = () => "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    const safeRead = (key, fallback) => {
+      try { const value = localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); }
+      catch (error) { console.warn("Could not read saved Small Wins data.", error); return fallback; }
+    };
+    const save = (key, value) => {
+      try { localStorage.setItem(key, JSON.stringify(value)); }
+      catch (error) { showToast("Couldn’t save just now. Check your browser storage."); console.error("Could not save Small Wins data.", error); }
+    };
+    const makePreset = (presetId) => {
+      const preset = PHASE_PRESETS[presetId];
+      return {
+        id: uid(), presetId, title: preset.title, energy: preset.energy, suggestedMins: preset.suggestedMins,
+        badge: preset.badge, completeNote: preset.completeNote,
+        minis: preset.phases.flatMap((phase, index) => phase[2].map(text => ({
+          text, done: false, phase: index + 1, phaseTitle: phase[0], cue: phase[1]
+        })))
+      };
+    };
+    const starterTasks = () => [makePreset("sunday"), makePreset("sleep")];
+    let tasks = safeRead(STORAGE.tasks, null);
+    if (!Array.isArray(tasks)) { tasks = starterTasks(); save(STORAGE.tasks, tasks); }
+    let winsByDay = safeRead(STORAGE.wins, {});
+    if (!winsByDay || typeof winsByDay !== "object" || Array.isArray(winsByDay)) winsByDay = {};
+    let focusByDay = safeRead(STORAGE.focus, {});
+    if (!focusByDay || typeof focusByDay !== "object" || Array.isArray(focusByDay)) focusByDay = {};
+    let settings = safeRead(STORAGE.settings, { energy: "low", quoteDeck: [], rewardDeck: [], dismissedBreaks: 0 });
+    const currentDay = todayKey();
+    const dayWins = () => Number(winsByDay[currentDay] || 0);
+    const dayFocus = () => Number(focusByDay[currentDay] || 0);
+    let selectedId = null;
+    let editingId = null;
+    let selectedEnergy = settings.energy === "med" ? "med" : "low";
+    let phaseOverrides = {};
+    let expandAll = false;
+    let timerInterval = null;
+    let timerTotalSeconds = 0;
+    let timerRemaining = 0;
+    let timerRunning = false;
+    let timerIsBreak = false;
+    let deferredInstallPrompt = null;
+    let toastTimer = null;
+
+    const byId = id => document.getElementById(id);
+    const html = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    function showToast(message) {
+      const toast = byId("toast"); toast.textContent = message; toast.classList.add("visible");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("visible"), 2600);
+    }
+    function persistTasks() { save(STORAGE.tasks, tasks); }
+    function persistSettings() { save(STORAGE.settings, settings); }
+    function recordWin() {
+      winsByDay[currentDay] = dayWins() + 1; save(STORAGE.wins, winsByDay); updateHeader();
+      const count = dayWins();
+      if (count % STEPS_PER_BREAK === 0) unlockBreak();
+    }
+    function isTaskCompleted(task) { return Array.isArray(task.minis) && task.minis.length > 0 && task.minis.every(mini => mini.done); }
+    function selectedTask() { return tasks.find(task => task.id === selectedId) || null; }
+    function suggestedDuration(task) {
+      if (task && Number(task.suggestedMins)) return Number(task.suggestedMins);
+      return task?.energy === "low" ? 5 : 15;
+    }
+    function updateHeader() {
+      const wins = dayWins();
+      byId("stepBar").innerHTML = Array.from({ length: 12 }, (_, i) => `<span class="step-block ${i < Math.min(wins, 12) ? "filled" : ""}"></span>`).join("");
+      byId("stepBar").setAttribute("aria-label", `${wins} wins today`);
+      byId("milestone").textContent = wins >= 12 ? "Full bar! ★" : wins >= 9 ? "Bonus!" : wins >= 6 ? "Rolling" : wins >= 3 ? "Warmed up" : "One small thing is enough";
+      let streak = 0;
+      const checkDate = new Date();
+      if (!winsByDay[currentDay]) checkDate.setDate(checkDate.getDate() - 1);
+      while (winsByDay[`${checkDate.getFullYear()}-${String(checkDate.getMonth() + 1).padStart(2, "0")}-${String(checkDate.getDate()).padStart(2, "0")}`] > 0) {
+        streak += 1; checkDate.setDate(checkDate.getDate() - 1);
+      }
+      byId("streakPill").textContent = `🔥 ${streak} day ${streak === 1 ? "streak" : "streak"}`;
+    }
+    function renderTaskList() {
+      const filterLow = byId("lowOnlyToggle").checked;
+      const visible = tasks.filter(task => !filterLow || task.energy === "low");
+      byId("taskCount").textContent = `${tasks.length} ${tasks.length === 1 ? "task" : "tasks"}`;
+      byId("listCount").textContent = `${visible.length} showing`;
+      byId("filterNote").textContent = filterLow ? "Showing low-energy tasks only." : "";
+      if (!visible.length) {
+        const isEmpty = tasks.length === 0;
+        byId("taskList").innerHTML = isEmpty
+          ? `<div class="empty-state"><strong>Nothing to untangle yet.</strong><p>Start with one tiny step, or borrow a gentle routine.</p><div class="empty-presets"><button class="pill-button" data-preset="sunday" type="button">Sunday Reset</button><button class="pill-button" data-preset="sleep" type="button">Sleep Routine</button><button class="pill-button" id="emptyMoreButton" type="button">＋ More Resets</button><button class="pill-button" id="emptyExamplesButton" type="button">Load Examples</button></div></div>`
+          : `<div class="empty-state"><strong>No low-energy tasks just now.</strong><p>Turn off the filter to see the rest of your list.</p></div>`;
+        attachPresetButtons();
+        const more = byId("emptyMoreButton"); if (more) more.addEventListener("click", addMoreResets);
+        const examples = byId("emptyExamplesButton"); if (examples) examples.addEventListener("click", addExamples);
+        return;
+      }
+      byId("taskList").innerHTML = visible.map(task => {
+        const complete = isTaskCompleted(task);
+        const total = task.minis?.length || 0;
+        const done = total ? task.minis.filter(mini => mini.done).length : 0;
+        const summary = total
+          ? task.minis.some(mini => Number(mini.phase) > 1)
+            ? `<span class="tag">${html(task.badge || "Routine")} · ${done}/${total} steps done</span>`
+            : task.minis.map((mini, i) => `<span class="tag ${mini.done ? "done" : ""}">${mini.done ? "✓ " : ""}${html(mini.text.length > 20 ? mini.text.slice(0, 18) + "…" : mini.text)}</span>`).join("")
+          : `<span class="tag">${html(task.badge || `${task.suggestedMins || 5} min focus`)}</span>`;
+        return `<div class="task-entry"><div class="task-row" data-row="${html(task.id)}">
+          <button class="task-open" data-select="${html(task.id)}" type="button" aria-label="Focus on ${html(task.title)}">
+            <span class="play-dot">▶</span><span class="task-copy"><span class="task-name">${html(task.title)}</span><span class="task-meta">${summary}<span class="tag ${task.energy === "low" ? "low" : ""}">${task.energy === "low" ? "Low energy" : "Normal"}</span>${complete ? '<span class="tag done">Complete ★</span>' : ""}</span></span>
+          </button>
+          <div class="task-actions"><button class="icon-button" data-edit="${html(task.id)}" type="button" aria-label="Edit ${html(task.title)}">✎</button><button class="icon-button delete" data-delete="${html(task.id)}" type="button" aria-label="Delete ${html(task.title)}">✕</button></div>
+        </div>${editingId === task.id ? inlineEditorMarkup(task) : ""}</div>`;
+      }).join("");
+      byId("taskList").querySelectorAll("[data-select]").forEach(button => button.addEventListener("click", () => selectTask(button.dataset.select)));
+      byId("taskList").querySelectorAll("[data-edit]").forEach(button => button.addEventListener("click", () => {
+        editingId = editingId === button.dataset.edit ? null : button.dataset.edit;
+        renderTaskList();
+        byId("taskList").querySelector(".inline-task-name")?.focus();
+      }));
+      byId("taskList").querySelectorAll("[data-delete]").forEach(button => button.addEventListener("click", () => deleteTask(button.dataset.delete)));
+      byId("taskList").querySelectorAll("[data-inline-form]").forEach(form => form.addEventListener("submit", saveInlineEdit));
+      byId("taskList").querySelectorAll("[data-cancel-edit]").forEach(button => button.addEventListener("click", () => { editingId = null; renderTaskList(); }));
+      byId("taskList").querySelectorAll("[data-add-inline-step]").forEach(button => button.addEventListener("click", () => {
+        const row = document.createElement("div"); row.className = "edit-step-row";
+        row.innerHTML = `<input class="text-input" data-inline-step="new" maxlength="160" aria-label="New step" placeholder="A small next step"><button class="icon-button delete" type="button" aria-label="Remove step">✕</button>`;
+        row.querySelector("button").addEventListener("click", () => row.remove());
+        button.previousElementSibling.appendChild(row); row.querySelector("input").focus();
+      }));
+      byId("taskList").querySelectorAll("[data-remove-inline-step]").forEach(button => button.addEventListener("click", () => button.closest(".edit-step-row").remove()));
+    }
+    function inlineEditorMarkup(task) {
+      return `<form class="inline-editor" data-inline-form="${html(task.id)}">
+        <label class="field-label">Task name<input class="text-input inline-task-name" data-inline-name maxlength="160" value="${html(task.title)}" required></label>
+        <div class="edit-phase"><label class="field-label">Energy<select class="select-input" data-inline-energy><option value="low" ${task.energy === "low" ? "selected" : ""}>Low Energy</option><option value="med" ${task.energy === "med" ? "selected" : ""}>Normal</option></select></label>
+        <label class="field-label">Focus minutes<select class="select-input" data-inline-minutes>${[5, 10, 15, 20, 25].map(min => `<option ${Number(task.suggestedMins || 5) === min ? "selected" : ""}>${min}</option>`).join("")}</select></label></div>
+        <label class="field-label">Summary badge<input class="text-input" data-inline-badge maxlength="40" value="${html(task.badge || "")}" placeholder="Optional"></label>
+        <label class="field-label" style="margin-top:9px">Completion note<input class="text-input" data-inline-note maxlength="180" value="${html(task.completeNote || "")}"></label>
+        <div class="field-label" style="margin-top:10px">Steps <span style="font-weight:400">(phase details are kept as-is)</span></div>
+        <div class="edit-steps">${(task.minis || []).map((mini, index) => `<div class="edit-step-row"><input class="text-input" data-inline-step="${index}" value="${html(mini.text)}" maxlength="160" aria-label="Step ${index + 1}"><button class="icon-button delete" data-remove-inline-step type="button" aria-label="Remove step ${index + 1}">✕</button></div>`).join("")}</div>
+        <button class="button secondary small" data-add-inline-step type="button">＋ Add a step</button>
+        <div class="inline-editor-actions"><button class="button subtle small" data-cancel-edit type="button">Cancel</button><button class="button small" type="submit">Save changes</button></div>
+      </form>`;
+    }
+    function renderFocus() {
+      const task = selectedTask();
+      const container = byId("focusContent");
+      if (!task) {
+        container.innerHTML = `<div class="nothing-selected"><div class="nothing-icon">✳</div><div class="focus-kicker">2. Your focus card</div><h2>One thing, gently.</h2><p>Choose a task to make a little space around it. Or let us pick a kind first step for you.</p><button class="button" id="focusPickButton" type="button">Pick One For Me</button></div>`;
+        byId("focusPickButton").addEventListener("click", pickTask);
+        return;
+      }
+      const minis = Array.isArray(task.minis) ? task.minis : [];
+      const phases = [...new Set(minis.map(mini => Number(mini.phase) || 1))].sort((a, b) => a - b);
+      const complete = isTaskCompleted(task);
+      let checklistHtml = "";
+      if (minis.length && phases.length > 1) {
+        const firstIncomplete = phases.find(phase => minis.some(mini => (Number(mini.phase) || 1) === phase && !mini.done));
+        checklistHtml = `<div class="phase-toolbar"><strong>A few gentle steps</strong><button class="text-link" id="phaseToggle" type="button">${expandAll ? "Focus current phase only" : "Expand all phases"}</button></div><div class="phase-list">${phases.map((phase, phaseIndex) => {
+          const phaseItems = minis.filter(mini => (Number(mini.phase) || 1) === phase);
+          const first = phaseItems[0] || {};
+          const phaseComplete = phaseItems.every(mini => mini.done);
+          const title = first.phaseTitle || `Part ${phase}`;
+          const cue = first.cue || "";
+          const manual = phaseOverrides[`${task.id}:${phase}`];
+          const expanded = manual === undefined ? (expandAll || (!phaseComplete && phase === firstIncomplete)) : manual;
+          return `<div class="phase-card ${expanded ? "expanded" : ""} ${phaseComplete ? "phase-complete" : ""} ${!phaseComplete && phase === firstIncomplete ? "current" : ""}">
+            <button class="phase-heading" data-phase="${phase}" type="button" aria-expanded="${expanded}">
+              <span class="phase-number">${phaseComplete ? "✓" : `p${phaseIndex + 1}`}</span><span class="phase-title-wrap"><span class="phase-title">${html(title)}</span>${cue ? `<span class="phase-cue">${html(cue)}</span>` : ""}</span>
+              <span class="phase-count">${phaseItems.filter(mini => mini.done).length}/${phaseItems.length}${phaseComplete ? '<span class="phase-check"> ✓</span>' : ""}</span><span class="chevron">⌄</span>
+            </button>
+            ${expanded ? `<div class="phase-items">${phaseItems.map((mini, index) => miniMarkup(task, mini, minis.indexOf(mini))).join("")}</div>` : ""}
+          </div>`;
+        }).join("")}</div>`;
+      } else if (minis.length) {
+        checklistHtml = `<div class="phase-toolbar"><strong>One small step at a time</strong><span class="tag">${minis.filter(mini => mini.done).length}/${minis.length}</span></div><div class="simple-minis">${minis.map(mini => miniMarkup(task, mini, minis.indexOf(mini))).join("")}</div>`;
+      } else {
+        checklistHtml = `<div class="quiet-copy" style="margin:5px 0 12px">No checklist needed. Your first step can be as small as starting.</div>`;
+      }
+      const duration = suggestedDuration(task);
+      if (!timerRunning && !timerIsBreak && timerRemaining === 0 && timerTotalSeconds === 0) setTimer(duration * 60, false, false);
+      container.innerHTML = `
+        <div class="focus-head"><div><div class="focus-kicker">2. Focus card</div><h2>${html(task.title)}</h2><div class="focus-detail">${html(task.badge || "A little focus")} · ${duration} min suggested · ${task.energy === "low" ? "Low energy" : "Normal energy"}</div></div><span class="tag">${complete ? "Complete ★" : `${minis.length ? minis.filter(mini => mini.done).length + "/" + minis.length + " steps" : "One focus"}`}</span></div>
+        <div class="timer-area"><div class="timer-ring ${timerIsBreak ? "break" : ""}" id="timerRing"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="52"></circle><circle class="ring-progress" id="ringProgress" cx="60" cy="60" r="52"></circle></svg><div class="timer-readout"><span class="timer-time" id="timerReadout">05:00</span><span class="timer-caption" id="timerCaption">${timerIsBreak ? "break time" : "focus time"}</span></div></div>
+          <div class="timer-controls"><div class="preset-label">Choose a gentle timer</div><div class="preset-row">${[5, 10, 15, 25].map(min => `<button class="time-preset ${Math.round(timerTotalSeconds / 60) === min && !timerIsBreak ? "active" : ""}" type="button" data-minutes="${min}">${min} min</button>`).join("")}</div>
+            <div class="timer-button-row"><button class="button" id="timerStartButton" type="button">${timerRunning ? "Pause" : timerRemaining && timerRemaining < timerTotalSeconds ? "Resume" : "Start Focus"}</button><button class="button subtle" id="timerResetButton" type="button" aria-label="Reset timer">Reset ↻</button></div>
+          </div>
+        </div>
+        <div class="timer-message" id="timerMessage" aria-live="polite">${timerRunning ? "You’re here. That’s a good start." : ""}</div>
+        <hr class="focus-divider">
+        ${checklistHtml}
+        <div class="completion-note ${complete ? "visible" : ""}" id="completionNote">★ ${html(task.completeNote || "Every little step brought you here. Take a moment to notice.")}</div>
+        <div class="focus-bottom"><button class="button secondary" id="claimBreakButton" type="button">Claim 5m Break</button><button class="button subtle" id="pickAnotherButton" type="button">Pick Another ↻</button></div>`;
+      bindFocusControls(task);
+      updateTimerDisplay();
+    }
+    function miniMarkup(task, mini, index) {
+      return `<div class="mini-item"><input type="checkbox" id="mini-${html(task.id)}-${index}" data-mini="${index}" ${mini.done ? "checked" : ""}><label for="mini-${html(task.id)}-${index}">${html(mini.text)}</label></div>`;
+    }
+    function bindFocusControls(task) {
+      containerQuery("[data-phase]").forEach(button => button.addEventListener("click", () => {
+        const key = `${task.id}:${button.dataset.phase}`;
+        phaseOverrides[key] = !button.getAttribute("aria-expanded") || button.getAttribute("aria-expanded") !== "true";
+        renderFocus();
+      }));
+      containerQuery("[data-mini]").forEach(input => input.addEventListener("change", () => {
+        const mini = task.minis[Number(input.dataset.mini)];
+        if (!mini) return;
+        mini.done = input.checked;
+        if (input.checked) { recordWin(); playChime(); }
+        persistTasks(); renderTaskList(); renderFocus();
+        if (isTaskCompleted(task)) { playChime(); showToast("Every step done. Let that win land. ★"); }
+      }));
+      const phaseToggle = byId("phaseToggle");
+      if (phaseToggle) phaseToggle.addEventListener("click", () => { expandAll = !expandAll; phaseOverrides = {}; renderFocus(); });
+      byId("timerStartButton").addEventListener("click", toggleTimer);
+      byId("timerResetButton").addEventListener("click", resetTimer);
+      byId("focusContent").querySelectorAll("[data-minutes]").forEach(button => button.addEventListener("click", () => {
+        if (timerRunning || timerIsBreak) return;
+        setTimer(Number(button.dataset.minutes) * 60, false, true);
+      }));
+      byId("claimBreakButton").addEventListener("click", () => unlockBreak(true));
+      byId("pickAnotherButton").addEventListener("click", pickTask);
+    }
+    function containerQuery(selector) { return byId("focusContent").querySelectorAll(selector); }
+    function selectTask(id) {
+      const task = tasks.find(item => item.id === id);
+      if (!task) return;
+      selectedId = id; phaseOverrides = {}; expandAll = false;
+      if (!timerRunning) setTimer(suggestedDuration(task) * 60, false, false);
+      document.body.classList.add("focus-mode");
+      renderFocus(); renderTaskList();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function leaveFocus() {
+      document.body.classList.remove("focus-mode");
+      selectedId = null;
+      if (!timerRunning) { timerIsBreak = false; setTimer(0, false, false); }
+      renderFocus(); renderTaskList();
+    }
+    function addTask(title, energy, tinyStep) {
+      const trimmed = title.trim();
+      if (!trimmed) return;
+      const task = { id: uid(), title: trimmed, energy, suggestedMins: energy === "low" ? 5 : 15, badge: "", completeNote: "", minis: [] };
+      if (tinyStep.trim()) task.minis.push({ text: tinyStep.trim(), done: false, phase: 1, phaseTitle: "First tiny step", cue: "Just this one thing is enough to begin." });
+      tasks.unshift(task); persistTasks(); renderTaskList(); renderFocus();
+    }
+    function addPreset(id) {
+      if (!PHASE_PRESETS[id]) return;
+      const preset = PHASE_PRESETS[id];
+      const existing = tasks.find(task => task.presetId === id || (task.title === preset.title && task.presetId));
+      if (existing) { showToast(`${preset.title} is already in your list.`); return; }
+      const task = makePreset(id); tasks.unshift(task); persistTasks(); renderTaskList(); renderFocus();
+      showToast(`${preset.title} added. No rush.`);
+    }
+    function attachPresetButtons() {
+      document.querySelectorAll("[data-preset]").forEach(button => {
+        button.onclick = () => addPreset(button.dataset.preset);
+      });
+    }
+    function addMoreResets() {
+      let count = 0; MORE_RESET_IDS.forEach(id => { if (!tasks.some(task => task.presetId === id)) { tasks.unshift(makePreset(id)); count++; } });
+      persistTasks(); renderTaskList(); renderFocus(); showToast(count ? `${count} gentle resets added.` : "You already have all six resets.");
+    }
+    function addExamples() {
+      let count = 0; EXAMPLE_IDS.forEach(id => { if (!tasks.some(task => task.presetId === id)) { tasks.unshift(makePreset(id)); count++; } });
+      persistTasks(); renderTaskList(); renderFocus(); showToast(count ? `${count} everyday examples added.` : "Your examples are already in the list.");
+    }
+    function pickTask() {
+      const filterLow = byId("lowOnlyToggle").checked;
+      const candidates = tasks.filter(task => !isTaskCompleted(task) && (!filterLow || task.energy === "low"));
+      if (!candidates.length) {
+        showToast("All caught up! ★");
+        if (!selectedTask()) renderFocus();
+        return;
+      }
+      const task = candidates[Math.floor(Math.random() * candidates.length)];
+      selectTask(task.id);
+    }
+    function deleteTask(id) {
+      const task = tasks.find(item => item.id === id);
+      if (!task) return;
+      tasks = tasks.filter(item => item.id !== id);
+      if (selectedId === id) leaveFocus();
+      persistTasks(); renderTaskList(); renderFocus(); showToast("Task removed.");
+    }
+    function saveInlineEdit(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const task = tasks.find(item => item.id === form.dataset.inlineForm); if (!task) return;
+      const oldMinis = task.minis || [];
+      const existingInputs = [...form.querySelectorAll("[data-inline-step]")];
+      const kept = existingInputs.filter(input => input.dataset.inlineStep !== "new").map(input => {
+        const original = oldMinis[Number(input.dataset.inlineStep)];
+        return original ? { ...original, text: input.value.trim() } : null;
+      }).filter(mini => mini && mini.text);
+      task.title = form.querySelector("[data-inline-name]").value.trim();
+      task.energy = form.querySelector("[data-inline-energy]").value;
+      task.suggestedMins = Number(form.querySelector("[data-inline-minutes]").value);
+      task.badge = form.querySelector("[data-inline-badge]").value.trim();
+      task.completeNote = form.querySelector("[data-inline-note]").value.trim();
+      task.minis = kept;
+      form.querySelectorAll('[data-inline-step="new"]').forEach(input => {
+        if (input.value.trim()) task.minis.push({ text: input.value.trim(), done: false, phase: task.minis.length ? Math.max(...task.minis.map(mini => Number(mini.phase) || 1)) : 1, phaseTitle: task.minis.length ? (task.minis[task.minis.length - 1].phaseTitle || "More steps") : "First tiny step", cue: task.minis.length ? (task.minis[task.minis.length - 1].cue || "") : "Just one small thing." });
+      });
+      editingId = null; persistTasks(); renderTaskList(); renderFocus(); showToast("Task updated.");
+    }
+    function setTimer(seconds, isBreak, redraw) {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      timerRunning = false; timerIsBreak = isBreak; timerTotalSeconds = seconds; timerRemaining = seconds;
+      if (redraw) { renderFocus(); return; }
+      updateTimerDisplay();
+    }
+    function toggleTimer() {
+      if (timerRunning) { timerRunning = false; clearInterval(timerInterval); timerInterval = null; updateTimerDisplay(); return; }
+      if (timerRemaining <= 0) {
+        if (timerIsBreak) { timerIsBreak = false; setTimer(5 * 60, false, false); }
+        else setTimer((suggestedDuration(selectedTask()) || 5) * 60, false, false);
+      }
+      timerRunning = true; byId("timerMessage").textContent = timerIsBreak ? "A little space just for you." : "One moment at a time.";
+      timerInterval = setInterval(() => {
+        timerRemaining -= 1;
+        if (timerRemaining <= 0) finishTimer();
+        else updateTimerDisplay();
+      }, 1000);
+      updateTimerDisplay();
+    }
+    function finishTimer() {
+      clearInterval(timerInterval); timerInterval = null; timerRunning = false; timerRemaining = 0; playChime();
+      if (timerIsBreak) {
+        timerIsBreak = false; setTimer(5 * 60, false, false); byId("timerMessage").textContent = "Break complete. Come back gently when you’re ready.";
+      } else {
+        const previousFocus = dayFocus();
+        focusByDay[currentDay] = previousFocus + Math.ceil(timerTotalSeconds / 60); save(STORAGE.focus, focusByDay);
+        byId("timerMessage").textContent = "Focus time complete. You showed up. ★";
+        if (Math.floor(focusByDay[currentDay] / BREAK_GOAL_MINS) > Math.floor(previousFocus / BREAK_GOAL_MINS)) unlockBreak();
+      }
+      renderFocus();
+    }
+    function resetTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      timerRunning = false;
+      const task = selectedTask();
+      setTimer((timerIsBreak ? 5 : suggestedDuration(task)) * 60, timerIsBreak, false);
+      if (byId("timerMessage")) byId("timerMessage").textContent = "";
+    }
+    function updateTimerDisplay() {
+      const readout = byId("timerReadout"); if (!readout) return;
+      const mins = Math.floor(timerRemaining / 60); const secs = timerRemaining % 60;
+      readout.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      const progress = byId("ringProgress");
+      if (progress) {
+        const circumference = 2 * Math.PI * 52;
+        const ratio = timerTotalSeconds > 0 ? 1 - timerRemaining / timerTotalSeconds : 0;
+        progress.style.strokeDasharray = String(circumference);
+        progress.style.strokeDashoffset = String(circumference * (1 - ratio));
+      }
+      const ring = byId("timerRing"); if (ring) ring.classList.toggle("break", timerIsBreak);
+      const caption = byId("timerCaption"); if (caption) caption.textContent = timerIsBreak ? "break time" : "focus time";
+      const start = byId("timerStartButton");
+      if (start) start.textContent = timerRunning ? "Pause" : timerRemaining && timerRemaining < timerTotalSeconds ? "Resume" : "Start Focus";
+    }
+    function unlockBreak(manual = false) {
+      byId("breakBanner").classList.add("visible");
+      const reward = drawFromDeck("rewardDeck", BREAK_REWARDS);
+      byId("rewardText").textContent = manual ? `Your tiny reward: ${reward}` : `Your little reward: ${reward}`;
+      playChime();
+      if (manual) showToast("A five-minute breather, just for you.");
+    }
+    function drawFromDeck(deckKey, source) {
+      if (!Array.isArray(settings[deckKey]) || !settings[deckKey].length) {
+        settings[deckKey] = [...source].sort(() => Math.random() - .5);
+      }
+      const next = settings[deckKey].pop();
+      persistSettings();
+      return next;
+    }
+    function startBreak() {
+      byId("breakBanner").classList.remove("visible");
+      timerIsBreak = true; setTimer(5 * 60, true, false);
+      if (!selectedTask()) { const candidates = tasks.filter(task => !isTaskCompleted(task)); if (candidates.length) { selectedId = candidates[0].id; document.body.classList.add("focus-mode"); } }
+      renderFocus(); toggleTimer();
+    }
+    let audioContext = null;
+    function playChime() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        audioContext ||= new AudioContext();
+        if (audioContext.state === "suspended") audioContext.resume();
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const now = audioContext.currentTime;
+        oscillator.type = "sine"; oscillator.frequency.setValueAtTime(528, now);
+        gain.gain.setValueAtTime(.0001, now); gain.gain.exponentialRampToValueAtTime(.12, now + .04);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + 1.05);
+        oscillator.connect(gain); gain.connect(audioContext.destination); oscillator.start(now); oscillator.stop(now + 1.08);
+      } catch (error) { console.warn("The soft chime could not play.", error); }
+    }
+    function openModal(id) { byId(id).classList.add("visible"); }
+    function closeModal(id) { byId(id).classList.remove("visible"); }
+    function shuffleQuote() {
+      if (!Array.isArray(settings.quoteDeck) || !settings.quoteDeck.length) settings.quoteDeck = [...SMALL_WINS_QUOTES].sort(() => Math.random() - .5);
+      byId("quoteText").textContent = settings.quoteDeck.pop();
+      persistSettings();
+    }
+    function showInstallModal() {
+      const ua = navigator.userAgent || "";
+      const ios = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+      const android = /Android/.test(ua);
+      const desktop = !ios && !android && !/Mobi/.test(ua);
+      let heading = "On this device", instructions = "";
+      if (deferredInstallPrompt) {
+        heading = "Install Small Wins";
+        instructions = `<div class="install-step"><strong>Ready when you are</strong>Use the install prompt to add Small Wins to your device.</div>`;
+      } else if (ios) {
+        heading = "On iPhone or iPad";
+        instructions = `<div class="install-step"><strong>1. Open in Safari</strong>Home screen install is available from Safari.</div><div class="install-step"><strong>2. Tap Share</strong>Choose the share icon in your browser toolbar.</div><div class="install-step"><strong>3. Add to Home Screen</strong>Scroll the actions and tap “Add to Home Screen”, then confirm.</div>`;
+      } else if (android) {
+        heading = "On Android";
+        instructions = `<div class="install-step"><strong>1. Open the browser menu</strong>In Chrome, tap the three dots in the top-right.</div><div class="install-step"><strong>2. Install or add</strong>Choose “Install app” or “Add to Home screen”, then confirm.</div>`;
+      } else if (desktop) {
+        heading = "On desktop";
+        instructions = `<div class="install-step"><strong>Use your browser’s install option</strong>In a supported browser, look for the install icon in the address bar or choose “Install page as app” from the browser menu.</div><div class="install-step"><strong>Offline note</strong>This single HTML file works offline once it has been saved on your device.</div>`;
+      } else {
+        instructions = `<div class="install-step"><strong>Save this page</strong>Use your browser’s share or menu options to add it to your home screen or bookmarks.</div>`;
+      }
+      byId("installTitle").textContent = heading;
+      byId("installIntro").textContent = "A quick, gentle way to open your focus space when you need it.";
+      byId("installInstructions").innerHTML = instructions;
+      openModal("installModal");
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(() => { deferredInstallPrompt = null; closeModal("installModal"); }).catch(error => console.warn("Install prompt did not complete.", error));
+      }
+    }
+    async function verifyLicense(key) {
+      const response = await fetch("/api/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key }) });
+      if (!response.ok) throw new Error("License verification failed.");
+      const result = await response.json();
+      if (!result.valid) throw new Error("That license key could not be verified.");
+      localStorage.setItem(STORAGE.license, "unlocked");
+      byId("gate").classList.remove("visible");
+    }
+
+    byId("taskForm").addEventListener("submit", event => {
+      event.preventDefault();
+      addTask(byId("taskInput").value, selectedEnergy, byId("tinyStepInput").value);
+      byId("taskForm").reset(); byId("taskInput").focus();
+    });
+    document.querySelectorAll("[data-energy]").forEach(button => button.addEventListener("click", () => {
+      selectedEnergy = button.dataset.energy;
+      settings.energy = selectedEnergy; persistSettings();
+      document.querySelectorAll("[data-energy]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    }));
+    byId("lowOnlyToggle").addEventListener("change", renderTaskList);
+    byId("pickButton").addEventListener("click", pickTask);
+    byId("moreResetsButton").addEventListener("click", addMoreResets);
+    byId("examplesButton").addEventListener("click", addExamples);
+    byId("backButton").addEventListener("click", leaveFocus);
+    byId("startBreakButton").addEventListener("click", startBreak);
+    byId("dismissBreakButton").addEventListener("click", () => byId("breakBanner").classList.remove("visible"));
+    byId("installButton").addEventListener("click", showInstallModal);
+    byId("quoteButton").addEventListener("click", shuffleQuote);
+    document.querySelectorAll("[data-close-modal]").forEach(button => button.addEventListener("click", () => closeModal(button.dataset.closeModal)));
+    document.querySelectorAll(".modal-backdrop").forEach(modal => modal.addEventListener("click", event => { if (event.target === modal) closeModal(modal.id); }));
+    window.addEventListener("beforeinstallprompt", event => { event.preventDefault(); deferredInstallPrompt = event; });
+    window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; showToast("Small Wins is ready on your home screen."); });
+    byId("closeGate").addEventListener("click", () => byId("gate").classList.remove("visible"));
+    byId("gateForm").addEventListener("submit", async event => {
+      event.preventDefault(); byId("gateError").textContent = "";
+      try { await verifyLicense(byId("licenseKey").value.trim()); }
+      catch (error) { byId("gateError").textContent = error.message || "Could not verify the license."; }
+    });
+
+    if (ENABLE_GATE && localStorage.getItem(STORAGE.license) !== "unlocked") byId("gate").classList.add("visible");
+    document.querySelectorAll("[data-energy]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.energy === selectedEnergy)));
+    attachPresetButtons();
+    renderTaskList();
+    renderFocus();
+    updateHeader();
+    shuffleQuote();
+  </script>
+</body>
+</html>
