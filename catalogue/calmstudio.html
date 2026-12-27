@@ -340,7 +340,7 @@
   .presets button.active { background: var(--amber-soft); border-color: var(--amber); color: #8c5915; }
 
   footer { text-align: center; padding: 12px 16px 22px; }
-  .tip-pill { display: inline-block; background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 8px 18px; font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+  .tip-pill { display: inline-block; background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 8px 18px; font-size: 0.8rem; color: var(--muted); font-weight: 400; cursor: pointer; }
   .tip-pill strong { color: var(--plum); font-weight: 600; }
   .tip-pill:hover { border-color: var(--step-1); background: #fcfaff; }
 
@@ -446,8 +446,8 @@
           <button type="button" class="example-link" onclick="loadSundayReset()">Sunday Reset</button>
           <button type="button" class="example-link" onclick="loadSleepRoutine()">Sleep Routine</button>
           <button type="button" class="example-link" onclick="loadOneRoomReset()">One-Room Reset</button>
-          <button type="button" class="example-link" onclick="loadMoreResets()" title="Add Car Reset, Fridge Clear-Out, Laundry Mountain, Inbox Triage, Go-Bag & Life Admin">+ More Resets</button>
-          <button type="button" class="example-link" onclick="loadExamples()">Load Examples</button>
+          <button type="button" class="example-link" id="moreResetsBtn" onclick="loadMoreResets(this)" title="Add Car Reset, Fridge Clear-Out, Laundry Mountain, Inbox Triage, Go-Bag & Life Admin">+ More Resets</button>
+          <button type="button" class="example-link" id="examplesBtn" onclick="loadExamples(this)" title="Load 8 phased everyday ADHD tasks">Load Examples</button>
         </div>
       </div>
 
@@ -479,7 +479,7 @@
           <button type="button" class="amber-btn sm" onclick="loadSundayReset()">Sunday Night Reset</button>
           <button type="button" class="example-link" onclick="loadSleepRoutine()">Sleep Routine</button>
           <button type="button" class="example-link" onclick="loadOneRoomReset()">One-Room Reset</button>
-          <button type="button" class="example-link" onclick="loadMoreResets()">+ More Resets</button>
+          <button type="button" class="example-link" onclick="loadMoreResets(document.getElementById('moreResetsBtn'))">+ More Resets</button>
         </div>
       </div>
 
@@ -752,7 +752,7 @@
     ]
   };
 
-  // Extra ADHD Reset Packs
+  // Extra ADHD Reset Packs (+ More Resets button)
   const EXTRA_RESETS = [
     {
       text: "Car Reset",
@@ -1005,6 +1005,12 @@
     document.getElementById('btnMed').classList.toggle('active', level === 'med');
   }
 
+  function flashButtonLabel(btn, tempText, fallbackText) {
+    if (!btn) return;
+    btn.textContent = tempText;
+    setTimeout(() => { btn.textContent = fallbackText; }, 2000);
+  }
+
   function loadPhasedPreset(preset) {
     const existing = tasks.find(t => t.text.toLowerCase() === preset.text.toLowerCase());
     if (existing) {
@@ -1029,7 +1035,7 @@
   function loadSleepRoutine() { loadPhasedPreset(SLEEP_ROUTINE); }
   function loadOneRoomReset() { loadPhasedPreset(ONE_ROOM_RESET); }
 
-  function loadMoreResets() {
+  function loadMoreResets(btn) {
     const existingTitles = new Set(tasks.map(t => t.text.toLowerCase()));
     const now = Date.now();
     let added = 0;
@@ -1050,10 +1056,15 @@
     if (added > 0) {
       saveState();
       renderTasks();
+      flashButtonLabel(btn, `✓ Added ${added} Resets`, '+ More Resets');
+      const listEl = document.getElementById('taskList');
+      if (listEl) listEl.scrollTo({ top: listEl.scrollHeight, behavior: 'smooth' });
+    } else {
+      flashButtonLabel(btn, '✓ All Resets Added', '+ More Resets');
     }
   }
 
-  function loadExamples() {
+  function loadExamples(btn) {
     const existingTitles = new Set(tasks.map(t => t.text.toLowerCase()));
     const now = Date.now();
     let added = 0;
@@ -1074,6 +1085,11 @@
     if (added > 0) {
       saveState();
       renderTasks();
+      flashButtonLabel(btn, `✓ Added ${added} Examples`, 'Load Examples');
+      const listEl = document.getElementById('taskList');
+      if (listEl) listEl.scrollTo({ top: listEl.scrollHeight, behavior: 'smooth' });
+    } else {
+      flashButtonLabel(btn, '✓ All Examples Added', 'Load Examples');
     }
   }
 
