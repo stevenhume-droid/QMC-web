@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Task Roulette">
+<meta name="apple-mobile-web-app-title" content="Small Wins">
 <meta name="theme-color" content="#f7f3fe">
-<title>Task Roulette v2.3 — calmtools studio</title>
+<title>Small Wins v2.3 — calmtools studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -325,7 +325,7 @@
 
   <div id="gate">
     <div class="gate-card">
-      <h2 style="margin:0 0 6px;color:var(--plum-dark);">Unlock Task Roulette</h2>
+      <h2 style="margin:0 0 6px;color:var(--plum-dark);">Unlock Small Wins</h2>
       <p style="font-size:0.85rem;color:var(--muted);margin:0 0 16px;">Enter the license key from your calmtools studio receipt email.</p>
       <input id="keyInput" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" style="margin-bottom:10px;">
       <button class="primary" style="width:100%;" onclick="unlockApp()">Unlock App</button>
@@ -336,7 +336,7 @@
   <div id="homeModal" onclick="if(event.target===this) closeAddToHome()">
     <div class="home-card">
       <h3>Add to Home Screen</h3>
-      <p id="homeIntro">Keep Task Roulette one tap away—no app store needed.</p>
+      <p id="homeIntro">Keep Small Wins one tap away—no app store needed.</p>
       <div id="homeSteps"></div>
       <button type="button" class="primary" style="width:100%;" onclick="closeAddToHome()">Got it</button>
     </div>
@@ -357,7 +357,7 @@
         </div>
       </div>
       <div class="app-pill">
-        <strong>TASK ROULETTE</strong>
+        <strong>SMALL WINS</strong>
         <span>v2.3 · Demo Edition</span>
       </div>
     </div>
@@ -377,7 +377,7 @@
         </div>
       </div>
       <div class="license-badge" id="streakBadge" title="Consecutive days with at least 1 win">🔥 0 day streak</div>
-      <button type="button" class="sm" onclick="openAddToHome()" title="Add Task Roulette to your home screen">+ Add to Home</button>
+      <button type="button" class="sm" onclick="openAddToHome()" title="Add Small Wins to your home screen">+ Add to Home</button>
       <div class="license-badge">Demo Copy ✓</div>
     </div>
   </header>
@@ -390,9 +390,9 @@
           <p class="panel-sub">Try a guided reset below, add your own task, or tap any item to focus.</p>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="example-link" onclick="loadSundayReset()" title="Load a guided Sunday Night Reset routine">Sunday Reset</button>
-          <button type="button" class="example-link" onclick="loadSleepRoutine()" title="Load a gentle Sleep Routine wind-down">Sleep Routine</button>
-          <button type="button" class="example-link" onclick="loadOneRoomReset()" title="Load a guided 5-phase One-Room Cleaning Checklist">One-Room Reset</button>
+          <button type="button" class="example-link" onclick="loadSundayReset()" title="Load a guided Sunday Night Reset routine (15 min)">Sunday Reset</button>
+          <button type="button" class="example-link" onclick="loadSleepRoutine()" title="Load a gentle Sleep Routine wind-down (10 min)">Sleep Routine</button>
+          <button type="button" class="example-link" onclick="loadOneRoomReset()" title="Load a guided 5-phase One-Room Cleaning Checklist (25 min)">One-Room Reset</button>
           <button type="button" class="example-link" onclick="loadExamples()" title="Load 8 typical ADHD tasks with broken-down steps">Load Examples</button>
         </div>
       </div>
@@ -483,14 +483,14 @@
   </main>
 
   <footer>
-    <div class="tip-pill"><strong>Dopamine Tip:</strong> Good enough is enough. Stop when you've done enough—every tiny step counts.</div>
+    <div class="tip-pill"><strong>Small Wins Tip:</strong> Good enough is enough. Stop when you've done enough—every tiny step counts.</div>
   </footer>
 
 <script>
   // Uncomment to enable the Cloudflare Pages license-key gate:
   // const ENABLE_GATE = true;
 
-  if (typeof ENABLE_GATE !== 'undefined' && ENABLE_GATE && localStorage.getItem('tr_unlocked') !== 'true') {
+  if (typeof ENABLE_GATE !== 'undefined' && ENABLE_GATE && localStorage.getItem('sw_unlocked') !== 'true') {
     document.getElementById('gate').style.display = 'flex';
   }
 
@@ -506,7 +506,7 @@
       });
       const data = await res.json();
       if (data.valid) {
-        localStorage.setItem('tr_unlocked', 'true');
+        localStorage.setItem('sw_unlocked', 'true');
         document.getElementById('gate').style.display = 'none';
       } else {
         errEl.textContent = data.error || 'That key did not work. Please check your email receipt.';
@@ -574,11 +574,12 @@
   const CIRC = 2 * Math.PI * 52;
   const todayKey = new Date().toISOString().slice(0, 10);
 
-  // Guided Sunday Night Reset Routine (4 calm phases)
+  // Guided Sunday Night Reset Routine (4 calm phases · suggested 15 min)
   const SUNDAY_RESET = {
     text: "Sunday Night Reset",
     energy: "low",
-    badge: "4-Phase Reset",
+    suggestedMins: 15,
+    badge: "4-Phase Reset · 15m",
     completeNote: "Week reset. Monday is already easier. ★",
     minis: [
       { text: "Brain dump 1–2 things on your mind for tomorrow", done: false, phase: "1", phaseTitle: "Close the Week", cue: "Get it out of your head." },
@@ -599,11 +600,12 @@
     ]
   };
 
-  // Guided Sleep Routine Wind-Down (4 gentle phases)
+  // Guided Sleep Routine Wind-Down (4 gentle phases · suggested 10 min)
   const SLEEP_ROUTINE = {
     text: "Sleep Routine",
     energy: "low",
-    badge: "4-Phase Wind-Down",
+    suggestedMins: 10,
+    badge: "4-Phase Wind-Down · 10m",
     completeNote: "Screens down. Rest well tonight. ★",
     minis: [
       { text: "Switch off overhead lights (lamps only)", done: false, phase: "1", phaseTitle: "Dim & Slow", cue: "Signal your brain it's night." },
@@ -623,11 +625,12 @@
     ]
   };
 
-  // Guided 5-phase One-Room Cleaning Checklist
+  // Guided 5-phase One-Room Cleaning Checklist (suggested 25 min)
   const ONE_ROOM_RESET = {
     text: "One-Room Reset Checklist",
     energy: "med",
-    badge: "5-Phase Reset",
+    suggestedMins: 25,
+    badge: "5-Phase Reset · 25m",
     completeNote: "One room is enough. This counts. ★",
     minis: [
       { text: "Grab a rubbish bag", done: false, phase: "1", phaseTitle: "Start Here", cue: "Make it easier to begin." },
@@ -729,12 +732,13 @@
   ];
 
   // Separate localStorage keys for the Demo copy so it never mixes with your personal tasks
-  let rawTasks = JSON.parse(localStorage.getItem('tr_demo_tasks_v1') || 'null');
+  let rawTasks = JSON.parse(localStorage.getItem('sw_demo_tasks_v1') || 'null');
   let tasks = Array.isArray(rawTasks) ? rawTasks : [
     {
       id: Date.now() + 1,
       text: SUNDAY_RESET.text,
       energy: SUNDAY_RESET.energy,
+      suggestedMins: SUNDAY_RESET.suggestedMins,
       badge: SUNDAY_RESET.badge,
       completeNote: SUNDAY_RESET.completeNote,
       minis: SUNDAY_RESET.minis.map(m => ({ ...m, done: false }))
@@ -743,6 +747,7 @@
       id: Date.now() + 2,
       text: SLEEP_ROUTINE.text,
       energy: SLEEP_ROUTINE.energy,
+      suggestedMins: SLEEP_ROUTINE.suggestedMins,
       badge: SLEEP_ROUTINE.badge,
       completeNote: SLEEP_ROUTINE.completeNote,
       minis: SLEEP_ROUTINE.minis.map(m => ({ ...m, done: false }))
@@ -750,8 +755,8 @@
   ];
 
   const BREAK_GOAL_MINS = 25;
-  let winsData = JSON.parse(localStorage.getItem('tr_demo_wins_v1') || '{}');
-  let focusMinsData = JSON.parse(localStorage.getItem('tr_demo_focus_mins_v1') || '{}');
+  let winsData = JSON.parse(localStorage.getItem('sw_demo_wins_v1') || '{}');
+  let focusMinsData = JSON.parse(localStorage.getItem('sw_demo_focus_mins_v1') || '{}');
   let isBreakMode = false;
 
   let currentEnergy = 'low';
@@ -765,9 +770,9 @@
   document.getElementById('miniInput').addEventListener('keydown', e => { if (e.key === 'Enter') addTask(); });
 
   function saveState() {
-    localStorage.setItem('tr_demo_tasks_v1', JSON.stringify(tasks));
-    localStorage.setItem('tr_demo_wins_v1', JSON.stringify(winsData));
-    localStorage.setItem('tr_demo_focus_mins_v1', JSON.stringify(focusMinsData));
+    localStorage.setItem('sw_demo_tasks_v1', JSON.stringify(tasks));
+    localStorage.setItem('sw_demo_wins_v1', JSON.stringify(winsData));
+    localStorage.setItem('sw_demo_focus_mins_v1', JSON.stringify(focusMinsData));
   }
 
   function setEnergy(level) {
@@ -787,6 +792,7 @@
       id: newId,
       text: preset.text,
       energy: preset.energy,
+      suggestedMins: preset.suggestedMins,
       badge: preset.badge || 'Guided Checklist',
       completeNote: preset.completeNote || 'All steps complete. Well done. ★',
       minis: preset.minis.map(m => ({ ...m, done: false }))
@@ -1001,7 +1007,7 @@
       return;
     }
 
-    const sugMins = task.energy === 'low' ? 5 : 15;
+    const sugMins = task.suggestedMins ? task.suggestedMins : (task.energy === 'low' ? 5 : 15);
     titleEl.textContent = task.text;
 
     const hasPhases = task.minis && task.minis.some(m => m.phase);
@@ -1050,8 +1056,8 @@
     }
   }
 
-  function applySuggestedTime(energy) {
-    const mins = energy === 'low' ? 5 : 15;
+  function applySuggestedTime(task) {
+    const mins = (task && task.suggestedMins) ? task.suggestedMins : (task && task.energy === 'low' ? 5 : 15);
     const btn = document.querySelector(`.presets button[data-mins="${mins}"]`);
     if (btn) setMinutes(mins, btn);
   }
@@ -1060,7 +1066,7 @@
     const task = tasks.find(t => t.id === id);
     if (!task) return;
     pickedId = id;
-    applySuggestedTime(task.energy);
+    applySuggestedTime(task);
     renderFocusCard();
     renderTasks();
     enterFocusMode();
@@ -1073,7 +1079,7 @@
     if (excludeCurrent && pool.length > 1) pool = pool.filter(t => t.id !== pickedId);
     const chosen = pool[Math.floor(Math.random() * pool.length)];
     pickedId = chosen.id;
-    applySuggestedTime(chosen.energy);
+    applySuggestedTime(chosen);
     renderFocusCard();
     renderTasks();
     enterFocusMode();
