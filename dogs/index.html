@@ -4,16 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Riverside Tails | Dog Walking, Pet Sitting &amp; Portraits</title>
-    <link rel="icon" type="image/png" href="riverside-favicon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="riverside-apple-touch-icon.png">
+    <title>Forthside Tails | Dog Walking, Pet Sitting &amp; Portraits</title>
+    <link rel="icon" type="image/png" href="forthside-favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="forthside-apple-touch-icon.png">
     <meta name="theme-color" content="#1B2E3C">
     <meta name="description"
-        content="Riverside Tails provides calm small group dog walking, trusted home pet sitting, and natural light pet portraits in South Queensferry and Dalmeny.">
-    <meta property="og:title" content="Riverside Tails | Dog Walking, Pet Sitting &amp; Portraits">
+        content="Forthside Tails provides calm small group dog walking, trusted home pet sitting, and natural light pet portraits in South Queensferry and Dalmeny.">
+    <meta property="og:title" content="Forthside Tails | Dog Walking, Pet Sitting &amp; Portraits">
     <meta property="og:description"
         content="Calm small group dog walking, trusted home pet sitting, and natural light pet portraits in South Queensferry and Dalmeny.">
-    <meta property="og:image" content="riverside-sitting-logo.png">
+    <meta property="og:image" content="forthside-crest.png">
 
     <!-- Google Fonts: Montserrat & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -650,9 +650,9 @@
     <header>
         <div class="container header-inner">
             <a href="#" class="brand">
-                <img src="riverside-sitting-logo.png" width="50" height="50" alt="Riverside Tails logo">
+                <img src="forthside-crest.png" width="50" height="50" alt="Forthside Tails logo">
                 <div>
-                    <span class="brand-name">Riverside Tails</span>
+                    <span class="brand-name">Forthside Tails</span>
                     <span class="brand-sub">Dog Walking, Pet Sitting &amp; Portraits</span>
                 </div>
             </a>
@@ -710,9 +710,9 @@
                 </div>
 
                 <div class="hero-card">
-                    <img src="riverside-sitting-logo.png" width="220" height="220"
-                        alt="Riverside Tails coastal crest showing a dog beside the Forth Bridge">
-                    <p class="hero-card-title">Riverside Tails</p>
+                    <img src="forthside-crest.png" width="220" height="220"
+                        alt="Forthside Tails coastal crest showing a dog beside the Forth Bridge">
+                    <p class="hero-card-title">Forthside Tails</p>
                     <p class="hero-card-sub">Dog Walking • Pet Sitting • Pet Portraits</p>
                 </div>
             </div>
@@ -944,7 +944,7 @@
                     <div id="printable-area" class="summary-card">
                         <div class="summary-head">
                             <div>
-                                <small>Riverside Tails</small>
+                                <small>Forthside Tails</small>
                                 <h3>Meet &amp; Greet Request</h3>
                             </div>
                             <span class="summary-badge">Free Visit</span>
@@ -984,7 +984,7 @@
                             <div class="summary-actions-row">
                                 <button type="button" class="btn btn-white btn-sm" onclick="window.print()">Print</button>
                                 <a id="mailto-request-btn"
-                                    href="mailto:hello@riversidetails.co.uk?subject=Meet%20%26%20Greet%20Request"
+                                    href="mailto:hello@forthsidetails.co.uk?subject=Meet%20%26%20Greet%20Request"
                                     class="btn btn-secondary btn-sm">Email Request</a>
                             </div>
                             <div id="copy-feedback" class="copy-msg">
@@ -1003,9 +1003,9 @@
         <div class="container">
             <div class="footer-top">
                 <div class="footer-brand">
-                    <img src="riverside-walking-logo.png" width="72" height="72" alt="Riverside Tails walking crest">
+                    <img src="forthside-crest.png" width="72" height="72" loading="lazy" alt="Forthside Tails crest">
                     <div>
-                        <span class="font-heading" style="font-size:1.25rem;font-weight:800;display:block;">Riverside Tails</span>
+                        <span class="font-heading" style="font-size:1.25rem;font-weight:800;display:block;">Forthside Tails</span>
                         <span style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#E8BE63;display:block;margin-top:2px;">
                             Dog Walking, Pet Sitting &amp; Portraits
                         </span>
@@ -1029,14 +1029,14 @@
                     <h4>Contact</h4>
                     <ul>
                         <li>South Queensferry &amp; Dalmeny, EH30</li>
-                        <li><a href="mailto:hello@riversidetails.co.uk">hello@riversidetails.co.uk</a></li>
-                        <li>@RiversideTails</li>
+                        <li><a href="mailto:hello@forthsidetails.co.uk">hello@forthsidetails.co.uk</a></li>
+                        <li>@ForthsideTails</li>
                     </ul>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <span>Copyright 2027 Riverside Tails. South Queensferry, Scotland.</span>
+                <span>Copyright 2027 Forthside Tails. South Queensferry, Scotland.</span>
                 <span>Canine First Aid • Police Checked • 4 Dog Limit • £5M Insured</span>
             </div>
         </div>
@@ -1065,7 +1065,7 @@
             const notes = document.getElementById('est-notes').value.trim() || 'None';
 
             return [
-                'RIVERSIDE TAILS | MEET & GREET REQUEST',
+                'FORTHSIDE TAILS | MEET & GREET REQUEST',
                 `Service: ${service}`,
                 `Owner: ${owner}`,
                 `Pet(s): ${pet}`,
@@ -1092,9 +1092,9 @@
 
             const mailtoBtn = document.getElementById('mailto-request-btn');
             if (mailtoBtn) {
-                const subject = encodeURIComponent(`Meet & Greet Request: ${pet || 'Riverside Tails'}`);
+                const subject = encodeURIComponent(`Meet & Greet Request: ${pet || 'Forthside Tails'}`);
                 const body = encodeURIComponent(buildSummary());
-                mailtoBtn.href = `mailto:hello@riversidetails.co.uk?subject=${subject}&body=${body}`;
+                mailtoBtn.href = `mailto:hello@forthsidetails.co.uk?subject=${subject}&body=${body}`;
             }
         }
 
