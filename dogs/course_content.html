@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Applied Canine Behaviour &amp; Psychology — Complete 6-Module Course Guide &amp; Field Handbook</title>
+  <title>Applied Canine Behaviour &amp; Psychology | Complete 6 Module Course Guide &amp; Field Handbook</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -38,6 +38,14 @@
       --parchment: #FAF8F5;
     }
 
+    *, *::before, *::after {
+      hyphens: none !important;
+      -webkit-hyphens: none !important;
+      -ms-hyphens: none !important;
+      word-break: normal !important;
+      overflow-wrap: break-word;
+    }
+
     html {
       scroll-behavior: smooth;
       background-color: var(--parchment);
@@ -47,7 +55,7 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--parchment);
-      line-height: 1.62;
+      line-height: 1.65;
       margin: 0;
     }
 
@@ -55,7 +63,6 @@
       font-family: Georgia, Cambria, "Times New Roman", serif;
     }
 
-    /* Smooth Accordion */
     .module-collapsed .module-body {
       display: none;
     }
@@ -66,7 +73,6 @@
       transition: transform 0.25s ease;
     }
 
-    /* Clean Inputs */
     .field-input {
       width: 100%;
       border: 1px solid #cbd5e1;
@@ -83,7 +89,6 @@
       box-shadow: 0 0 0 2px rgba(27, 46, 60, 0.14);
     }
 
-    /* Dedicated A4 Print / PDF Stylesheet */
     @page {
       size: A4 portrait;
       margin: 13mm 13mm 15mm 13mm;
@@ -169,6 +174,9 @@
 
       <!-- Action Buttons -->
       <div class="flex items-center gap-1.5 sm:gap-2">
+        <a href="canine_behaviour.html" class="px-2.5 py-1.5 text-xs font-medium rounded-md bg-white/10 hover:bg-white/20 border border-white/15 transition">
+          Tracker
+        </a>
         <button type="button" id="btn-print" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-terracotta hover:bg-terracottaLight text-white shadow-sm transition cursor-pointer flex items-center gap-1">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659"/></svg>
           Export / Print to PDF
@@ -188,10 +196,10 @@
     <!-- 1. Header & Dashboard Overview -->
     <section id="overview" class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8 space-y-6 card">
       <div class="border-b-4 border-navy pb-5">
-        <p class="text-xs font-bold uppercase tracking-[0.18em] text-terracotta mb-1">Complete 6-Module Course Guide &amp; Field Handbook</p>
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-terracotta mb-1">Complete 6 Module Course Guide &amp; Field Handbook</p>
         <h1 class="font-serif text-3xl sm:text-4xl font-bold text-navy leading-tight">Applied Canine Behaviour &amp; Psychology</h1>
         <p class="text-sm sm:text-base text-muted mt-2 max-w-3xl">
-          A practical, science-led workbook covering canine perception, micro-signals, learning theory, stress thresholds, safe handling, and field-ready routines for dog walking and pet sitting.
+          A comprehensive, science led workbook covering canine perception, micro signals, learning theory, stress thresholds, safe handling, and field ready routines for dog walking and pet sitting.
         </p>
       </div>
 
@@ -222,7 +230,7 @@
           </div>
           <div class="bg-parchment border border-slate-200 rounded-xl p-3.5">
             <p class="text-[11px] font-semibold uppercase text-muted">Storage Status</p>
-            <p id="save-status" class="text-sm font-semibold text-sage mt-1">Auto-saved locally</p>
+            <p id="save-status" class="text-sm font-semibold text-sage mt-1">Auto saved locally</p>
           </div>
         </div>
       </div>
@@ -264,7 +272,7 @@
 
       <div class="module-body p-6 sm:p-8 space-y-6">
         <p class="text-sm sm:text-base">
-          In ethology, an organism’s unique sensory reality is called its <strong><em>Umwelt</em></strong>. Because humans are overwhelmingly visual, what looks like “stubbornness” is usually sensory confusion or environmental overload.
+          In ethology, an organism’s unique sensory reality is called its <strong><em>Umwelt</em></strong> (coined by biologist Jakob von Uexküll). Two animals can stand in the exact same room or coastal path yet experience completely different worlds. Because humans are overwhelmingly visual, what looks like “stubbornness” or “ignoring commands” is almost always sensory absorption, confusion, or environmental overload.
         </p>
 
         <!-- Inline SVG Diagram: Sensory Hierarchy & Vision Comparison -->
@@ -296,9 +304,9 @@
                 <stop offset="85%" stop-color="#B89B2D"/><stop offset="100%" stop-color="#7C6E3B"/>
               </linearGradient>
             </defs>
-            <text x="425" y="58" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Human (Trichromatic — 3 cone types)</text>
+            <text x="425" y="58" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Human (Trichromatic: 3 cone types)</text>
             <rect x="425" y="68" width="315" height="28" rx="6" fill="url(#hSpec)" stroke="#cbd5e1" />
-            <text x="425" y="130" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Dog (Dichromatic — 2 cone types)</text>
+            <text x="425" y="130" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Dog (Dichromatic: 2 cone types)</text>
             <rect x="425" y="140" width="315" height="28" rx="6" fill="url(#dSpec)" stroke="#cbd5e1" />
             <text x="425" y="192" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">Dogs see primarily blues, yellows &amp; greys.</text>
           </svg>
@@ -306,52 +314,78 @@
         </figure>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-          <div class="bg-parchment/80 p-4 rounded-xl border border-slate-200">
-            <h3 class="font-bold text-navy mb-2">Olfaction (Smell)</h3>
-            <ul class="space-y-1 list-disc list-inside">
-              <li><strong>125M–300M receptors</strong> (10,000–100,000× more sensitive than humans).</li>
-              <li><strong>Stereo scenting:</strong> Independent nostrils locate scent direction.</li>
-              <li><strong>Slit mechanism:</strong> Exhaled air curls out side slits, drawing fresh scent molecules <em>inward</em>.</li>
-              <li><strong>Vomeronasal (Jacobson’s) organ:</strong> Roof of mouth; detects pheromones carrying social and emotional cues.</li>
+          <div class="bg-parchment/80 p-4 rounded-xl border border-slate-200 space-y-2">
+            <h3 class="font-bold text-navy">1.1 Olfaction: Seeing Through Time</h3>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li><strong>Receptor density:</strong> Dogs carry <strong>125M to 300M olfactory receptors</strong> (humans have ~5M to 6M), with roughly one third of the canine brain dedicated to scent analysis.</li>
+              <li><strong>Separate airways:</strong> A fold of tissue splits incoming air between breathing and smelling so dogs do not lose the scent when exhaling.</li>
+              <li><strong>Side slit aerodynamics:</strong> Exhaled air exits through the curved side slits of the nostrils, creating small eddies that draw fresh odour molecules <em>inward</em>.</li>
+              <li><strong>Stereo scenting:</strong> Each nostril samples independently, allowing the dog to triangulate direction and determine how recently another animal passed by.</li>
+              <li><strong>Vomeronasal (Jacobson’s) organ:</strong> Situated behind the upper incisors; detects heavy pheromone molecules revealing stress, reproductive status, and health.</li>
             </ul>
           </div>
-          <div class="bg-parchment/80 p-4 rounded-xl border border-slate-200">
-            <h3 class="font-bold text-navy mb-2">Vision, Hearing, Touch &amp; Breeds</h3>
-            <ul class="space-y-1 list-disc list-inside">
-              <li><strong>Dichromatic vision:</strong> Blue, yellow, and grey; detects motion at 800–900 m.</li>
-              <li><strong><em>Tapetum lucidum</em>:</strong> Reflective eye layer boosting night vision; ~240° field of view.</li>
-              <li><strong>Hearing:</strong> <strong>67–45,000 Hz</strong> (vulnerable to ultrasonic chargers/cat scarers).</li>
-              <li><strong><em>Vibrissae</em> &amp; Breeds:</strong> Whiskers sense air currents; sighthounds (motion), scenthounds (particle trapping), herding breeds (micro-movements), brachycephalic breeds (shorter nasal passages).</li>
+
+          <div class="bg-parchment/80 p-4 rounded-xl border border-slate-200 space-y-2">
+            <h3 class="font-bold text-navy">1.2 Vision, Hearing, Touch &amp; Taste</h3>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li><strong>Dichromatic vision:</strong> Dogs see primarily blues, yellows, and greys; reds and oranges blend into brownish greens, making red toys hard to spot on grass.</li>
+              <li><strong>Motion &amp; low light:</strong> High rod density plus the reflective <strong><em>tapetum lucidum</em></strong> gives superior twilight vision and motion detection up to 800 to 900 m, alongside a ~240° field of view.</li>
+              <li><strong>Hearing range:</strong> Dogs hear <strong>67 Hz to 45,000 Hz</strong> (humans hear 20 Hz to 20,000 Hz). High pitched electronic hums, faulty chargers, and ultrasonic cat scarers can cause sudden hesitation or barking outdoors.</li>
+              <li><strong>Touch &amp; <em>vibrissae</em>:</strong> Whiskers on the muzzle, brow, and jaw detect tiny air currents and nearby obstacles in the dark; paw pad receptors read surface texture and vibration.</li>
+              <li><strong>Taste &amp; water receptors:</strong> Fewer taste buds (~1,700 vs ~9,000 in humans), but dedicated tip of tongue water receptors become extra sensitive after salty or dry food.</li>
             </ul>
+          </div>
+        </div>
+
+        <div class="bg-sage/10 border border-sage/30 rounded-xl p-4 text-sm space-y-2">
+          <h3 class="font-bold text-navy">1.3 How Domestication &amp; Breed Type Shape Perception</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="bg-white p-3 rounded-lg border border-slate-200">
+              <p class="font-bold text-navy mb-1">Sighthounds (Whippet, Greyhound)</p>
+              <p class="text-muted">Long narrow skulls create a wider horizontal visual streak, sharpening distant motion detection on open beaches and fields.</p>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-slate-200">
+              <p class="font-bold text-navy mb-1">Scenthounds (Beagle, Basset)</p>
+              <p class="text-muted">Pendulous ears sweep ground odours upward while loose facial skin traps scent particles directly beneath the nose.</p>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-slate-200">
+              <p class="font-bold text-navy mb-1">Herding Breeds (Collie, Sheltie)</p>
+              <p class="text-muted">Bred to notice micro movements and subtle environmental shifts; prone to visual hypervigilance around cyclists or traffic.</p>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-slate-200">
+              <p class="font-bold text-navy mb-1">Brachycephalic (Pug, Frenchie)</p>
+              <p class="text-muted">Shortened nasal passages reduce cooling efficiency and olfactory surface area, making heat and heavy exertion risky sooner.</p>
+            </div>
           </div>
         </div>
 
         <!-- Key Terms Table -->
         <table class="w-full text-sm border border-slate-300 border-collapse">
-          <thead><tr class="bg-navy text-white text-left"><th class="p-2 border border-navy w-44">Key Term</th><th class="p-2 border border-navy">Plain-English Definition</th></tr></thead>
+          <thead><tr class="bg-navy text-white text-left"><th class="p-2 border border-navy w-44">Key Term</th><th class="p-2 border border-navy">Plain English Definition</th></tr></thead>
           <tbody class="divide-y divide-slate-200">
             <tr><td class="p-2 font-semibold"><em>Umwelt</em></td><td class="p-2">The unique sensory world an animal experiences and interprets based on its biology.</td></tr>
-            <tr class="bg-parchment"><td class="p-2 font-semibold">Vomeronasal Organ</td><td class="p-2">Specialised chamber behind upper incisors detecting pheromones and social cues.</td></tr>
+            <tr class="bg-parchment"><td class="p-2 font-semibold">Vomeronasal Organ</td><td class="p-2">Specialised chamber behind the upper incisors detecting pheromones and emotional cues.</td></tr>
             <tr><td class="p-2 font-semibold">Dichromatic Vision</td><td class="p-2">Colour vision based on two cone types (primarily blues, yellows, and greys).</td></tr>
             <tr class="bg-parchment"><td class="p-2 font-semibold"><em>Tapetum Lucidum</em></td><td class="p-2">Reflective membrane behind the retina that amplifies dim light.</td></tr>
+            <tr><td class="p-2 font-semibold">Sensory Overload</td><td class="p-2">When competing sights, loud sounds, or strong smells exceed a dog’s ability to process calmly.</td></tr>
           </tbody>
         </table>
 
         <!-- Worksheets 1A, 1B, 1C -->
         <div class="space-y-4 pt-2 border-t border-slate-200">
           <div class="worksheet-box bg-parchment border border-slate-300 rounded-xl p-4 space-y-3">
-            <h4 class="font-bold text-navy text-sm">Worksheet 1A: 10-Minute “Sniffari” Log</h4>
+            <h4 class="font-bold text-navy text-sm">Worksheet 1A: 10 Minute “Sniffari” Log</h4>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <input type="text" data-field="w1a_date" class="field-input" placeholder="Date / Weather" />
               <input type="text" data-field="w1a_dog" class="field-input" placeholder="Dog’s Name &amp; Breed Type" />
               <input type="text" data-field="w1a_loc" class="field-input" placeholder="Location" />
             </div>
             <table class="w-full text-xs border border-slate-300 bg-white">
-              <thead><tr class="bg-sand text-left"><th class="p-2 w-20">Window</th><th class="p-2">What Stopped the Dog?</th><th class="p-2">Physical Clues (mouth, ears, tail)</th><th class="p-2 w-20">Duration</th></tr></thead>
+              <thead><tr class="bg-sand text-left"><th class="p-2 w-24">Window</th><th class="p-2">What Stopped the Dog?</th><th class="p-2">Physical Clues (mouth, ears, tail)</th><th class="p-2 w-24">Duration</th></tr></thead>
               <tbody>
-                <tr><td class="p-2 font-semibold">0–3 min</td><td class="p-1"><input data-field="w1a_r1_a" class="field-input" /></td><td class="p-1"><input data-field="w1a_r1_b" class="field-input" /></td><td class="p-1"><input data-field="w1a_r1_c" class="field-input" /></td></tr>
-                <tr><td class="p-2 font-semibold">3–6 min</td><td class="p-1"><input data-field="w1a_r2_a" class="field-input" /></td><td class="p-1"><input data-field="w1a_r2_b" class="field-input" /></td><td class="p-1"><input data-field="w1a_r2_c" class="field-input" /></td></tr>
-                <tr><td class="p-2 font-semibold">6–10 min</td><td class="p-1"><input data-field="w1a_r3_a" class="field-input" /></td><td class="p-1"><input data-field="w1a_r3_b" class="field-input" /></td><td class="p-1"><input data-field="w1a_r3_c" class="field-input" /></td></tr>
+                <tr><td class="p-2 font-semibold">0 to 3 min</td><td class="p-1"><input data-field="w1a_r1_a" class="field-input" /></td><td class="p-1"><input data-field="w1a_r1_b" class="field-input" /></td><td class="p-1"><input data-field="w1a_r1_c" class="field-input" /></td></tr>
+                <tr><td class="p-2 font-semibold">3 to 6 min</td><td class="p-1"><input data-field="w1a_r2_a" class="field-input" /></td><td class="p-1"><input data-field="w1a_r2_b" class="field-input" /></td><td class="p-1"><input data-field="w1a_r2_c" class="field-input" /></td></tr>
+                <tr><td class="p-2 font-semibold">6 to 10 min</td><td class="p-1"><input data-field="w1a_r3_a" class="field-input" /></td><td class="p-1"><input data-field="w1a_r3_b" class="field-input" /></td><td class="p-1"><input data-field="w1a_r3_c" class="field-input" /></td></tr>
               </tbody>
             </table>
           </div>
@@ -360,13 +394,13 @@
             <h4 class="font-bold text-navy text-sm sm:col-span-2">Worksheet 1B: Sensory Environment Audit (At Dog Eye Level)</h4>
             <div><label class="text-xs font-semibold text-muted block mb-1">Visual Check</label><textarea rows="2" data-field="w1b_vis" class="field-input" placeholder="Shadows, reflections, shiny floors..."></textarea></div>
             <div><label class="text-xs font-semibold text-muted block mb-1">Auditory Check</label><textarea rows="2" data-field="w1b_aud" class="field-input" placeholder="Hums, chargers, boiler, vents..."></textarea></div>
-            <div><label class="text-xs font-semibold text-muted block mb-1">Olfactory Check</label><textarea rows="2" data-field="w1b_olf" class="field-input" placeholder="Plug-ins, cleaners, detergent..."></textarea></div>
+            <div><label class="text-xs font-semibold text-muted block mb-1">Olfactory Check</label><textarea rows="2" data-field="w1b_olf" class="field-input" placeholder="Plug ins, cleaners, detergent..."></textarea></div>
             <div><label class="text-xs font-semibold text-terracotta block mb-1">One Adjustment to Try</label><textarea rows="2" data-field="w1b_adj" class="field-input"></textarea></div>
           </div>
 
           <div class="worksheet-box bg-parchment border border-slate-300 rounded-xl p-4 space-y-2">
-            <h4 class="font-bold text-navy text-sm">Worksheet 1C: Quick Self-Check Reflection</h4>
-            <div><label class="text-xs font-semibold text-muted block mb-1">1. Two <em>Umwelt</em>-based reasons a dog pauses at a lamppost and ignores their name:</label><textarea rows="2" data-field="w1c_q1" class="field-input"></textarea></div>
+            <h4 class="font-bold text-navy text-sm">Worksheet 1C: Quick Self Check Reflection</h4>
+            <div><label class="text-xs font-semibold text-muted block mb-1">1. Two <em>Umwelt</em> based reasons a dog pauses at a lamppost and ignores their name:</label><textarea rows="2" data-field="w1c_q1" class="field-input"></textarea></div>
             <div><label class="text-xs font-semibold text-muted block mb-1">2. Two aspects of canine vision explaining why a red ball disappears on green grass at dusk:</label><textarea rows="2" data-field="w1c_q2" class="field-input"></textarea></div>
             <div><label class="text-xs font-semibold text-muted block mb-1">3. Why might a dog hesitate near an electronic cat deterrent?</label><textarea rows="2" data-field="w1c_q3" class="field-input"></textarea></div>
           </div>
@@ -381,7 +415,7 @@
       <div class="bg-navy text-white px-6 py-4 flex items-center justify-between gap-4 cursor-pointer" onclick="toggleSection('module-2')">
         <div>
           <p class="text-[11px] font-bold uppercase tracking-widest text-amberTone">Week 2 • Module 2</p>
-          <h2 class="font-serif text-xl sm:text-2xl font-bold">Canine Body Language &amp; Micro-Signals</h2>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold">Canine Body Language &amp; Micro Signals</h2>
         </div>
         <div class="flex items-center gap-3 shrink-0">
           <div class="hidden sm:flex items-center gap-2 text-xs no-print" onclick="event.stopPropagation()">
@@ -393,40 +427,61 @@
       </div>
       <div class="module-body p-6 sm:p-8 space-y-5">
         <p class="text-sm sm:text-base">
-          A wagging tail signals <strong>arousal</strong>—not automatically happiness. Always read the <strong>whole dog</strong>: tail carriage and speed, weight distribution (forward vs leaning away), mouth/lip commissures (soft vs tight C-shape), eyes (soft vs <strong>whale eye</strong>), and ears.
+          Dogs speak continuously through posture, tension, and tiny facial shifts long before they ever bark or lunge. A wagging tail signals <strong>arousal</strong>, not automatically friendliness. Always compare what you see against the dog’s relaxed home baseline and read the <strong>whole dog in context</strong>.
         </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="bg-parchment/80 p-4 rounded-xl border border-slate-200 space-y-1.5">
+            <h3 class="font-bold text-navy">2.1 Reading the Whole Body</h3>
+            <ul class="space-y-1 list-disc list-inside">
+              <li><strong>Weight distribution:</strong> Neutral or bouncy weight means ease; leaning forward on stiff legs signals intent or challenge; shifting weight backward signals desire to retreat.</li>
+              <li><strong>Tail carriage &amp; tempo:</strong> Wide, sweeping figure eight wags reflect loose joy; high, rapid, stiff flagging signals high arousal or tension; tucked low indicates fear.</li>
+              <li><strong>Mouth &amp; lip commissures:</strong> Soft, slightly open panting with relaxed corners means comfort; sudden closed mouth or tight pulled back C shaped corners signal stress.</li>
+            </ul>
+          </div>
+          <div class="bg-parchment/80 p-4 rounded-xl border border-slate-200 space-y-1.5">
+            <h3 class="font-bold text-navy">2.2 Face &amp; Eye Micro Signals</h3>
+            <ul class="space-y-1 list-disc list-inside">
+              <li><strong>Eyes &amp; pupil dilation:</strong> Soft almond eyes and slow blinks show relaxation; wide round eyes, dilated pupils, or <strong>whale eye</strong> (white sclera visible) signal discomfort.</li>
+              <li><strong>Ears:</strong> Note breed normal first (drop ears vs pricked). Ears pinned flat back or twitching tightly forward show changing emotional focus.</li>
+              <li><strong>Displacement &amp; shake off:</strong> A full body “shake off” when dry often releases residual adrenaline right after a tense moment ends.</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
           <div class="bg-sage/10 border border-sage/30 rounded-xl p-4">
-            <h3 class="font-bold text-sage mb-1">Micro-Signals (Whispers)</h3>
-            <p class="text-xs text-muted">Slow blinking, brief lip-licking, turning head/body sideways, non-sleepy yawning, sudden ground sniffing (Turid Rugaas calming signals).</p>
+            <h3 class="font-bold text-sage mb-1">Calming Signals (Whispers)</h3>
+            <p class="text-xs text-muted">Described by Norwegian trainer Turid Rugaas: slow blinking, brief lip licking, turning the head or body sideways, non sleepy yawning, and sudden ground sniffing to say “I mean no harm.”</p>
           </div>
           <div class="bg-amberTone/10 border border-amberTone/30 rounded-xl p-4">
-            <h3 class="font-bold text-amberTone mb-1">Mid-Level Signals</h3>
-            <p class="text-xs text-muted">Curving around triggers, lifting one front paw, brief freezing, and “shake-off” when dry after tension.</p>
+            <h3 class="font-bold text-amberTone mb-1">Mid Level Signals</h3>
+            <p class="text-xs text-muted">Curving wide around approaching dogs rather than walking head on, lifting one front paw, scratching suddenly when not itchy, or brief freezing mid stride.</p>
           </div>
           <div class="bg-terracotta/10 border border-terracotta/30 rounded-xl p-4">
-            <h3 class="font-bold text-terracotta mb-1">Escalation Ladder</h3>
-            <p class="text-xs text-muted">Direct hard stare → stiffening → lip curl → low growl → air-snap → bite. Never punish a growl—it is honest communication.</p>
+            <h3 class="font-bold text-terracotta mb-1">The Escalation Ladder</h3>
+            <p class="text-xs text-muted">Hard stare → body stiffening → lip curl → low growl → air snap → bite. <strong>Never punish a growl:</strong> suppressing warnings removes the smoke alarm and creates “silent biters.”</p>
           </div>
         </div>
 
         <!-- Key Terms -->
         <table class="w-full text-sm border border-slate-300 border-collapse">
-          <thead><tr class="bg-navy text-white text-left"><th class="p-2 border border-navy w-44">Key Term</th><th class="p-2 border border-navy">Plain-English Definition</th></tr></thead>
+          <thead><tr class="bg-navy text-white text-left"><th class="p-2 border border-navy w-44">Key Term</th><th class="p-2 border border-navy">Plain English Definition</th></tr></thead>
           <tbody class="divide-y divide-slate-200">
-            <tr><td class="p-2 font-semibold">Calming Signals</td><td class="p-2">Subtle cues (lip-licking, yawning, head-turning) used to defuse social tension.</td></tr>
+            <tr><td class="p-2 font-semibold">Calming Signals</td><td class="p-2">Subtle cues (lip licking, yawning, head turning) used to defuse social tension.</td></tr>
             <tr class="bg-parchment"><td class="p-2 font-semibold">Whale Eye</td><td class="p-2">Head turned away while eyes lock on a trigger, showing the white sclera.</td></tr>
-            <tr><td class="p-2 font-semibold">Arousal</td><td class="p-2">Level of emotional/physical activation—positive (excitement) or negative (anxiety).</td></tr>
+            <tr><td class="p-2 font-semibold">Arousal</td><td class="p-2">Level of emotional or physical activation, whether excited or anxious.</td></tr>
+            <tr class="bg-parchment"><td class="p-2 font-semibold">Displacement Behaviour</td><td class="p-2">Normal behaviour (sniffing, scratching, shaking off) performed out of context to cope with mild conflict.</td></tr>
           </tbody>
         </table>
 
         <!-- Interactive Worksheet 2: Silent Video Audit with Tally Counters -->
         <div class="worksheet-box bg-parchment border border-slate-300 rounded-xl p-4 space-y-4">
-          <h4 class="font-bold text-navy text-sm">Worksheet 2: The Silent 2-Minute Video Audit</h4>
-          <p class="text-xs text-muted">Watch a 2-minute clip with the <strong>sound muted</strong> and tap +/- to count each micro-signal:</p>
+          <h4 class="font-bold text-navy text-sm">Worksheet 2: The Silent 2 Minute Video Audit</h4>
+          <p class="text-xs text-muted">Watch a 2 minute clip with the <strong>sound muted</strong> (removing human voice distraction reveals far more canine detail) and tap + or minus to count each micro signal:</p>
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
             <div class="bg-white border border-slate-300 rounded-lg p-3">
-              <p class="text-[11px] font-semibold text-muted">Lip-Licks</p>
+              <p class="text-[11px] font-semibold text-muted">Lip Licks</p>
               <p class="text-2xl font-bold text-navy font-serif my-1" id="tally-licks">0</p>
               <div class="flex justify-center gap-1 no-print">
                 <button type="button" onclick="adjustTally('licks', -1)" class="px-2 py-0.5 bg-slate-200 rounded text-xs font-bold cursor-pointer">-</button>
@@ -489,39 +544,78 @@
         </div>
       </div>
       <div class="module-body p-6 sm:p-8 space-y-5">
+        <p class="text-sm sm:text-base">
+          Dogs are learning every minute we spend with them, not only during formal training sessions. Understanding the difference between <strong>involuntary emotions</strong> (classical conditioning) and <strong>voluntary choices</strong> (operant conditioning) lets us shape calm habits without force or fear.
+        </p>
+
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-          <div class="bg-parchment p-4 rounded-xl border border-slate-200">
-            <h3 class="font-bold text-navy mb-1">Classical vs. Operant Conditioning</h3>
-            <ul class="space-y-1 list-disc list-inside">
-              <li><strong>Classical:</strong> Association / emotion (lead = fun walk; shutter sound + chicken = positive feeling).</li>
-              <li><strong>Operant:</strong> Voluntary behaviour shaped by consequences — <strong>R+</strong> (add reward) and <strong>P-</strong> (remove attention/access).</li>
-              <li><strong>Counter-conditioning &amp; Desensitisation:</strong> Pair low-intensity triggers with high-value rewards to change fear.</li>
+          <div class="bg-parchment p-4 rounded-xl border border-slate-200 space-y-2">
+            <h3 class="font-bold text-navy">3.1 Classical Conditioning (Emotion)</h3>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li><strong>Pavlovian pairing:</strong> One neutral event predicts another meaningful event (picking up the lead predicts a walk; hearing keys predicts departure).</li>
+              <li><strong>Counter conditioning:</strong> Changing an anxious conditioned emotional response (CER) into a relaxed or eager one by pairing the trigger with high value food.</li>
+              <li><strong>Order matters:</strong> Trigger appears first at a safe distance → food arrives immediately → trigger leaves and food stops (“open bar, closed bar”).</li>
+              <li><strong>Desensitisation:</strong> Keeping exposure gentle enough that the dog never crosses into panic, allowing calm new associations to stick.</li>
             </ul>
           </div>
-          <div class="bg-parchment p-4 rounded-xl border border-slate-200">
-            <h3 class="font-bold text-navy mb-1">Markers, Luring &amp; Fear Myth</h3>
-            <ul class="space-y-1 list-disc list-inside">
-              <li><strong>Marker timing:</strong> Crisp click or <em>“Yes!”</em> marks the exact second of success → treat within 1–2s.</li>
-              <li><strong>Luring vs. Capturing:</strong> Guide with food (fade fast) vs reward naturally offered calm behaviours.</li>
-              <li><strong>You cannot reinforce fear:</strong> Comforting a frightened dog lowers stress; fear is an involuntary emotion.</li>
+          <div class="bg-parchment p-4 rounded-xl border border-slate-200 space-y-2">
+            <h3 class="font-bold text-navy">3.2 Operant Conditioning &amp; Markers</h3>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li><strong>Positive Reinforcement (R+):</strong> Adding something the dog values (food, sniffing, space, play) right after a behaviour makes that behaviour more likely next time.</li>
+              <li><strong>Negative Punishment (P−):</strong> Calmly removing attention or access (e.g., turning away when a dog jumps) without yelling or intimidation.</li>
+              <li><strong>Why avoid aversive R− / P+:</strong> Collar jerks, alpha rolls, or shouting may suppress outward behaviour temporarily while worsening underlying fear and fallout aggression.</li>
+              <li><strong>Marker timing:</strong> A crisp click or <em>“Yes!”</em> pinpoints the exact split second of success, buying 1 to 2 seconds to deliver the reward.</li>
             </ul>
           </div>
         </div>
 
+        <div class="bg-terracotta/10 border border-terracotta/25 rounded-xl p-4 text-sm">
+          <h3 class="font-bold text-terracotta mb-1">3.3 Myth Busting: Why You Cannot Reinforce Fear</h3>
+          <p class="text-xs sm:text-sm text-ink">
+            Fear is an autonomic emotional reflex, not an operant trick performed for biscuits. Offering soothing reassurance, space, or high value food to a frightened dog does <strong>not</strong> reward fear: it lowers sympathetic nervous system arousal and builds trust in you as their safe harbour.
+          </p>
+        </div>
+
+        <div id="puppy-training" class="bg-sage/10 border border-sage/30 rounded-xl p-4 sm:p-5 space-y-3 text-sm">
+          <div>
+            <h3 class="font-bold text-navy text-base">3.4 Puppy &amp; Foundation Dog Training</h3>
+            <p class="text-xs text-muted mt-0.5">Applying positive reinforcement and short 2 to 3 minute sessions to everyday life skills for puppies and adult dogs alike.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="bg-white p-3.5 rounded-lg border border-slate-200 space-y-1">
+              <p class="font-bold text-navy">Socialisation Window (3 to 14 Weeks)</p>
+              <p class="text-muted">Focus on <strong>calm observation over forced greeting</strong>. Carry or sit on a quiet bench watching buses, bicycles, umbrellas, and other dogs from a comfortable distance while feeding tiny treats. Quality beats quantity.</p>
+            </div>
+            <div class="bg-white p-3.5 rounded-lg border border-slate-200 space-y-1">
+              <p class="font-bold text-navy">Loose Lead Foundation</p>
+              <p class="text-muted">Reward the dog right beside your trouser seam every few steps before they ever hit the end of the lead. If tension builds, stand still quietly like a tree and reward the moment slack returns.</p>
+            </div>
+            <div class="bg-white p-3.5 rounded-lg border border-slate-200 space-y-1">
+              <p class="font-bold text-navy">Reliable Recall Games</p>
+              <p class="text-muted">Make coming back the best game on the walk. Play ping pong recall between two people indoors, reward generously at the collar, and release back to sniff so recall never signals the end of fun.</p>
+            </div>
+            <div class="bg-white p-3.5 rounded-lg border border-slate-200 space-y-1">
+              <p class="font-bold text-navy">Settle, Biting &amp; Toilet Routines</p>
+              <p class="text-muted">Capture calm lying on a travel mat; redirect puppy nipping onto a soft toy rather than scolding; take puppies out after sleep, play, and meals, rewarding quietly outdoors.</p>
+            </div>
+          </div>
+        </div>
+
         <table class="w-full text-sm border border-slate-300 border-collapse">
-          <thead><tr class="bg-navy text-white text-left"><th class="p-2 border border-navy w-44">Key Term</th><th class="p-2 border border-navy">Plain-English Definition</th></tr></thead>
+          <thead><tr class="bg-navy text-white text-left"><th class="p-2 border border-navy w-44">Key Term</th><th class="p-2 border border-navy">Plain English Definition</th></tr></thead>
           <tbody class="divide-y divide-slate-200">
-            <tr><td class="p-2 font-semibold">Counter-Conditioning</td><td class="p-2">Shifting a trigger’s emotional response from negative to positive using rewards.</td></tr>
-            <tr class="bg-parchment"><td class="p-2 font-semibold">Desensitisation</td><td class="p-2">Gradual exposure at low intensity/far distance so the dog remains calm.</td></tr>
+            <tr><td class="p-2 font-semibold">Counter Conditioning</td><td class="p-2">Shifting a trigger’s emotional response from negative to positive using rewards.</td></tr>
+            <tr class="bg-parchment"><td class="p-2 font-semibold">Desensitisation</td><td class="p-2">Gradual exposure at low intensity or far distance so the dog remains calm.</td></tr>
             <tr><td class="p-2 font-semibold">Marker</td><td class="p-2">Short sound (click or word) bridging the exact moment of success and the reward.</td></tr>
+            <tr class="bg-parchment"><td class="p-2 font-semibold">Capturing vs Luring</td><td class="p-2">Rewarding naturally offered calm behaviour (capturing) vs guiding with food (luring).</td></tr>
           </tbody>
         </table>
 
         <div class="worksheet-box bg-parchment border border-slate-300 rounded-xl p-4 space-y-3">
-          <h4 class="font-bold text-navy text-sm">Worksheet 3: Loading the Marker (15-Trial Counter)</h4>
-          <p class="text-xs text-muted">Say <em>“Yes!”</em> (or click) → immediately give 1 tiny treat. No cues asked.</p>
+          <h4 class="font-bold text-navy text-sm">Worksheet 3: Loading the Marker (15 Trial Counter)</h4>
+          <p class="text-xs text-muted">Say <em>“Yes!”</em> (or click) → immediately give 1 tiny treat. Ask for nothing beforehand; keep a crisp 1 second gap between sound and food.</p>
           <div id="marker-grid" class="grid grid-cols-5 sm:grid-cols-15 gap-1.5"></div>
-          <textarea rows="2" data-field="w3_ref" class="field-input" placeholder="16th trial test: Did the dog's head snap back toward you? Notes..."></textarea>
+          <textarea rows="2" data-field="w3_ref" class="field-input" placeholder="16th trial test: Did the dog's head snap back toward you when you marked? Notes..."></textarea>
         </div>
       </div>
     </section>
@@ -545,8 +639,27 @@
       </div>
       <div class="module-body p-6 sm:p-8 space-y-5">
         <p class="text-sm sm:text-base">
-          Minor stressors accumulate over <strong>24–48 hours</strong> (<strong>trigger stacking</strong>), while <strong>cortisol</strong> stays elevated long after adrenaline clears. Always work <strong>under threshold</strong>—where the dog can still notice triggers and comfortably take food.
+          Dogs rarely “explode out of nowhere.” Minor stressors accumulate over <strong>24 to 48 hours</strong> (<strong>trigger stacking</strong>). When a dog crosses their <strong>threshold</strong>, the thinking prefrontal cortex goes offline and survival responses take over, meaning no new learning can happen in that moment.
         </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="bg-parchment/80 p-4 rounded-xl border border-slate-200 space-y-1.5">
+            <h3 class="font-bold text-navy">4.1 Trigger Stacking &amp; Cortisol Recovery</h3>
+            <ul class="space-y-1 list-disc list-inside">
+              <li><strong>How stacking works:</strong> Delivery knock + slippery vet table + noisy lorry + off lead dog rushing = full stress bucket, making the dog react to a minor trigger later that afternoon.</li>
+              <li><strong>Adrenaline vs Cortisol:</strong> Adrenaline spikes and clears within minutes, whereas <strong>cortisol</strong> can remain elevated for <strong>24 to 72 hours</strong> after a major fright.</li>
+              <li><strong>Decompression days:</strong> After a stressful event, swap high stimulation group walks for quiet sniffing or restful indoor enrichment.</li>
+            </ul>
+          </div>
+          <div class="bg-parchment/80 p-4 rounded-xl border border-slate-200 space-y-1.5">
+            <h3 class="font-bold text-navy">4.2 The Four Fs &amp; Working Under Threshold</h3>
+            <ul class="space-y-1 list-disc list-inside">
+              <li><strong>Survival responses:</strong> <em>Fight</em> (bark/lunge), <em>Flight</em> (bolt/pull away), <em>Freeze</em> (statue stillness), and <em>Fiddle</em> (frantic jumping, licking, or zoomies).</li>
+              <li><strong>Distance is your best tool:</strong> Stepping off the path, crossing the street, or putting a parked car between dog and trigger instantly lowers pressure.</li>
+              <li><strong>Natural calmers:</strong> Slow sniffing, licking (lick mats), and chewing naturally activate the parasympathetic “rest and digest” system.</li>
+            </ul>
+          </div>
+        </div>
 
         <!-- Inline SVG Infographic: Green / Amber / Red Distance Zones -->
         <figure class="diagram-box bg-parchment border border-slate-200 rounded-xl p-4 sm:p-5">
@@ -557,13 +670,13 @@
             <circle cx="170" cy="108" r="10" fill="#1B2E3C" />
             <text x="170" y="112" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="bold" fill="#fff">T</text>
 
-            <text x="305" y="58" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" fill="#4F6D5A">Green Zone — Comfort (Under Threshold)</text>
+            <text x="305" y="58" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" fill="#4F6D5A">Green Zone: Comfort (Under Threshold)</text>
             <text x="305" y="76" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Soft body, checks back in, takes treats softly.</text>
 
-            <text x="305" y="112" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" fill="#a86d24">Amber Zone — Alert / Conflict</text>
+            <text x="305" y="112" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" fill="#a86d24">Amber Zone: Alert / Conflict</text>
             <text x="305" y="130" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Longer stares, ears forward, takes food harder. Add distance.</text>
 
-            <text x="305" y="166" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" fill="#9D2D2C">Red Zone — Over Threshold</text>
+            <text x="305" y="166" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" fill="#9D2D2C">Red Zone: Over Threshold</text>
             <text x="305" y="184" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Barking, lunging, freezing, refuses food. Decompress.</text>
           </svg>
           <figcaption class="text-xs text-muted mt-2 italic">Figure 2: Concentric distance zones around a trigger (T). Learning occurs strictly in the Green Zone.</figcaption>
@@ -577,8 +690,8 @@
               <thead><tr class="bg-sand text-left"><th class="p-2 w-28">Zone</th><th class="p-2 w-28">Distance (m)</th><th class="p-2">Observable Body Language</th><th class="p-2 w-28">Takes Treat?</th></tr></thead>
               <tbody>
                 <tr><td class="p-2 font-bold text-sage">Green</td><td class="p-1"><input data-field="w4_g_d" class="field-input" placeholder="e.g., 20m+" /></td><td class="p-1"><input data-field="w4_g_b" class="field-input" /></td><td class="p-2">Yes (softly)</td></tr>
-                <tr><td class="p-2 font-bold text-amberTone">Amber</td><td class="p-1"><input data-field="w4_a_d" class="field-input" placeholder="e.g., 10–20m" /></td><td class="p-1"><input data-field="w4_a_b" class="field-input" /></td><td class="p-2">Hesitant / hard</td></tr>
-                <tr><td class="p-2 font-bold text-terracotta">Red</td><td class="p-1"><input data-field="w4_r_d" class="field-input" placeholder="e.g., <10m" /></td><td class="p-1"><input data-field="w4_r_b" class="field-input" /></td><td class="p-2">No</td></tr>
+                <tr><td class="p-2 font-bold text-amberTone">Amber</td><td class="p-1"><input data-field="w4_a_d" class="field-input" placeholder="e.g., 10 to 20m" /></td><td class="p-1"><input data-field="w4_a_b" class="field-input" /></td><td class="p-2">Hesitant / hard</td></tr>
+                <tr><td class="p-2 font-bold text-terracotta">Red</td><td class="p-1"><input data-field="w4_r_d" class="field-input" placeholder="e.g., Under 10m" /></td><td class="p-1"><input data-field="w4_r_b" class="field-input" /></td><td class="p-2">No</td></tr>
               </tbody>
             </table>
           </div>
@@ -604,25 +717,44 @@
         </div>
       </div>
       <div class="module-body p-6 sm:p-8 space-y-5">
+        <p class="text-sm sm:text-base">
+          Modern canine science has replaced outdated “pack dominance” myths with an understanding of <strong>fluid social relationships, personal space, and agency</strong>. Giving a dog genuine choice in how they are touched and greeted dramatically lowers defensive behaviour.
+        </p>
+
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-          <div class="bg-parchment p-4 rounded-xl border border-slate-200">
-            <h3 class="font-bold text-navy mb-1">Pet-Pause-Check (3-Second Consent Rule)</h3>
-            <p>Approach side-on, pet chest/shoulder gently for <strong>3 seconds</strong>, then pause and pull your hand back. Leaning in or nudging = consent; turning away, lip-licking, or yawning = break needed.</p>
+          <div class="bg-parchment p-4 rounded-xl border border-slate-200 space-y-1.5">
+            <h3 class="font-bold text-navy">5.1 Pet, Pause, Check (3 Second Consent Rule)</h3>
+            <ul class="space-y-1 list-disc list-inside">
+              <li><strong>How to ask:</strong> Approach side on rather than towering straight over the dog; avoid reaching onto the top of the head or hugging around the neck.</li>
+              <li><strong>3 second test:</strong> Gently stroke the chest or shoulder for 3 seconds, then pull your hand back and wait.</li>
+              <li><strong>Reading the answer:</strong> Leaning in, pawing, or nudging your hand = <em>yes, continue</em>; turning away, lip licking, yawning, or walking off = <em>no, give space</em>.</li>
+            </ul>
           </div>
-          <div class="bg-parchment p-4 rounded-xl border border-slate-200">
-            <h3 class="font-bold text-navy mb-1">Healthy Play &amp; Resource Guarding</h3>
-            <p>Healthy play shows <strong>role reversals</strong>, curvy bodies, <strong>play bows</strong>, and short pauses. Separate high-value chews in multi-dog spaces and always <em>trade up</em> rather than grabbing items forcefully.</p>
+          <div class="bg-parchment p-4 rounded-xl border border-slate-200 space-y-1.5">
+            <h3 class="font-bold text-navy">5.2 Healthy Play vs Polite Avoidance</h3>
+            <ul class="space-y-1 list-disc list-inside">
+              <li><strong>Healthy play signs:</strong> Loose, wiggly bodies, frequent <strong>role reversals</strong> (chaser becomes chased), <strong>self handicapping</strong> (bigger dog drops down), and natural pauses every 10 to 20 seconds.</li>
+              <li><strong>Play or stress?</strong> Pinning one dog down repeatedly, cornering, stiff high chases, or one dog hiding behind your legs is <em>bullying</em>, not play. Step in calmly and separate.</li>
+              <li><strong>Polite greetings:</strong> Parallel walking side by side at a comfortable gap beats tense face to face nose greetings on tight leads.</li>
+            </ul>
           </div>
         </div>
 
+        <div class="bg-parchment/80 p-4 rounded-xl border border-slate-200 text-sm space-y-1.5">
+          <h3 class="font-bold text-navy">5.3 Managing Resources Without Confrontation</h3>
+          <p class="text-xs sm:text-sm text-muted">
+            <strong>Resource guarding</strong> (stiffening or growling over food, chews, beds, or stolen socks) is normal survival behaviour, not “spite.” Prevent conflict by feeding multi dog households behind separate gates, picking up high value chews before group walks, and always <strong>trading up</strong> with a higher value treat tossed away from the item rather than prising jaws open.
+          </p>
+        </div>
+
         <div class="worksheet-box bg-parchment border border-slate-300 rounded-xl p-4 space-y-3">
-          <h4 class="font-bold text-navy text-sm">Worksheet 5: 3-Second Consent Log</h4>
+          <h4 class="font-bold text-navy text-sm">Worksheet 5: 3 Second Consent Log</h4>
           <table class="w-full text-xs border border-slate-300 bg-white">
             <thead><tr class="bg-sand text-left"><th class="p-2 w-32">Context</th><th class="p-2">Area Touched</th><th class="p-2">Response When Hand Stopped</th><th class="p-2 w-28">Stopped/Continued?</th></tr></thead>
             <tbody>
               <tr><td class="p-2 font-semibold">Quiet rest</td><td class="p-1"><input data-field="w5_r1_a" class="field-input" /></td><td class="p-1"><input data-field="w5_r1_b" class="field-input" /></td><td class="p-1"><input data-field="w5_r1_c" class="field-input" /></td></tr>
               <tr><td class="p-2 font-semibold">Mildly excited</td><td class="p-1"><input data-field="w5_r2_a" class="field-input" /></td><td class="p-1"><input data-field="w5_r2_b" class="field-input" /></td><td class="p-1"><input data-field="w5_r2_c" class="field-input" /></td></tr>
-              <tr><td class="p-2 font-semibold">Tired / post-walk</td><td class="p-1"><input data-field="w5_r3_a" class="field-input" /></td><td class="p-1"><input data-field="w5_r3_b" class="field-input" /></td><td class="p-1"><input data-field="w5_r3_c" class="field-input" /></td></tr>
+              <tr><td class="p-2 font-semibold">Tired / post walk</td><td class="p-1"><input data-field="w5_r3_a" class="field-input" /></td><td class="p-1"><input data-field="w5_r3_b" class="field-input" /></td><td class="p-1"><input data-field="w5_r3_c" class="field-input" /></td></tr>
             </tbody>
           </table>
         </div>
@@ -636,7 +768,7 @@
       <div class="bg-navy text-white px-6 py-4 flex items-center justify-between gap-4 cursor-pointer" onclick="toggleSection('module-6')">
         <div>
           <p class="text-[11px] font-bold uppercase tracking-widest text-amberTone">Week 6 • Module 6</p>
-          <h2 class="font-serif text-xl sm:text-2xl font-bold">Putting It Together — Observation &amp; Case Study</h2>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold">Putting It Together: Observation &amp; Case Study</h2>
         </div>
         <div class="flex items-center gap-3 shrink-0">
           <div class="hidden sm:flex items-center gap-2 text-xs no-print" onclick="event.stopPropagation()">
@@ -648,8 +780,30 @@
       </div>
       <div class="module-body p-6 sm:p-8 space-y-5">
         <p class="text-sm sm:text-base">
-          Resist <strong>anthropomorphism</strong>—the classic “guilty look” is actually <strong>appeasement</strong> responding to human tone and posture, not moral guilt. Always follow the 3-step plan: <strong>1. Manage</strong> (adjust environment) → <strong>2. Support</strong> (sleep, sniffing, vet check) → <strong>3. Train</strong> (calm alternative under threshold).
+          Great observation starts by stripping away <strong>anthropomorphism</strong> (projecting human moral labels like “guilty,” “spiteful,” or “stubborn” onto dogs). For example, the classic “guilty look” when coming home to a chewed cushion is actually an <strong>appeasement</strong> response to your tone and body posture, not moral remorse.
         </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="bg-parchment border border-slate-200 rounded-xl p-4">
+            <h3 class="font-bold text-navy mb-1">1. Manage</h3>
+            <p class="text-xs text-muted">Prevent the dog from rehearsing unwanted habits right now. Examples: frosted window film to stop barking at passersby, baby gates, or walking quieter routes at off peak times.</p>
+          </div>
+          <div class="bg-parchment border border-slate-200 rounded-xl p-4">
+            <h3 class="font-bold text-sage mb-1">2. Support</h3>
+            <p class="text-xs text-muted">Meet biological and emotional needs first: quality daytime sleep (14 to 16+ hours), decompression sniffing, appropriate chewing, and <strong>ruling out physical pain</strong> via a vet check.</p>
+          </div>
+          <div class="bg-parchment border border-slate-200 rounded-xl p-4">
+            <h3 class="font-bold text-terracotta mb-1">3. Train</h3>
+            <p class="text-xs text-muted">Once management and support are in place, build calm alternative behaviours strictly in the Green Zone (e.g., “look at trigger → look back to handler → earn treat”).</p>
+          </div>
+        </div>
+
+        <div class="bg-sage/10 border border-sage/30 rounded-xl p-4 text-xs sm:text-sm space-y-1.5">
+          <h3 class="font-bold text-navy">6.3 Worked Mini Case Study &amp; When to Refer</h3>
+          <p class="text-muted">
+            <strong>Example (Barnaby, 3 yr Collie Cross):</strong> Barnaby barked and lunged at cyclists within 8 m. Rather than calling him “naughty,” objective logging showed he froze at 15 m, stared intently (Amber Zone), and had slept poorly near a noisy front window. <strong>Plan:</strong> Manage (frosted film on front glass + cross road at 20 m) → Support (2 decompression sniff walks + vet hip check) → Train (mark &amp; reward soft glances at distant cyclists). <em>Always recommend a vet pain check and qualified clinical behaviourist (ABTC / CCAB) for sudden aggression, severe panic, or bite history.</em>
+          </p>
+        </div>
 
         <div class="worksheet-box bg-parchment border border-slate-300 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
           <h4 class="font-bold text-navy text-sm sm:col-span-2">Worksheet 6: Capstone Behavioural Profile Builder</h4>
@@ -657,7 +811,7 @@
           <div><label class="text-xs font-semibold text-muted block mb-1">Earliest Stress Signal Spotted</label><input data-field="w6_stress" class="field-input" /></div>
           <div><label class="text-xs font-semibold text-muted block mb-1">Main Trigger &amp; Amber Distance</label><input data-field="w6_trig" class="field-input" /></div>
           <div><label class="text-xs font-semibold text-terracotta block mb-1">Management Change to Try</label><input data-field="w6_mgmt" class="field-input" /></div>
-          <div class="sm:col-span-2"><label class="text-xs font-semibold text-muted block mb-1">7-Day Follow-Up Observation</label><textarea rows="2" data-field="w6_follow" class="field-input"></textarea></div>
+          <div class="sm:col-span-2"><label class="text-xs font-semibold text-muted block mb-1">7 Day Follow Up Observation</label><textarea rows="2" data-field="w6_follow" class="field-input"></textarea></div>
         </div>
       </div>
     </section>
@@ -669,27 +823,27 @@
       <div>
         <p class="text-xs font-bold uppercase tracking-[0.18em] text-terracotta">Applied Field Handbook</p>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy">Field Breakouts: Dog Walking &amp; Pet Sitting</h2>
-        <p class="text-sm text-muted mt-1">Translating Modules 1–6 into calm, safe routines for solo walks, small groups, and in-home visits.</p>
+        <p class="text-sm text-muted mt-1">Translating Modules 1 to 6 into calm, safe routines for solo walks, small groups, and home visits.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
         <div class="breakout-card bg-parchment border border-slate-200 rounded-xl p-4 space-y-2">
-          <h3 class="font-bold text-navy">Breakout 1: Pre-Walk Doorway &amp; Harness Routine</h3>
+          <h3 class="font-bold text-navy">Breakout 1: Pre Walk Doorway &amp; Harness Routine</h3>
           <ol class="list-decimal list-inside space-y-1">
             <li><strong>Angle sideways:</strong> Don’t lean directly over the dog’s head in narrow hallways.</li>
             <li><strong>Offer the harness:</strong> Hold open at chest level with a treat behind; let them step through voluntarily.</li>
-            <li><strong>Reset arousal at threshold:</strong> Brief pause or 2–3 scattered treats on the mat before opening the door.</li>
+            <li><strong>Reset arousal at threshold:</strong> Brief pause or 2 to 3 scattered treats on the mat before opening the door.</li>
           </ol>
-          <p class="text-xs text-terracotta bg-terracotta/10 p-2 rounded"><strong>Red Flags:</strong> Stiff freezing, tucking into a corner, lip-licking, or growling when touching gear—pause and give space rather than forcing it on.</p>
+          <p class="text-xs text-terracotta bg-terracotta/10 p-2 rounded"><strong>Red Flags:</strong> Stiff freezing, tucking into a corner, lip licking, or growling when touching gear: pause and give space rather than forcing it on.</p>
         </div>
 
         <div class="breakout-card bg-parchment border border-slate-200 rounded-xl p-4 space-y-2">
           <h3 class="font-bold text-navy">Breakout 2: Safe Lead Handling &amp; Group Walks</h3>
           <ul class="list-disc list-inside space-y-1">
             <li><strong>Compatibility:</strong> Pair dogs by <em>walking pace &amp; play style</em>, not just size.</li>
-            <li><strong>Staggered formation:</strong> Keep space-sensitive dogs on your outer side so your body acts as a visual buffer.</li>
-            <li><strong>Tight passing spaces:</strong> Step off the path into a verge/gateway, scatter treats (“find it!”), and let triggers pass.</li>
-            <li><strong>3-second rule:</strong> Untangle crossed leads loosely; keep greetings brief (sniff, curve away, move on).</li>
+            <li><strong>Staggered formation:</strong> Keep space sensitive dogs on your outer side so your body acts as a visual buffer.</li>
+            <li><strong>Tight passing spaces:</strong> Step off the path into a verge or gateway, scatter treats (“find it!”), and let triggers pass.</li>
+            <li><strong>3 second rule:</strong> Untangle crossed leads loosely; keep greetings brief (sniff, curve away, move on).</li>
           </ul>
         </div>
       </div>
@@ -700,9 +854,9 @@
         <table class="w-full text-xs sm:text-sm border border-slate-300 border-collapse">
           <thead><tr class="bg-navy text-white text-left"><th class="p-2.5 border border-navy">Walk Type</th><th class="p-2.5 border border-navy">Best For</th><th class="p-2.5 border border-navy">What It Looks Like</th></tr></thead>
           <tbody class="divide-y divide-slate-200">
-            <tr><td class="p-2.5 font-semibold text-sage">Structured Sniffari</td><td class="p-2.5">High-energy, anxious, or overstimulated dogs</td><td class="p-2.5">Loose 2–3 m lead; dog leads by nose with plenty of pauses for mental fatigue.</td></tr>
-            <tr class="bg-parchment"><td class="p-2.5 font-semibold text-terracotta">Decompression Walk</td><td class="p-2.5">Dogs showing trigger stacking or post-vet stress</td><td class="p-2.5">Quietest route, zero dog greetings, wide sightlines, gentle pace.</td></tr>
-            <tr><td class="p-2.5 font-semibold text-navy">Transition Walk</td><td class="p-2.5">Confident, settled dogs on routine schedules</td><td class="p-2.5">Steady pace with 2–3 deliberate “sniff stops” as natural rewards.</td></tr>
+            <tr><td class="p-2.5 font-semibold text-sage">Structured Sniffari</td><td class="p-2.5">High energy, anxious, or overstimulated dogs</td><td class="p-2.5">Loose 2 to 3 m lead; dog leads by nose with plenty of pauses for mental fatigue.</td></tr>
+            <tr class="bg-parchment"><td class="p-2.5 font-semibold text-terracotta">Decompression Walk</td><td class="p-2.5">Dogs showing trigger stacking or post vet stress</td><td class="p-2.5">Quietest route, zero dog greetings, wide sightlines, gentle pace.</td></tr>
+            <tr><td class="p-2.5 font-semibold text-navy">Transition Walk</td><td class="p-2.5">Confident, settled dogs on routine schedules</td><td class="p-2.5">Steady pace with 2 to 3 deliberate “sniff stops” as natural rewards.</td></tr>
           </tbody>
         </table>
       </div>
@@ -712,20 +866,20 @@
         <div class="breakout-card bg-parchment border border-slate-200 rounded-xl p-4 space-y-2">
           <h3 class="font-bold text-navy">Breakout 4: Pet Sitting &amp; Home Visit Etiquette</h3>
           <ul class="list-disc list-inside space-y-1">
-            <li><strong>First 15 minutes:</strong> Low pressure—move quietly, speak softly, stay side-on, let the dog approach you.</li>
-            <li><strong>Feeding &amp; resources:</strong> Feed multi-dog homes behind separate doors/gates; always <em>trade up</em> instead of snatching items.</li>
-            <li><strong>Sensory comfort:</strong> Close blinds to reduce window barking rehearsal; leave gentle background sound on for noise-sensitive dogs.</li>
+            <li><strong>First 15 minutes:</strong> Low pressure: move quietly, speak softly, stay side on, let the dog approach you.</li>
+            <li><strong>Feeding &amp; resources:</strong> Feed multi dog homes behind separate doors or gates; always <em>trade up</em> instead of snatching items.</li>
+            <li><strong>Sensory comfort:</strong> Close blinds to reduce window barking rehearsal; leave gentle background sound on for noise sensitive dogs.</li>
           </ul>
         </div>
 
         <div class="breakout-card bg-parchment border border-slate-200 rounded-xl p-4 space-y-2">
           <h3 class="font-bold text-navy">Breakout 5: Owner Handover &amp; Observation Log</h3>
           <ul class="list-disc list-inside space-y-1">
-            <li><strong>Always log:</strong> Toileting &amp; appetite, settling speed/arousal, triggers &amp; comfort distances.</li>
+            <li><strong>Always log:</strong> Toileting &amp; appetite, settling speed &amp; arousal, triggers &amp; comfort distances.</li>
             <li><strong>Avoid labels:</strong> Instead of <em>“Barnaby was stubborn and rude,”</em> write <em>“Barnaby stared at two dogs; we stepped back ~15 m, sniffed the grass, and he relaxed right away.”</em></li>
           </ul>
-          <label class="text-xs font-semibold text-terracotta block pt-1">Sample Handover Log Scratchpad (Auto-saved)</label>
-          <textarea rows="3" data-field="breakout_handover" class="field-input" placeholder="Write today's walk/visit handover note here..."></textarea>
+          <label class="text-xs font-semibold text-terracotta block pt-1">Sample Handover Log Scratchpad (Auto saved)</label>
+          <textarea rows="3" data-field="breakout_handover" class="field-input" placeholder="Write today's walk or visit handover note here..."></textarea>
         </div>
       </div>
     </section>
@@ -738,7 +892,7 @@
         <p class="text-xs font-bold uppercase tracking-[0.18em] text-sage">Further Watching</p>
         <h2 class="font-serif text-2xl font-bold text-navy">Recommended Supporting YouTube Videos</h2>
         <p class="text-xs text-muted mt-1 bg-sage/10 border border-sage/25 rounded-lg p-2.5">
-          <strong>Gentle Reminder:</strong> Please evaluate any training clip you watch against the humane, consent-based, positive-reinforcement principles covered in this course.
+          <strong>Gentle Reminder:</strong> Please evaluate any training clip you watch against the humane, consent based, positive reinforcement principles covered in this course.
         </p>
       </div>
 
@@ -757,7 +911,7 @@
 
         <a href="https://www.youtube.com/watch?v=UElEANyQ3Ww" target="_blank" rel="noopener noreferrer" class="video-card block bg-parchment border border-slate-200 hover:border-sage rounded-xl p-4 transition group">
           <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sage text-white mb-2">Module 3 • Learning Theory</span>
-          <h3 class="font-serif font-bold text-navy group-hover:text-terracotta text-sm leading-snug">Clicker Training 101 - Lesson 1 - Learning Theory</h3>
+          <h3 class="font-serif font-bold text-navy group-hover:text-terracotta text-sm leading-snug">Clicker Training 101 | Lesson 1 | Learning Theory</h3>
           <p class="text-xs text-muted mt-1">Dr. / TheHorsePT</p>
         </a>
 
@@ -769,7 +923,7 @@
 
         <a href="https://www.youtube.com/watch?v=3-RqThjoDpQ" target="_blank" rel="noopener noreferrer" class="video-card block bg-parchment border border-slate-200 hover:border-sage rounded-xl p-4 transition group">
           <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-terracotta text-white mb-2">Modules 5 &amp; 6 • Psychology</span>
-          <h3 class="font-serif font-bold text-navy group-hover:text-terracotta text-sm leading-snug">Dog Psychology 101 | The Complete 30-Minute Masterclass</h3>
+          <h3 class="font-serif font-bold text-navy group-hover:text-terracotta text-sm leading-snug">Dog Psychology 101 | The Complete 30 Minute Masterclass</h3>
           <p class="text-xs text-muted mt-1">Bill Balatsos</p>
         </a>
       </div>
@@ -777,7 +931,7 @@
   </main>
 
   <footer class="bg-navy text-slate-300 text-xs py-5 px-4 text-center mt-8 no-print">
-    <p>Applied Canine Behaviour &amp; Psychology — Complete 6-Module Course Guide &amp; Field Handbook</p>
+    <p>Applied Canine Behaviour &amp; Psychology | Complete 6 Module Course Guide &amp; Field Handbook</p>
     <p class="text-slate-400 mt-1">All progress, tallies, and worksheet notes are saved privately in your browser’s localStorage.</p>
   </footer>
 
@@ -821,7 +975,7 @@
       const s = document.getElementById('save-status');
       if (s) s.textContent = 'Saved just now';
       clearTimeout(window._sTimer);
-      window._sTimer = setTimeout(() => { if (s) s.textContent = 'Auto-saved locally'; }, 1800);
+      window._sTimer = setTimeout(() => { if (s) s.textContent = 'Auto saved locally'; }, 1800);
     }
 
     function toggleSection(id) {
@@ -875,7 +1029,6 @@
       }
     }
 
-    // Bind checkboxes
     document.querySelectorAll('input[data-check]').forEach(cb => {
       const k = cb.dataset.check;
       cb.checked = !!state.checks[k];
@@ -886,7 +1039,6 @@
       });
     });
 
-    // Bind fillable inputs
     document.querySelectorAll('[data-field]').forEach(el => {
       const k = el.dataset.field;
       if (state.fields[k] !== undefined) el.value = state.fields[k];
@@ -896,19 +1048,16 @@
       });
     });
 
-    // Restore tallies
     Object.keys(state.tallies).forEach(k => {
       const el = document.getElementById(`tally-${k}`);
       if (el) el.textContent = state.tallies[k] || 0;
     });
 
-    // Print / Export PDF
     document.getElementById('btn-print').addEventListener('click', () => {
       document.querySelectorAll('.module-collapsed').forEach(el => el.classList.remove('module-collapsed'));
       window.print();
     });
 
-    // Export JSON
     document.getElementById('btn-export-json').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), data: state }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -921,7 +1070,6 @@
       URL.revokeObjectURL(url);
     });
 
-    // Reset Modal
     const modal = document.getElementById('reset-modal');
     document.getElementById('btn-reset').addEventListener('click', () => {
       modal.classList.remove('hidden'); modal.classList.add('flex');
