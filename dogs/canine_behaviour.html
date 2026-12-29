@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Applied Canine Behaviour &amp; Psychology — Course Progress Tracker</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Lora for subtle heritage editorial headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slateSea: {
+              50: '#f4f6f7',
+              100: '#e4e9ec',
+              200: '#c9d4db',
+              300: '#a3b5c1',
+              400: '#768f9f',
+              500: '#587283',
+              600: '#455b6a',
+              700: '#394b58',
+              800: '#2e3c47',
+              900: '#1f2a33',
+              950: '#131a20',
+            },
+            terracotta: {
+              50: '#fdf6f3',
+              100: '#faeae3',
+              200: '#f5d4c5',
+              300: '#ecb59d',
+              400: '#e08b69',
+              500: '#d06a44',
+              600: '#b85432',
+              700: '#984228',
+              800: '#7b3824',
+              900: '#643021',
+            },
+            amberGlow: {
+              50: '#fefaf3',
+              100: '#fcf2df',
+              200: '#f8e2b8',
+              300: '#f2cc85',
+              400: '#eaae4e',
+              500: '#de922a',
+              600: '#c2741f',
+              700: '#9c561c',
+            },
+            parchment: '#f8f6f2',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f4f6f7;
+      color: #1f2a33;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Smooth accordion transitions */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-chevron {
+      transition: transform 0.28s ease;
+    }
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Custom checkbox styling */
+    .custom-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 2px solid #a3b5c1;
+      border-radius: 0.375rem;
+      background-color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .custom-check:hover {
+      border-color: #d06a44;
+    }
+    .custom-check:checked {
+      background-color: #b85432;
+      border-color: #b85432;
+      background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Subtle save indicator animation */
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .save-dot {
+      animation: pulseSoft 2s infinite;
+    }
+
+    /* Print Stylesheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .accordion-content {
+        grid-template-rows: 1fr !important;
+      }
+      .accordion-item {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 1.25rem !important;
+      }
+      header {
+        background: #ffffff !important;
+        color: #1f2a33 !important;
+        border-bottom: 2px solid #1f2a33 !important;
+        padding: 1rem 0 !important;
+      }
+      header * {
+        color: #1f2a33 !important;
+      }
+      input, textarea {
+        border: 1px solid #94a3b8 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .print-shadow-none {
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-slateSea-900 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-amberGlow-300 text-xs font-semibold uppercase tracking-widest mb-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            6-Week Self-Study Curriculum
+          </div>
+          <h1 class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+            Applied Canine Behaviour &amp; Psychology
+          </h1>
+          <p class="text-slateSea-200 text-sm mt-1">
+            Interactive progress tracker, structured lesson checklists, and fillable field worksheets.
+          </p>
+        </div>
+
+        <!-- Utility Actions -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <span id="save-status" class="inline-flex items-center gap-1.5 text-xs text-slateSea-200 bg-slateSea-800/80 px-3 py-1.5 rounded-full border border-slateSea-700 mr-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 save-dot"></span>
+            Saved locally
+          </span>
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-slateSea-800 hover:bg-slateSea-700 text-slateSea-50 border border-slateSea-700 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
+            </svg>
+            Print
+          </button>
+          <button type="button" id="btn-export" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-terracotta-600 hover:bg-terracotta-500 text-white shadow-sm transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            Export JSON
+          </button>
+          <button type="button" id="btn-reset" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-transparent hover:bg-red-900/50 text-red-200 border border-red-400/40 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+            </svg>
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+    <!-- 1. Top Dashboard Overview -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slateSea-200/80 p-5 sm:p-6 print-shadow-none">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-slateSea-500">Overall Course Progress</h2>
+          <p class="text-2xl sm:text-3xl font-bold text-slateSea-900 mt-0.5">
+            <span id="overall-percent">0</span>%
+            <span class="text-sm font-normal text-slateSea-500 ml-1">completed</span>
+          </p>
+        </div>
+        <div class="text-xs text-slateSea-500" id="overall-fraction">0 of 0 items completed</div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-3.5 bg-slateSea-100 rounded-full overflow-hidden border border-slateSea-200/60 mb-6">
+        <div id="overall-progress-bar" class="h-full bg-gradient-to-r from-terracotta-600 to-amberGlow-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-slateSea-50 rounded-xl p-4 border border-slateSea-200/70">
+          <div class="text-xs font-medium text-slateSea-500 uppercase tracking-wide">Modules Completed</div>
+          <div class="text-xl sm:text-2xl font-bold text-slateSea-900 mt-1">
+            <span id="stat-modules">0</span> <span class="text-sm font-normal text-slateSea-400">/ 6</span>
+          </div>
+        </div>
+        <div class="bg-slateSea-50 rounded-xl p-4 border border-slateSea-200/70">
+          <div class="text-xs font-medium text-slateSea-500 uppercase tracking-wide">Tasks Completed</div>
+          <div class="text-xl sm:text-2xl font-bold text-slateSea-900 mt-1">
+            <span id="stat-tasks">0</span> <span class="text-sm font-normal text-slateSea-400">/ <span id="stat-tasks-total">0</span></span>
+          </div>
+        </div>
+        <div class="bg-terracotta-50/70 rounded-xl p-4 border border-terracotta-200/70">
+          <div class="text-xs font-medium text-terracotta-700 uppercase tracking-wide">Practical Exercises</div>
+          <div class="text-xl sm:text-2xl font-bold text-terracotta-800 mt-1">
+            <span id="stat-practicals">0</span> <span class="text-sm font-normal text-terracotta-500">/ <span id="stat-practicals-total">0</span></span>
+          </div>
+        </div>
+        <div class="bg-amberGlow-50/80 rounded-xl p-4 border border-amberGlow-200/80">
+          <div class="text-xs font-medium text-amberGlow-700 uppercase tracking-wide">Last Updated</div>
+          <div class="text-sm sm:text-base font-semibold text-slateSea-900 mt-1.5" id="stat-last-updated">Not started yet</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Filter Bar & Expand/Collapse -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+      <div class="inline-flex bg-white p-1 rounded-xl border border-slateSea-200 shadow-sm w-fit" role="tablist" aria-label="Filter modules">
+        <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-slateSea-900 text-white cursor-pointer">
+          All Modules
+        </button>
+        <button type="button" data-filter="in-progress" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slateSea-600 hover:text-slateSea-900 cursor-pointer">
+          In Progress
+        </button>
+        <button type="button" data-filter="completed" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slateSea-600 hover:text-slateSea-900 cursor-pointer">
+          Completed
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs">
+        <button type="button" id="btn-expand-all" class="px-3 py-1.5 rounded-lg bg-white border border-slateSea-200 text-slateSea-600 hover:bg-slateSea-50 font-medium transition cursor-pointer">
+          Expand All
+        </button>
+        <button type="button" id="btn-collapse-all" class="px-3 py-1.5 rounded-lg bg-white border border-slateSea-200 text-slateSea-600 hover:bg-slateSea-50 font-medium transition cursor-pointer">
+          Collapse All
+        </button>
+      </div>
+    </div>
+
+    <!-- Empty filter message -->
+    <div id="empty-filter-msg" class="hidden bg-white rounded-2xl border border-dashed border-slateSea-300 p-10 text-center text-slateSea-500 text-sm">
+      No modules match the selected filter yet. Try switching to <strong>All Modules</strong>.
+    </div>
+
+    <!-- 2. Modules Accordion Container -->
+    <div id="modules-container" class="space-y-4">
+      <!-- Populated dynamically via JS for clean single-source state binding -->
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slateSea-900 text-slateSea-300 mt-12 py-6 border-t border-slateSea-800 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <p>Applied Canine Behaviour &amp; Psychology — Self-Study Progress Tracker</p>
+      <p class="text-slateSea-400">All progress is stored privately in your browser's <code class="text-amberGlow-300">localStorage</code>.</p>
+    </div>
+  </footer>
+
+  <!-- Custom Confirm Modal (No native alert/confirm) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slateSea-950/60 backdrop-blur-sm p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 border border-slateSea-200">
+      <h3 class="font-serif text-lg font-semibold text-slateSea-900">Reset all course progress?</h3>
+      <p class="text-sm text-slateSea-600 mt-2">
+        This will clear every checkbox, note, and worksheet entry saved in this browser. Consider exporting a JSON backup first.
+      </p>
+      <div class="flex items-center justify-end gap-3 mt-6">
+        <button type="button" id="modal-cancel" class="px-4 py-2 rounded-lg text-sm font-medium text-slateSea-700 bg-slateSea-100 hover:bg-slateSea-200 transition cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" id="modal-confirm" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-red-600 hover:bg-red-700 transition cursor-pointer">
+          Yes, Reset Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slateSea-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg border border-slateSea-700 no-print"></div>
+
+  <script>
+    const STORAGE_KEY = 'canine_behaviour_course_v1';
+
+    // Course Structure Definition
+    const COURSE_MODULES = [
+      {
+        id: 'm1',
+        week: 'Week 1',
+        title: 'How Dogs Perceive the World (Umwelt)',
+        subtitle: 'Sensory hierarchies, dichromatic vision, olfaction, hearing, and breed-specific perception.',
+        tasks: [
+          { id: 'm1_t1', label: '1.1 The Canine Sensory Hierarchy (Olfaction → Hearing → Vision → Touch → Taste)', type: 'lesson' },
+          { id: 'm1_t2', label: '1.2 Olfaction: Seeing Through Time & the Vomeronasal Organ', type: 'lesson' },
+          { id: 'm1_t3', label: '1.3 Vision: Dichromatic Colour, Motion Detection & Tapetum Lucidum', type: 'lesson' },
+          { id: 'm1_t4', label: '1.4 Hearing & Vibration (67 Hz–45 kHz & hidden household noise)', type: 'lesson' },
+          { id: 'm1_t5', label: '1.5 Touch & Taste (Vibrissae, air currents & water receptors)', type: 'lesson' },
+          { id: 'm1_t6', label: '1.6 How Domestication & Breed Shape Perception', type: 'lesson' },
+          { id: 'm1_t7', label: 'Key Terms Review (Umwelt, Olfaction, Vomeronasal Organ, Dichromatic Vision, Sensory Overload)', type: 'lesson' },
+          { id: 'm1_p1', label: 'Practical Worksheet 1A: Complete the 10-Minute "Sniffari" Log', type: 'practical' },
+          { id: 'm1_p2', label: 'Practical Worksheet 1B: Complete the Sensory Environment Audit', type: 'practical' },
+          { id: 'm1_p3', label: 'Practical Worksheet 1C: Answer the 3 Quick Self-Check Reflection Questions', type: 'practical' }
+        ],
+        hasModule1Worksheets: true
+      },
+      {
+        id: 'm2',
+        week: 'Week 2',
+        title: 'Canine Body Language & Micro-Signals',
+        subtitle: 'Reading the whole dog—ear carriage, pupil dilation, lip commissures, weight distribution, and calming signals.',
+        tasks: [
+          { id: 'm2_t1', label: '2.1 Reading the Entire Dog (posture, weight shift & baseline vs. stress)', type: 'lesson' },
+          { id: 'm2_t2', label: '2.2 Face & Tail Micro-Signals (ears, pupils, whale eye, lip tension)', type: 'lesson' },
+          { id: 'm2_t3', label: '2.3 Calming Signals (yawning, lip-licking, head-turning, ground sniffing)', type: 'lesson' },
+          { id: 'm2_p1', label: 'Practical Exercise: Record a 2-minute video, watch muted, and count lip-licks, blinks & head turns', type: 'practical' }
+        ],
+        notesLabel: 'Module 2 Notes & Video Observation Log (Muted Playback)'
+      },
+      {
+        id: 'm3',
+        week: 'Week 3',
+        title: 'Learning Theory in Practice',
+        subtitle: 'Classical vs. operant conditioning, counter-conditioning emotions, and crisp marker timing.',
+        tasks: [
+          { id: 'm3_t1', label: '3.1 Classical Conditioning (associating triggers with emotional states)', type: 'lesson' },
+          { id: 'm3_t2', label: '3.2 Operant Conditioning & Positive Reinforcement', type: 'lesson' },
+          { id: 'm3_t3', label: '3.3 Why You Cannot Reinforce Fear (Counter-conditioning)', type: 'lesson' },
+          { id: 'm3_p1', label: 'Practical Exercise: Practice marker timing (clicker or "Yes!") → treat for 15 clean reps', type: 'practical' }
+        ],
+        notesLabel: 'Module 3 Notes & Marker Timing Reflections'
+      },
+      {
+        id: 'm4',
+        week: 'Week 4',
+        title: 'Stress, Triggers & Thresholds',
+        subtitle: 'Trigger stacking over 24–48 hours, staying under threshold, and the cortisol recovery curve.',
+        tasks: [
+          { id: 'm4_t1', label: '4.1 Understanding Trigger Stacking (accumulated stressors)', type: 'lesson' },
+          { id: 'm4_t2', label: '4.2 Working Under Threshold (distance & predictability)', type: 'lesson' },
+          { id: 'm4_t3', label: '4.3 The Cortisol Recovery Curve & Decompression Time', type: 'lesson' },
+          { id: 'm4_p1', label: 'Practical Exercise: Map a dog’s Green / Amber / Red distance zones around a distraction', type: 'practical' }
+        ],
+        hasZoneMapper: true,
+        notesLabel: 'Module 4 Notes & Decompression Plan'
+      },
+      {
+        id: 'm5',
+        week: 'Week 5',
+        title: 'Social Dynamics & Safe Handling',
+        subtitle: 'Consent-based interactions, recognizing genuine play vs. polite avoidance, and resource management.',
+        tasks: [
+          { id: 'm5_t1', label: '5.1 Consent-Based Handling (the "pet-pause-check" rule)', type: 'lesson' },
+          { id: 'm5_t2', label: '5.2 Genuine Play vs. Polite Avoidance / Fawning', type: 'lesson' },
+          { id: 'm5_t3', label: '5.3 Managing Resources (space, toys, food) Without Confrontation', type: 'lesson' },
+          { id: 'm5_p1', label: 'Practical Exercise: Run the 3-second consent test and observe the dog’s response', type: 'practical' }
+        ],
+        notesLabel: 'Module 5 Notes & Consent Test Observations'
+      },
+      {
+        id: 'm6',
+        week: 'Week 6',
+        title: 'Observation & Case Study',
+        subtitle: 'Separating observation from interpretation and building a Manage → Support → Train plan.',
+        tasks: [
+          { id: 'm6_t1', label: '6.1 Objective Observation vs. Human Interpretation (avoiding "guilty" / "jealous" labels)', type: 'lesson' },
+          { id: 'm6_t2', label: '6.2 The 3-Step Framework: Manage → Support → Train', type: 'lesson' },
+          { id: 'm6_p1', label: 'Capstone Exercise: Complete the 1-page Behavioural Profile Builder below', type: 'practical' }
+        ],
+        hasCapstone: true,
+        notesLabel: 'Module 6 Final Reflections'
+      }
+    ];
+
+    // Default Empty State
+    function getDefaultState() {
+      return {
+        checked: {},
+        fields: {},
+        lastUpdated: null,
+        openModules: { m1: true }
+      };
+    }
+
+    let state = loadState();
+    let currentFilter = 'all';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          checked: parsed.checked || {},
+          fields: parsed.fields || {},
+          lastUpdated: parsed.lastUpdated || null,
+          openModules: parsed.openModules || { m1: true }
+        };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      state.lastUpdated = new Date().toISOString();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore quota errors gracefully
+      }
+      updateDashboardStats();
+      flashSaveIndicator();
+    }
+
+    function flashSaveIndicator() {
+      const status = document.getElementById('save-status');
+      if (!status) return;
+      status.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Saved just now`;
+      clearTimeout(window._saveTimer);
+      window._saveTimer = setTimeout(() => {
+        status.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 save-dot"></span> Saved locally`;
+      }, 1800);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function escapeAttr(val) {
+      return (val || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // Build HTML for Module 1 Interactive Worksheets
+    function renderModule1Worksheets() {
+      const f = state.fields;
+      return `
+        <div class="mt-6 space-y-6 border-t border-slateSea-200 pt-6">
+          <h4 class="font-serif text-lg font-semibold text-slateSea-900 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-terracotta-500"></span>
+            Interactive Field Worksheets — Module 1
+          </h4>
+
+          <!-- Worksheet 1A -->
+          <div class="bg-parchment rounded-xl border border-slateSea-200/90 p-4 sm:p-5 space-y-4">
+            <div>
+              <h5 class="font-semibold text-slateSea-900 text-sm">Worksheet 1A: The 10-Minute "Sniffari" Log</h5>
+              <p class="text-xs text-slateSea-600 mt-0.5">Use a loose lead and let the dog lead purely by nose for 10 minutes. Note what stops them and how their posture shifts.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slateSea-700 mb-1">Date / Weather</label>
+                <input type="text" data-field="ws1a_date" value="${escapeAttr(f.ws1a_date)}" placeholder="e.g., Tue 29 Dec — damp &amp; calm" class="w-full rounded-lg border border-slateSea-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slateSea-700 mb-1">Dog's Name &amp; Breed Type</label>
+                <input type="text" data-field="ws1a_dog" value="${escapeAttr(f.ws1a_dog)}" placeholder="e.g., Hamish — Collie cross" class="w-full rounded-lg border border-slateSea-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slateSea-700 mb-1">Location</label>
+                <input type="text" data-field="ws1a_location" value="${escapeAttr(f.ws1a_location)}" placeholder="e.g., Coastal path / local park" class="w-full rounded-lg border border-slateSea-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-400" />
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs border-collapse bg-white rounded-lg overflow-hidden border border-slateSea-200">
+                <thead class="bg-slateSea-100 text-slateSea-700 text-left">
+                  <tr>
+                    <th class="p-2.5 font-semibold border-b border-slateSea-200 w-20">Window</th>
+                    <th class="p-2.5 font-semibold border-b border-slateSea-200">What Stopped the Dog?</th>
+                    <th class="p-2.5 font-semibold border-b border-slateSea-200">Physical Clues (mouth, ears, tail)</th>
+                    <th class="p-2.5 font-semibold border-b border-slateSea-200 w-24">Duration</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slateSea-200">
+                  <tr>
+                    <td class="p-2.5 font-semibold text-slateSea-800 bg-slateSea-50/50">0–3 min</td>
+                    <td class="p-1.5"><input type="text" data-field="ws1a_r1_what" value="${escapeAttr(f.ws1a_r1_what)}" class="w-full px-2 py-1.5 rounded border border-slateSea-200 focus:outline-none focus:border-terracotta-400" placeholder="Grass verge, post..." /></td>
+                    <td class="p-1.5"><input type="text" data-field="ws1a_r1_clues" value="${escapeAttr(f.ws1a_r1_clues)}" class="w-full px-2 py-1.5 rounded border border-slateSea-200 focus:outline-none focus:border-terracotta-400" placeholder="Soft mouth, tail level..." /></td>
+                    <td class="p-1.5"><input type="text" data-field="ws1a_r1_dur" value="${escapeAttr(f.ws1a_r1_dur)}" class="w-full px-2 py-1.5 rounded border border-slateSea-200 focus:outline-none focus:border-terracotta-400" placeholder="e.g., 45s" /></td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5 font-semibold text-slateSea-800 bg-slateSea-50/50">3–6 min</td>
+                    <td class="p-1.5"><input type="text" data-field="ws1a_r2_what" value="${escapeAttr(f.ws1a_r2_what)}" class="w-full px-2 py-1.5 rounded border border-slateSea-200 focus:outline-none focus:border-terracotta-400" /></td>
+                    <td class="p-1.5"><input type="text" data-field="ws1a_r2_clues" value="${escapeAttr(f.ws1a_r2_clues)}" class="w-full px-2 py-1.5 rounded border border-slateSea-200 focus:outline-none focus:border-terracotta-400" /></td>
+                    <td class="p-1.5"><input type="text" data-field="ws1a_r2_dur" value="${escapeAttr(f.ws1a_r2_dur)}" class="w-full px-2 py-1.5 rounded border border-slateSea-200 focus:outline-none focus:border-terracotta-400" /></td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5 font-semibold text-slateSea-800 bg-slateSea-50/50">6–10 min</td>
+                    <td class="p-1.5"><input type="text" data-field="ws1a_r3_what" value="${escapeAttr(f.ws1a_r3_what)}" class="w-full px-2 py-1.5 rounded border border-slateSea-200 focus:outline-none focus:border-terracotta-400" /></td>
+                    <td class="p-1.5"><input type="text" data-field="ws1a_r3_clues" value="${escapeAttr(f.ws1a_r3_clues)}" class="w-full px-2 py-1.5 rounded border border-slateSea-200 focus:outline-none focus:border-terracotta-400" /></td>
+                    <td class="p-1.5"><input type="text" data-field="ws1a_r3_dur" value="${escapeAttr(f.ws1a_r3_dur)}" class="w-full px-2 py-1.5 rounded border border-slateSea-200 focus:outline-none focus:border-terracotta-400" /></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slateSea-700 mb-1">Post-Walk Check (pace change &amp; how quickly they settled at home)</label>
+              <textarea rows="2" data-field="ws1a_post" placeholder="Did their pace slow down? Did they settle more easily afterward?" class="w-full rounded-lg border border-slateSea-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-400">${escapeAttr(f.ws1a_post)}</textarea>
+            </div>
+          </div>
+
+          <!-- Worksheet 1B -->
+          <div class="bg-parchment rounded-xl border border-slateSea-200/90 p-4 sm:p-5 space-y-3">
+            <div>
+              <h5 class="font-semibold text-slateSea-900 text-sm">Worksheet 1B: Sensory Environment Audit</h5>
+              <p class="text-xs text-slateSea-600 mt-0.5">Crouch down to dog eye level in a familiar room or garden for 2 minutes and log what you notice.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slateSea-700 mb-1">Visual Check (moving shadows, reflections, floor contrast)</label>
+                <textarea rows="2" data-field="ws1b_visual" class="w-full rounded-lg border border-slateSea-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-400">${escapeAttr(f.ws1b_visual)}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slateSea-700 mb-1">Auditory Check (hums, clicks, chargers, vents)</label>
+                <textarea rows="2" data-field="ws1b_audio" class="w-full rounded-lg border border-slateSea-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-400">${escapeAttr(f.ws1b_audio)}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slateSea-700 mb-1">Olfactory Check (plug-ins, cleaners, detergent)</label>
+                <textarea rows="2" data-field="ws1b_smell" class="w-full rounded-lg border border-slateSea-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-400">${escapeAttr(f.ws1b_smell)}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-terracotta-700 mb-1">One Adjustment to Try</label>
+                <textarea rows="2" data-field="ws1b_adjust" placeholder="e.g., Remove plug-in diffuser or add a non-slip rug" class="w-full rounded-lg border border-terracotta-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-400">${escapeAttr(f.ws1b_adjust)}</textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Worksheet 1C -->
+          <div class="bg-parchment rounded-xl border border-slateSea-200/90 p-4 sm:p-5 space-y-3">
+            <div>
+              <h5 class="font-semibold text-slateSea-900 text-sm">Worksheet 1C: Quick Self-Check Reflection</h5>
+              <p class="text-xs text-slateSea-600 mt-0.5">Jot down brief answers in your own words before moving to Module 2.</p>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slateSea-700 mb-1">1. A dog pauses at a lamppost for 45 seconds and ignores their name. Give two Umwelt-based reasons.</label>
+              <textarea rows="2" data-field="ws1c_q1" class="w-full rounded-lg border border-slateSea-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-400">${escapeAttr(f.ws1c_q1)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slateSea-700 mb-1">2. You throw a red ball onto green grass at dusk and the dog runs right past it. Which two aspects of canine vision explain why?</label>
+              <textarea rows="2" data-field="ws1c_q2" class="w-full rounded-lg border border-slateSea-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-400">${escapeAttr(f.ws1c_q2)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slateSea-700 mb-1">3. Why might a dog suddenly bark or hesitate when passing a garden with an electronic cat deterrent?</label>
+              <textarea rows="2" data-field="ws1c_q3" class="w-full rounded-lg border border-slateSea-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-400">${escapeAttr(f.ws1c_q3)}</textarea>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Build HTML for Module 4 Zone Mapper
+    function renderModule4ZoneMapper() {
+      const f = state.fields;
+      return `
+        <div class="mt-5 bg-parchment rounded-xl border border-slateSea-200 p-4 sm:p-5 space-y-3">
+          <h5 class="font-semibold text-slateSea-900 text-sm">Distance Zone Mapper (Green / Amber / Red)</h5>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg p-3">
+              <label class="block text-xs font-semibold text-emerald-800 mb-1">Green Zone (Relaxed / takes treats)</label>
+              <input type="text" data-field="m4_green" value="${escapeAttr(f.m4_green)}" placeholder="e.g., 20m+ from trigger" class="w-full rounded border border-emerald-300 bg-white px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+            </div>
+            <div class="bg-amberGlow-50 border border-amberGlow-200 rounded-lg p-3">
+              <label class="block text-xs font-semibold text-amberGlow-700 mb-1">Amber Zone (Notices / mild tension)</label>
+              <input type="text" data-field="m4_amber" value="${escapeAttr(f.m4_amber)}" placeholder="e.g., 10–20m from trigger" class="w-full rounded border border-amberGlow-300 bg-white px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-amberGlow-400" />
+            </div>
+            <div class="bg-red-50/80 border border-red-200 rounded-lg p-3">
+              <label class="block text-xs font-semibold text-red-800 mb-1">Red Zone (Over threshold / reacts)</label>
+              <input type="text" data-field="m4_red" value="${escapeAttr(f.m4_red)}" placeholder="e.g., Under 10m" class="w-full rounded border border-red-300 bg-white px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-red-400" />
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Build HTML for Module 6 Capstone Behavioural Profile
+    function renderModule6Capstone() {
+      const f = state.fields;
+      return `
+        <div class="mt-5 bg-parchment rounded-xl border border-terracotta-200 p-4 sm:p-5 space-y-3">
+          <div>
+            <h5 class="font-semibold text-slateSea-900 text-sm">Capstone 1-Page Behavioural Profile Builder</h5>
+            <p class="text-xs text-slateSea-600 mt-0.5">Document a dog you know well using objective observations.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slateSea-700 mb-1">Dog's Name &amp; Context</label>
+              <input type="text" data-field="m6_dog" value="${escapeAttr(f.m6_dog)}" placeholder="Name, age, typical daily routine" class="w-full rounded-lg border border-slateSea-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slateSea-700 mb-1">Top 3 Reinforcers (food, sniffing, play, space)</label>
+              <input type="text" data-field="m6_reinforcers" value="${escapeAttr(f.m6_reinforcers)}" placeholder="1. ...  2. ...  3. ..." class="w-full rounded-lg border border-slateSea-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slateSea-700 mb-1">Early Stress Signals Observed</label>
+              <textarea rows="2" data-field="m6_stress" placeholder="e.g., lip-licking, looking away, stiff tail carriage..." class="w-full rounded-lg border border-slateSea-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-400">${escapeAttr(f.m6_stress)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-terracotta-700 mb-1">One Environmental Tweak (Manage / Support / Train)</label>
+              <textarea rows="2" data-field="m6_tweak" placeholder="e.g., Window film on front glass to reduce visual trigger stacking" class="w-full rounded-lg border border-terracotta-300 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-400">${escapeAttr(f.m6_tweak)}</textarea>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Calculate module completion stats
+    function getModuleStats(mod) {
+      const total = mod.tasks.length;
+      const done = mod.tasks.filter(t => !!state.checked[t.id]).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      let status = 'Not Started';
+      let statusKey = 'not-started';
+      let badgeClass = 'bg-slateSea-100 text-slateSea-600 border-slateSea-200';
+      if (done === total && total > 0) {
+        status = 'Completed';
+        statusKey = 'completed';
+        badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      } else if (done > 0) {
+        status = 'In Progress';
+        statusKey = 'in-progress';
+        badgeClass = 'bg-amberGlow-50 text-amberGlow-700 border-amberGlow-200';
+      }
+      return { total, done, pct, status, statusKey, badgeClass };
+    }
+
+    // Render all module accordions
+    function renderModules() {
+      const container = document.getElementById('modules-container');
+      const emptyMsg = document.getElementById('empty-filter-msg');
+      let visibleCount = 0;
+
+      container.innerHTML = COURSE_MODULES.map(mod => {
+        const stats = getModuleStats(mod);
+        const matchesFilter =
+          currentFilter === 'all' ||
+          (currentFilter === 'in-progress' && stats.statusKey === 'in-progress') ||
+          (currentFilter === 'completed' && stats.statusKey === 'completed');
+
+        if (!matchesFilter) return '';
+        visibleCount++;
+
+        const isOpen = !!state.openModules[mod.id];
+
+        const tasksHtml = mod.tasks.map(task => {
+          const isChecked = !!state.checked[task.id];
+          const isPractical = task.type === 'practical';
+          return `
+            <label class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-slateSea-50 transition cursor-pointer ${isPractical ? 'bg-terracotta-50/40 border border-terracotta-100' : ''}">
+              <input type="checkbox" class="custom-check mt-0.5" data-task-id="${task.id}" ${isChecked ? 'checked' : ''} />
+              <span class="text-sm leading-snug ${isChecked ? 'line-through text-slateSea-400' : 'text-slateSea-800'}">
+                ${isPractical ? '<span class="inline-block text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-terracotta-100 text-terracotta-700 mr-1.5">Practical</span>' : ''}
+                ${task.label}
+              </span>
+            </label>
+          `;
+        }).join('');
+
+        const notesHtml = mod.notesLabel ? `
+          <div class="mt-5 pt-4 border-t border-slateSea-200/80">
+            <label class="block text-xs font-semibold uppercase tracking-wide text-slateSea-600 mb-1.5">${mod.notesLabel}</label>
+            <textarea rows="3" data-field="${mod.id}_notes" placeholder="Write your observations, takeaways, or questions here..." class="w-full rounded-xl border border-slateSea-300 bg-slateSea-50/40 px-3.5 py-2.5 text-sm text-slateSea-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-terracotta-400 transition">${escapeAttr(state.fields[mod.id + '_notes'])}</textarea>
+          </div>
+        ` : '';
+
+        return `
+          <article class="accordion-item bg-white rounded-2xl border border-slateSea-200 shadow-sm overflow-hidden transition print-shadow-none ${isOpen ? 'open' : ''}" data-module-id="${mod.id}">
+            <button type="button" class="accordion-toggle w-full text-left px-5 sm:px-6 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slateSea-50/60 transition cursor-pointer">
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta-600">${mod.week}</span>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${stats.badgeClass}" data-badge-for="${mod.id}">${stats.status}</span>
+                </div>
+                <h3 class="font-serif text-lg sm:text-xl font-semibold text-slateSea-900 truncate">${mod.title}</h3>
+                <p class="text-xs sm:text-sm text-slateSea-500 mt-0.5">${mod.subtitle}</p>
+              </div>
+              <div class="flex items-center gap-4 shrink-0">
+                <div class="w-28 sm:w-32">
+                  <div class="flex justify-between text-[11px] font-medium text-slateSea-500 mb-1">
+                    <span data-frac-for="${mod.id}">${stats.done}/${stats.total}</span>
+                    <span data-pct-for="${mod.id}">${stats.pct}%</span>
+                  </div>
+                  <div class="w-full h-2 bg-slateSea-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-terracotta-600 rounded-full transition-all duration-300" data-bar-for="${mod.id}" style="width: ${stats.pct}%"></div>
+                  </div>
+                </div>
+                <svg class="accordion-chevron w-5 h-5 text-slateSea-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </div>
+            </button>
+
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-slateSea-100">
+                  <div class="space-y-1.5">
+                    ${tasksHtml}
+                  </div>
+                  ${mod.hasModule1Worksheets ? renderModule1Worksheets() : ''}
+                  ${mod.hasZoneMapper ? renderModule4ZoneMapper() : ''}
+                  ${mod.hasCapstone ? renderModule6Capstone() : ''}
+                  ${notesHtml}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      emptyMsg.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    // Update top dashboard and per-module live counters without full re-render
+    function updateDashboardStats() {
+      let totalTasks = 0;
+      let doneTasks = 0;
+      let totalPracticals = 0;
+      let donePracticals = 0;
+      let completedModules = 0;
+
+      COURSE_MODULES.forEach(mod => {
+        const stats = getModuleStats(mod);
+        totalTasks += stats.total;
+        doneTasks += stats.done;
+        if (stats.statusKey === 'completed') completedModules++;
+
+        mod.tasks.forEach(t => {
+          if (t.type === 'practical') {
+            totalPracticals++;
+            if (state.checked[t.id]) donePracticals++;
+          }
+        });
+
+        // Update inline module header if currently visible
+        const badge = document.querySelector(`[data-badge-for="${mod.id}"]`);
+        const frac = document.querySelector(`[data-frac-for="${mod.id}"]`);
+        const pct = document.querySelector(`[data-pct-for="${mod.id}"]`);
+        const bar = document.querySelector(`[data-bar-for="${mod.id}"]`);
+        if (badge) {
+          badge.textContent = stats.status;
+          badge.className = `text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${stats.badgeClass}`;
+        }
+        if (frac) frac.textContent = `${stats.done}/${stats.total}`;
+        if (pct) pct.textContent = `${stats.pct}%`;
+        if (bar) bar.style.width = `${stats.pct}%`;
+      });
+
+      const overallPct = totalTasks === 0 ? 0 : Math.round((doneTasks / totalTasks) * 100);
+      document.getElementById('overall-percent').textContent = overallPct;
+      document.getElementById('overall-progress-bar').style.width = `${overallPct}%`;
+      document.getElementById('overall-fraction').textContent = `${doneTasks} of ${totalTasks} items completed`;
+
+      document.getElementById('stat-modules').textContent = completedModules;
+      document.getElementById('stat-tasks').textContent = doneTasks;
+      document.getElementById('stat-tasks-total').textContent = totalTasks;
+      document.getElementById('stat-practicals').textContent = donePracticals;
+      document.getElementById('stat-practicals-total').textContent = totalPracticals;
+
+      const lastEl = document.getElementById('stat-last-updated');
+      if (state.lastUpdated) {
+        const d = new Date(state.lastUpdated);
+        lastEl.textContent = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      } else {
+        lastEl.textContent = 'Not started yet';
+      }
+    }
+
+    // Event Delegation for Modules Container
+    document.getElementById('modules-container').addEventListener('click', e => {
+      const toggle = e.target.closest('.accordion-toggle');
+      if (toggle) {
+        const item = toggle.closest('.accordion-item');
+        const modId = item.dataset.moduleId;
+        const willOpen = !item.classList.contains('open');
+        item.classList.toggle('open', willOpen);
+        state.openModules[modId] = willOpen;
+        saveState();
+      }
+    });
+
+    document.getElementById('modules-container').addEventListener('change', e => {
+      const taskId = e.target.dataset.taskId;
+      if (taskId) {
+        state.checked[taskId] = e.target.checked;
+        const labelSpan = e.target.nextElementSibling;
+        if (labelSpan) {
+          labelSpan.classList.toggle('line-through', e.target.checked);
+          labelSpan.classList.toggle('text-slateSea-400', e.target.checked);
+          labelSpan.classList.toggle('text-slateSea-800', !e.target.checked);
+        }
+        saveState();
+      }
+    });
+
+    document.getElementById('modules-container').addEventListener('input', e => {
+      const fieldKey = e.target.dataset.field;
+      if (fieldKey) {
+        state.fields[fieldKey] = e.target.value;
+        saveState();
+      }
+    });
+
+    // Filter Buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? 'filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-slateSea-900 text-white cursor-pointer'
+            : 'filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slateSea-600 hover:text-slateSea-900 cursor-pointer';
+        });
+        renderModules();
+      });
+    });
+
+    // Expand / Collapse All
+    document.getElementById('btn-expand-all').addEventListener('click', () => {
+      COURSE_MODULES.forEach(m => state.openModules[m.id] = true);
+      document.querySelectorAll('.accordion-item').forEach(el => el.classList.add('open'));
+      saveState();
+    });
+    document.getElementById('btn-collapse-all').addEventListener('click', () => {
+      COURSE_MODULES.forEach(m => state.openModules[m.id] = false);
+      document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('open'));
+      saveState();
+    });
+
+    // Export JSON
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const exportPayload = {
+        course: '6-Week Applied Canine Behaviour & Psychology',
+        exportedAt: new Date().toISOString(),
+        data: state
+      };
+      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `canine-behaviour-progress-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Progress exported as JSON.');
+    });
+
+    // Reset Modal
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+    document.getElementById('modal-cancel').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+    document.getElementById('modal-confirm').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = getDefaultState();
+      renderModules();
+      updateDashboardStats();
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+      showToast('All course progress has been reset.');
+    });
+
+    // Initial Render
+    renderModules();
+    updateDashboardStats();
+  </script>
+</body>
+</html>
