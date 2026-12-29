@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Applied Canine Behaviour &amp; Psychology — Complete 6-Module Course Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#1B2E3C',
+            navyLight: '#284256',
+            terracotta: '#9D2D2C',
+            terracottaLight: '#b93b39',
+            sage: '#4A6B5D',
+            sageLight: '#618978',
+            amber: '#C88A3B',
+            parchment: '#FAF8F5',
+            ink: '#1E293B',
+            muted: '#475569'
+          },
+          fontFamily: {
+            serif: ['Georgia', 'Cambria', '"Times New Roman"', 'serif'],
+            sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --navy: #1B2E3C;
+      --terracotta: #9D2D2C;
+      --sage: #4A6B5D;
+      --amber: #C88A3B;
+      --parchment: #FAF8F5;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--parchment);
+      color: #1E293B;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--parchment);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+    }
+
+    /* Smooth accordion body for screen reading */
+    .module-body {
+      transition: all 0.25s ease;
+    }
+    .module-collapsed .module-body {
+      display: none;
+    }
+    .module-collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+    .chevron {
+      transition: transform 0.25s ease;
+    }
+
+    /* Styled form inputs for screen & print */
+    .field-input {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      background-color: #ffffff;
+      color: #1E293B;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field-input:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(27, 46, 60, 0.15);
+    }
+
+    /* Dedicated A4 Magazine-Quality Print Stylesheet */
+    @page {
+      size: A4 portrait;
+      margin: 14mm 14mm 16mm 14mm;
+    }
+
+    @media print {
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-shadow: none !important;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 10pt !important;
+        line-height: 1.48 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .module-section {
+        page-break-before: always;
+        break-before: page;
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+
+      /* Always force collapsed modules open in PDF */
+      .module-collapsed .module-body {
+        display: block !important;
+      }
+
+      .cover-page {
+        min-height: 255mm;
+        display: flex !important;
+        flex-direction: column;
+        justify-content: space-between;
+        border: 2px solid #1B2E3C !important;
+        padding: 12mm !important;
+        background: #FAF8F5 !important;
+      }
+
+      .card, .callout, .worksheet-box, .diagram-box, table, tr, figure {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .field-input, textarea {
+        border: 1px solid #64748b !important;
+        background: #ffffff !important;
+        border-radius: 3px !important;
+        padding: 4px 6px !important;
+        font-size: 9pt !important;
+      }
+
+      h2, h3, h4 {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-parchment text-ink">
+
+  <!-- Sticky Top Navigation Bar (Hidden in Print) -->
+  <header class="sticky top-0 z-40 bg-navy text-white shadow-md border-b border-navyLight no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-terracotta text-white font-serif font-bold text-sm shrink-0">CB</span>
+        <div class="min-w-0">
+          <p class="font-serif font-bold text-sm sm:text-base leading-tight truncate">Applied Canine Behaviour &amp; Psychology</p>
+          <p class="text-[11px] text-slate-300 hidden sm:block">Complete 6-Module Course Guide &amp; Field Workbook</p>
+        </div>
+      </div>
+
+      <!-- Quick Jump Links -->
+      <nav class="hidden lg:flex items-center gap-1 text-xs font-medium">
+        <a href="#overview" class="px-2.5 py-1.5 rounded-md hover:bg-white/10 transition">Overview</a>
+        <a href="#module-1" class="px-2.5 py-1.5 rounded-md hover:bg-white/10 transition">M1</a>
+        <a href="#module-2" class="px-2.5 py-1.5 rounded-md hover:bg-white/10 transition">M2</a>
+        <a href="#module-3" class="px-2.5 py-1.5 rounded-md hover:bg-white/10 transition">M3</a>
+        <a href="#module-4" class="px-2.5 py-1.5 rounded-md hover:bg-white/10 transition">M4</a>
+        <a href="#module-5" class="px-2.5 py-1.5 rounded-md hover:bg-white/10 transition">M5</a>
+        <a href="#module-6" class="px-2.5 py-1.5 rounded-md hover:bg-white/10 transition">M6</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="btn-expand-all" class="px-2.5 py-1.5 text-xs font-medium rounded-md bg-white/10 hover:bg-white/20 border border-white/15 transition cursor-pointer">
+          Expand All
+        </button>
+        <button type="button" id="btn-collapse-all" class="px-2.5 py-1.5 text-xs font-medium rounded-md bg-white/10 hover:bg-white/20 border border-white/15 transition cursor-pointer">
+          Collapse All
+        </button>
+        <button type="button" id="btn-print" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-md bg-terracotta hover:bg-terracottaLight text-white shadow-sm flex items-center gap-1.5 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659" />
+          </svg>
+          Export / Print to PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+    <!-- COVER / COURSE OVERVIEW PAGE (Prints as Page 1) -->
+    <section id="overview" class="cover-page bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-10 space-y-8">
+      <div class="border-b-4 border-navy pb-6">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta mb-2">Editorial Field Guide &amp; Self-Study Workbook</p>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-navy leading-tight">
+          Applied Canine Behaviour &amp; Psychology
+        </h1>
+        <p class="text-base sm:text-lg text-muted mt-3 max-w-3xl">
+          A complete 6-module curriculum bridging canine ethology, sensory perception, learning theory, stress physiology, consent-based handling, and objective observation.
+        </p>
+      </div>
+
+      <!-- Course Progress Summary Bar -->
+      <div class="bg-parchment border border-slate-200 rounded-xl p-5 card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-navy">Your Study Progress</span>
+            <p class="text-xs text-muted">Check off each module as you complete the lessons and field worksheets. Saved automatically.</p>
+          </div>
+          <span id="progress-label" class="text-lg font-bold text-terracotta font-serif">0 / 6 Modules (0%)</span>
+        </div>
+        <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-sage rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Learning Objectives -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-parchment border-l-4 border-sage rounded-r-xl p-5 card">
+          <h2 class="font-serif text-lg font-bold text-navy mb-2">Learning Objectives</h2>
+          <ul class="space-y-1.5 text-sm text-ink list-disc list-inside">
+            <li>Understand how dogs experience scent, light, motion, and sound (<em>Umwelt</em>).</li>
+            <li>Read subtle calming signals and micro-expressions before stress escalates.</li>
+            <li>Apply humane, evidence-based classical and operant conditioning (LIMA).</li>
+            <li>Recognise trigger stacking, cortisol recovery, and distance zones.</li>
+            <li>Practise consent-based handling during walks, visits, grooming, and photos.</li>
+            <li>Separate camera-objective observations from anthropomorphic myths.</li>
+          </ul>
+        </div>
+        <div class="bg-parchment border-l-4 border-amber rounded-r-xl p-5 card">
+          <h2 class="font-serif text-lg font-bold text-navy mb-2">How to Use This Guide</h2>
+          <p class="text-sm text-ink mb-2">
+            Work through one module per week, pairing the reading notes with the real-world observation worksheets. All text fields and checkboxes save directly in your browser's <code class="bg-white px-1 rounded border border-slate-200 text-xs">localStorage</code>.
+          </p>
+          <p class="text-sm text-ink">
+            When you are ready for an offline or printed workbook, click <strong>Export / Print to PDF</strong> at the top of the page. Your filled worksheets will print cleanly inside bordered boxes across A4 pages.
+          </p>
+        </div>
+      </div>
+
+      <!-- 6-Week Study Roadmap Table -->
+      <div>
+        <h2 class="font-serif text-xl font-bold text-navy mb-3">6-Week Study Roadmap</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse border border-slate-300">
+            <thead>
+              <tr class="bg-navy text-white text-left">
+                <th class="p-2.5 border border-navy font-semibold w-20">Week</th>
+                <th class="p-2.5 border border-navy font-semibold">Module Title</th>
+                <th class="p-2.5 border border-navy font-semibold">Core Focus</th>
+                <th class="p-2.5 border border-navy font-semibold">Field Worksheet</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="bg-white">
+                <td class="p-2.5 font-bold text-terracotta">Week 1</td>
+                <td class="p-2.5 font-semibold">How Dogs Perceive the World (<em>Umwelt</em>)</td>
+                <td class="p-2.5">Olfaction, dichromatic vision, hearing, touch</td>
+                <td class="p-2.5">1A Sniffari, 1B Audit, 1C Reflection</td>
+              </tr>
+              <tr class="bg-parchment">
+                <td class="p-2.5 font-bold text-terracotta">Week 2</td>
+                <td class="p-2.5 font-semibold">Canine Body Language &amp; Micro-Signals</td>
+                <td class="p-2.5">Whole-dog reading, calming signals, ladder</td>
+                <td class="p-2.5">2-Min Silent Video Audit (Tallies)</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-2.5 font-bold text-terracotta">Week 3</td>
+                <td class="p-2.5 font-semibold">Learning Theory in Practice</td>
+                <td class="p-2.5">Classical/operant, LIMA, marker timing</td>
+                <td class="p-2.5">Loading the Marker (15-Trial Log)</td>
+              </tr>
+              <tr class="bg-parchment">
+                <td class="p-2.5 font-bold text-terracotta">Week 4</td>
+                <td class="p-2.5 font-semibold">Stress, Triggers &amp; Thresholds</td>
+                <td class="p-2.5">Trigger stacking, cortisol, distance zones</td>
+                <td class="p-2.5">Green / Amber / Red Zone Mapper</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-2.5 font-bold text-terracotta">Week 5</td>
+                <td class="p-2.5 font-semibold">Social Dynamics &amp; Safe Handling</td>
+                <td class="p-2.5">Consent rule, play vs avoidance, guarding</td>
+                <td class="p-2.5">3-Second Consent Log</td>
+              </tr>
+              <tr class="bg-parchment">
+                <td class="p-2.5 font-bold text-terracotta">Week 6</td>
+                <td class="p-2.5 font-semibold">Observation &amp; Case Study</td>
+                <td class="p-2.5">Observation vs myths, Manage→Support→Train</td>
+                <td class="p-2.5">Capstone Behavioural Profile</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-muted">
+        <span>Applied Canine Behaviour &amp; Psychology</span>
+        <span>Cover &amp; Course Overview</span>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- MODULE 1 -->
+    <!-- ================================================================== -->
+    <section id="module-1" class="module-section bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+      <div class="bg-navy text-white px-6 py-4 flex items-center justify-between gap-4 cursor-pointer" onclick="toggleModule('module-1')">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-amber">Week 1 • Module 1</p>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold">How Dogs Perceive the World (<em>Umwelt</em>)</h2>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <label class="no-print inline-flex items-center gap-1.5 text-xs bg-white/10 px-2.5 py-1 rounded-md cursor-pointer" onclick="event.stopPropagation()">
+            <input type="checkbox" data-progress="m1" class="accent-amber w-4 h-4 rounded" />
+            <span>Complete</span>
+          </label>
+          <svg class="chevron w-5 h-5 no-print" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="module-body p-6 sm:p-8 space-y-6">
+        <p class="text-sm sm:text-base">
+          In ethology, an organism’s unique sensory reality is called its <strong><em>Umwelt</em></strong>. Because humans are overwhelmingly visual, we often misinterpret a dog’s behaviour as “stubbornness” when the dog is actually responding to scent, ultrasonic noise, or motion we cannot perceive.
+        </p>
+
+        <!-- MODULE 1 INLINE SVG: Sensory Hierarchy + Colour Vision Comparison -->
+        <figure class="diagram-box bg-parchment border border-slate-200 rounded-xl p-4 sm:p-5">
+          <svg viewBox="0 0 760 230" class="w-full h-auto" role="img" aria-label="Canine sensory hierarchy bars and human vs dog colour spectrum comparison">
+            <!-- Left: Sensory Hierarchy -->
+            <text x="16" y="24" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#1B2E3C">Canine Sensory Hierarchy</text>
+            <g font-family="system-ui, sans-serif" font-size="11.5" fill="#1E293B">
+              <text x="16" y="58" font-weight="600">1. Olfaction (Smell)</text>
+              <rect x="16" y="66" width="320" height="16" rx="4" fill="#9D2D2C" />
+              <text x="342" y="78" font-size="10.5" fill="#475569">Dominant</text>
+
+              <text x="16" y="102" font-weight="600">2. Audition (Hearing)</text>
+              <rect x="16" y="110" width="245" height="16" rx="4" fill="#1B2E3C" />
+
+              <text x="16" y="146" font-weight="600">3. Vision (Motion/Light)</text>
+              <rect x="16" y="154" width="185" height="16" rx="4" fill="#4A6B5D" />
+
+              <text x="16" y="190" font-weight="600">4. Touch &amp; 5. Taste</text>
+              <rect x="16" y="198" width="110" height="16" rx="4" fill="#C88A3B" />
+            </g>
+
+            <!-- Divider -->
+            <line x1="405" y1="16" x2="405" y2="215" stroke="#cbd5e1" stroke-dasharray="4 4" />
+
+            <!-- Right: Colour Vision Comparison -->
+            <text x="425" y="24" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#1B2E3C">Colour Spectrum Comparison</text>
+            <defs>
+              <linearGradient id="humanSpec" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#4B0082" />
+                <stop offset="20%" stop-color="#0044FF" />
+                <stop offset="40%" stop-color="#00A86B" />
+                <stop offset="60%" stop-color="#FFD700" />
+                <stop offset="80%" stop-color="#FF6600" />
+                <stop offset="100%" stop-color="#CC0000" />
+              </linearGradient>
+              <linearGradient id="dogSpec" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#1E3A8A" />
+                <stop offset="25%" stop-color="#3B82F6" />
+                <stop offset="45%" stop-color="#9CA3AF" />
+                <stop offset="65%" stop-color="#EAB308" />
+                <stop offset="85%" stop-color="#B89B2D" />
+                <stop offset="100%" stop-color="#7C6E3B" />
+              </linearGradient>
+            </defs>
+
+            <text x="425" y="60" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Human (Trichromatic — 3 cone types)</text>
+            <rect x="425" y="70" width="315" height="28" rx="6" fill="url(#humanSpec)" stroke="#cbd5e1" />
+
+            <text x="425" y="132" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">Dog (Dichromatic — 2 cone types)</text>
+            <rect x="425" y="142" width="315" height="28" rx="6" fill="url(#dogSpec)" stroke="#cbd5e1" />
+
+            <text x="425" y="192" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">Dogs see primarily blues, yellows &amp; greys.</text>
+            <text x="425" y="208" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">A red ball on green grass blends together.</text>
+          </svg>
+          <figcaption class="text-xs text-muted mt-2 italic">Figure 1.1: Canine sensory priority and dichromatic colour spectrum compared to human trichromatic vision.</figcaption>
+        </figure>
+
+        <!-- Detailed Subsections -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+          <div class="bg-parchment/70 p-4 rounded-xl border border-slate-200 card">
+            <h3 class="font-bold text-navy text-base mb-2">1.1 Olfaction: Seeing Through Time</h3>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li><strong>125M–300M receptors</strong> (vs ~5M in humans); brain scent area is proportionally ~40× larger.</li>
+              <li><strong>Stereo scenting:</strong> Independent nostrils detect direction.</li>
+              <li><strong>Nostril slit mechanism:</strong> Exhaled air curls out the side slits, pulling fresh scent molecules <em>toward</em> the nose.</li>
+              <li><strong>Vomeronasal (Jacobson’s) Organ:</strong> Roof of the mouth; reads pheromones carrying sex, health, and emotional state.</li>
+              <li><strong>Scent as a timeline:</strong> Decay rates tell dogs <em>who</em> passed by, <em>how long ago</em>, and <em>which direction</em>.</li>
+            </ul>
+          </div>
+
+          <div class="bg-parchment/70 p-4 rounded-xl border border-slate-200 card">
+            <h3 class="font-bold text-navy text-base mb-2">1.2 Vision: Motion, Light &amp; Contrast</h3>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li><strong>Dichromatic colour:</strong> Primarily blue, yellow, and grey.</li>
+              <li><strong>Rod cells &amp; motion:</strong> Detect movement from roughly <strong>800–900 m</strong> away, yet struggle with stationary details at half that range.</li>
+              <li><strong><em>Tapetum lucidum</em>:</strong> Reflective membrane behind the retina boosting night vision (creates eye-shine in photos).</li>
+              <li><strong>Field of view:</strong> ~240° (vs ~180° in humans); slightly nearsighted (~20/75 visual acuity).</li>
+            </ul>
+          </div>
+
+          <div class="bg-parchment/70 p-4 rounded-xl border border-slate-200 card">
+            <h3 class="font-bold text-navy text-base mb-2">1.3 Hearing, Vibration, Touch &amp; Taste</h3>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li><strong>Frequency range:</strong> <strong>67 Hz – 45,000 Hz</strong> (humans hear ~20 Hz – 20,000 Hz).</li>
+              <li><strong>18+ pinna muscles:</strong> Rotate ears independently to pinpoint sounds in ~0.06 seconds.</li>
+              <li><strong>Hidden ultrasonic stressors:</strong> Phone chargers, fluorescent hums, cat scarers, and electronic appliances.</li>
+              <li><strong>Seismic sensitivity &amp; <em>vibrissae</em>:</strong> Paw pads feel low vibrations; stiff whiskers sense air currents in the dark.</li>
+              <li><strong>Taste:</strong> ~1,700 taste buds (vs ~9,000 in humans), plus specialised water receptors on the tongue tip.</li>
+            </ul>
+          </div>
+
+          <div class="bg-parchment/70 p-4 rounded-xl border border-slate-200 card">
+            <h3 class="font-bold text-navy text-base mb-2">1.4 Domestication &amp; Breed Perception</h3>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li><strong>Sighthounds:</strong> Wide binocular focus; explosive response to horizontal motion.</li>
+              <li><strong>Scenthounds:</strong> Long ears sweep scent molecules up; wrinkled skin traps particles.</li>
+              <li><strong>Herding breeds:</strong> Intense visual tracking of micro-movements (easily overstimulated by shadows/traffic).</li>
+              <li><strong>Brachycephalic breeds:</strong> Shorter nasal passages can reduce olfactory efficiency and thermoregulation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout bg-[#FDF6F3] border-l-4 border-terracotta p-4 rounded-r-xl text-sm">
+          <strong class="text-terracotta">Real-World Case Example:</strong> Why does a dog bark fiercely at a stationary snowman or run right past a red ball sitting on green grass at dusk? Because dogs rely on <em>silhouette and motion</em> rather than fine static detail, an unusual human-shaped silhouette looks uncanny until scent confirms what it is—and a red ball against green grass lacks colour contrast in fading light.
+        </div>
+
+        <!-- Module 1 Key Terms Glossary -->
+        <div>
+          <h3 class="font-serif font-bold text-lg text-navy mb-2">Key Terms Glossary</h3>
+          <table class="w-full text-sm border border-slate-300 border-collapse">
+            <thead>
+              <tr class="bg-navy text-white text-left">
+                <th class="p-2 border border-navy w-44">Term</th>
+                <th class="p-2 border border-navy">Plain-English Definition</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="p-2 font-semibold"><em>Umwelt</em></td><td class="p-2">The unique sensory world an animal inhabits and interprets based on its biology.</td></tr>
+              <tr class="bg-parchment"><td class="p-2 font-semibold">Olfaction</td><td class="p-2">The sense of smell; a dog’s dominant information-gathering channel.</td></tr>
+              <tr><td class="p-2 font-semibold">Vomeronasal Organ</td><td class="p-2">Specialised chamber behind upper incisors that detects pheromones and social cues.</td></tr>
+              <tr class="bg-parchment"><td class="p-2 font-semibold">Dichromatic Vision</td><td class="p-2">Two-cone colour vision seeing mainly blues, yellows, and greys.</td></tr>
+              <tr><td class="p-2 font-semibold"><em>Tapetum Lucidum</em></td><td class="p-2">Reflective tissue behind the retina that doubles light capture in dim conditions.</td></tr>
+              <tr class="bg-parchment"><td class="p-2 font-semibold"><em>Vibrissae</em></td><td class="p-2">Sensory whiskers rooted deep in nerve endings that detect air movement and proximity.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Module 1 Fillable Worksheets -->
+        <div class="space-y-4 pt-4 border-t border-slate-200">
+          <h3 class="font-serif font-bold text-lg text-terracotta">Module 1 Field Worksheets</h3>
+
+          <div class="worksheet-box bg-parchment border border-slate-300 rounded-xl p-4 space-y-3">
+            <h4 class="font-bold text-navy text-sm">Worksheet 1A: 10-Minute “Sniffari” Log</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div><label class="text-xs font-semibold text-muted block mb-1">Date / Weather</label><input type="text" data-field="m1_1a_date" class="field-input" placeholder="e.g., Damp morning" /></div>
+              <div><label class="text-xs font-semibold text-muted block mb-1">Dog’s Name &amp; Type</label><input type="text" data-field="m1_1a_dog" class="field-input" placeholder="Name / breed" /></div>
+              <div><label class="text-xs font-semibold text-muted block mb-1">Location</label><input type="text" data-field="m1_1a_loc" class="field-input" placeholder="Park / coastal path" /></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div><label class="text-xs font-semibold text-muted block mb-1">0–3 min (What stopped them &amp; clues)</label><textarea rows="2" data-field="m1_1a_b1" class="field-input"></textarea></div>
+              <div><label class="text-xs font-semibold text-muted block mb-1">3–6 min (What stopped them &amp; clues)</label><textarea rows="2" data-field="m1_1a_b2" class="field-input"></textarea></div>
+              <div><label class="text-xs font-semibold text-muted block mb-1">6–10 min (What stopped them &amp; clues)</label><textarea rows="2" data-field="m1_1a_b3" class="field-input"></textarea></div>
+            </div>
+          </div>
+
+          <div class="worksheet-box bg-parchment border border-slate-300 rounded-xl p-4 space-y-3">
+            <h4 class="font-bold text-navy text-sm">Worksheet 1B: Sensory Environment Audit (At Dog Eye Level)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="text-xs font-semibold text-muted block mb-1">Visual Check (moving shadows, floor contrast)</label><textarea rows="2" data-field="m1_1b_vis" class="field-input"></textarea></div>
+              <div><label class="text-xs font-semibold text-muted block mb-1">Auditory Check (hums, chargers, appliances)</label><textarea rows="2" data-field="m1_1b_aud" class="field-input"></textarea></div>
+              <div><label class="text-xs font-semibold text-muted block mb-1">Olfactory Check (plug-ins, cleaners, sprays)</label><textarea rows="2" data-field="m1_1b_olf" class="field-input"></textarea></div>
+              <div><label class="text-xs font-semibold text-terracotta block mb-1">One Adjustment to Try</label><textarea rows="2" data-field="m1_1b_adj" class="field-input"></textarea></div>
+            </div>
+          </div>
+
+          <div class="worksheet-box bg-parchment border border-slate-300 rounded-xl p-4 space-y-2">
+            <h4 class="font-bold text-navy text-sm">Worksheet 1C: Quick Self-Check Reflection</h4>
+            <div><label class="text-xs font-semibold text-muted block mb-1">1. Give two <em>Umwelt</em>-based reasons a dog pauses at a lamppost and ignores their name.</label><textarea rows="2" data-field="m1_1c_q1" class="field-input"></textarea></div>
+            <div><label class="text-xs font-semibold text-muted block mb-1">2. Which two aspects of canine vision explain running past a red ball on green grass at dusk?</label><textarea rows="2" data-field="m1_1c_q2" class="field-input"></textarea></div>
+            <div><label class="text-xs font-semibold text-muted block mb-1">3. Why might a dog hesitate near an electronic cat deterrent you cannot hear?</label><textarea rows="2" data-field="m1_1c_q3" class="field-input"></textarea></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- MODULE 2 -->
+    <!-- ================================================================== -->
+    <section id="module-2" class="module-section bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+      <div class="bg-navy text-white px-6 py-4 flex items-center justify-between gap-4 cursor-pointer" onclick="toggleModule('module-2')">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-amber">Week 2 • Module 2</p>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold">Canine Body Language &amp; Micro-Signals</h2>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <label class="no-print inline-flex items-center gap-1.5 text-xs bg-white/10 px-2.5 py-1 rounded-md cursor-pointer" onclick="event.stopPropagation()">
+            <input type="checkbox" data-progress="m2" class="accent-amber w-4 h-4 rounded" />
+            <span>Complete</span>
+          </label>
+          <svg class="chevron w-5 h-5 no-print" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="module-body p-6 sm:p-8 space-y-6">
+        <p class="text-sm sm:text-base">
+          Dogs speak constantly through posture and facial tension—whispering long before they ever “shout.” A wagging tail does <strong>not</strong> automatically mean happiness; it signals <strong>arousal</strong> (excitement, curiosity, anxiety, or frustration). Always read the <em>entire</em> dog in context.
+        </p>
+
+        <!-- MODULE 2 INLINE SVG: Ladder of Aggression / Stress Escalation -->
+        <figure class="diagram-box bg-parchment border border-slate-200 rounded-xl p-4 sm:p-5">
+          <svg viewBox="0 0 760 220" class="w-full h-auto" role="img" aria-label="Ladder of Aggression showing escalation from subtle calming signals to growl and snap">
+            <text x="16" y="24" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#1B2E3C">The Ladder of Aggression (Stress Escalation)</text>
+
+            <!-- Step 1 -->
+            <rect x="20" y="155" width="130" height="48" rx="6" fill="#4A6B5D" />
+            <text x="85" y="175" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#fff">1. Whispers</text>
+            <text x="85" y="191" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#e2e8f0">Blinking, lip-licking</text>
+
+            <!-- Step 2 -->
+            <rect x="168" y="128" width="130" height="75" rx="6" fill="#618978" />
+            <text x="233" y="152" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#fff">2. Calming</text>
+            <text x="233" y="168" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#f1f5f9">Head turn, yawn,</text>
+            <text x="233" y="182" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#f1f5f9">ground sniff</text>
+
+            <!-- Step 3 -->
+            <rect x="316" y="100" width="130" height="103" rx="6" fill="#C88A3B" />
+            <text x="381" y="128" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#fff">3. Avoidance</text>
+            <text x="381" y="144" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#fff">Curving away, paw lift,</text>
+            <text x="381" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#fff">whale eye, shake-off</text>
+
+            <!-- Step 4 -->
+            <rect x="464" y="70" width="130" height="133" rx="6" fill="#b94e34" />
+            <text x="529" y="104" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#fff">4. Freezing</text>
+            <text x="529" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#fff">Rigid stillness, hard</text>
+            <text x="529" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#fff">stare, lip tension</text>
+
+            <!-- Step 5 -->
+            <rect x="612" y="40" width="130" height="163" rx="6" fill="#9D2D2C" />
+            <text x="677" y="78" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#fff">5. Warning / Bite</text>
+            <text x="677" y="94" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#fff">Growl → Air-snap</text>
+            <text x="677" y="108" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" fill="#fff">→ Bite</text>
+
+            <text x="20" y="54" font-family="system-ui, sans-serif" font-size="10.5" fill="#475569">Intervening at Steps 1–2 prevents escalation and builds trust.</text>
+          </svg>
+          <figcaption class="text-xs text-muted mt-2 italic">Figure 2.1: Subtle calming signals appear long before a dog resorts to freezing, growling, or snapping.</figcaption>
+        </figure>
+
+        <!-- Quick-Reference Comparison Table -->
+        <div>
+          <h3 class="font-serif font-bold text-lg text-navy mb-2">Quick-Reference Body Language Table</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border border-slate-300 border-collapse">
+              <thead>
+                <tr class="bg-navy text-white text-left">
+                  <th class="p-2.5 border border-navy">Feature</th>
+                  <th class="p-2.5 border border-navy bg-sage">Relaxed</th>
+                  <th class="p-2.5 border border-navy bg-amber">Mildly Stressed</th>
+                  <th class="p-2.5 border border-navy bg-terracotta">High-Stress / Defensive</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr><td class="p-2 font-semibold">Eyes</td><td class="p-2">Soft, almond-shaped</td><td class="p-2">Rapid blinking, avoiding gaze</td><td class="p-2">Hard stare, dilated pupils, whale eye</td></tr>
+                <tr class="bg-parchment"><td class="p-2 font-semibold">Ears</td><td class="p-2">Neutral, mobile</td><td class="p-2">Slightly back or swivelling</td><td class="p-2">Pinned flat back or frozen forward</td></tr>
+                <tr><td class="p-2 font-semibold">Mouth</td><td class="p-2">Soft, slightly open</td><td class="p-2">Lip-licking, yawning, closed tight</td><td class="p-2">C-shape tension, curled lip, snapping</td></tr>
+                <tr class="bg-parchment"><td class="p-2 font-semibold">Tail</td><td class="p-2">Loose, sweeping wag</td><td class="p-2">Low or stiff slow wag</td><td class="p-2">Tucked tight or high rigid "flag"</td></tr>
+                <tr><td class="p-2 font-semibold">Posture</td><td class="p-2">Balanced, curvy</td><td class="p-2">Leaning away, paw lift</td><td class="p-2">Crouched low or frozen weight forward</td></tr>
+                <tr class="bg-parchment"><td class="p-2 font-semibold">Breathing</td><td class="p-2">Steady, quiet</td><td class="p-2">Sudden shallow panting</td><td class="p-2">Rapid panting, vocalisation, growl</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="callout bg-[#FDF6F3] border-l-4 border-terracotta p-4 rounded-r-xl text-sm">
+          <strong class="text-terracotta">Never Punish a Growl:</strong> A growl is healthy, honest communication. Suppressing a growl removes the dog’s warning system while leaving the underlying fear or discomfort completely unresolved.
+        </div>
+
+        <!-- Module 2 Key Terms -->
+        <div>
+          <h3 class="font-serif font-bold text-lg text-navy mb-2">Key Terms Glossary</h3>
+          <table class="w-full text-sm border border-slate-300 border-collapse">
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="p-2 font-semibold w-44">Calming Signals</td><td class="p-2">Polite body cues (lip-licking, yawning, head-turning) coined by Turid Rugaas to defuse tension.</td></tr>
+              <tr class="bg-parchment"><td class="p-2 font-semibold">Whale Eye</td><td class="p-2">Head turned away while eyes remain locked on a trigger, showing the white sclera.</td></tr>
+              <tr><td class="p-2 font-semibold">Displacement</td><td class="p-2">Normal behaviour (sniffing, scratching, shaking off) performed out of context to relieve stress.</td></tr>
+              <tr class="bg-parchment"><td class="p-2 font-semibold">Arousal</td><td class="p-2">Level of emotional/physical activation—can be positive (joy) or negative (anxiety).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Module 2 Fillable Worksheet with Interactive Tally Counters -->
+        <div class="worksheet-box bg-parchment border border-slate-300 rounded-xl p-4 sm:p-5 space-y-4">
+          <h4 class="font-bold text-navy text-sm">Worksheet 2: The Silent 2-Minute Video Audit</h4>
+          <p class="text-xs text-muted">Record a 2-minute video of a dog in a mildly stimulating situation, watch it back <strong>muted</strong>, and click the counters to tally each micro-signal:</p>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
+            <div class="bg-white border border-slate-300 rounded-lg p-3">
+              <p class="text-[11px] font-semibold text-muted mb-1">Lip-Licks</p>
+              <p class="text-2xl font-bold text-navy font-serif" id="tally-licks">0</p>
+              <div class="flex justify-center gap-1 mt-2 no-print">
+                <button type="button" onclick="adjustTally('licks', -1)" class="px-2 py-0.5 bg-slate-200 rounded text-xs font-bold cursor-pointer">-</button>
+                <button type="button" onclick="adjustTally('licks', 1)" class="px-2 py-0.5 bg-navy text-white rounded text-xs font-bold cursor-pointer">+</button>
+              </div>
+            </div>
+            <div class="bg-white border border-slate-300 rounded-lg p-3">
+              <p class="text-[11px] font-semibold text-muted mb-1">Head Turns</p>
+              <p class="text-2xl font-bold text-navy font-serif" id="tally-turns">0</p>
+              <div class="flex justify-center gap-1 mt-2 no-print">
+                <button type="button" onclick="adjustTally('turns', -1)" class="px-2 py-0.5 bg-slate-200 rounded text-xs font-bold cursor-pointer">-</button>
+                <button type="button" onclick="adjustTally('turns', 1)" class="px-2 py-0.5 bg-navy text-white rounded text-xs font-bold cursor-pointer">+</button>
+              </div>
+            </div>
+            <div class="bg-white border border-slate-300 rounded-lg p-3">
+              <p class="text-[11px] font-semibold text-muted mb-1">Yawns</p>
+              <p class="text-2xl font-bold text-navy font-serif" id="tally-yawns">0</p>
+              <div class="flex justify-center gap-1 mt-2 no-print">
+                <button type="button" onclick="adjustTally('yawns', -1)" class="px-2 py-0.5 bg-slate-200 rounded text-xs font-bold cursor-pointer">-</button>
+                <button type="button" onclick="adjustTally('yawns', 1)" class="px-2 py-0.5 bg-navy text-white rounded text-xs font-bold cursor-pointer">+</button>
+              </div>
+            </div>
+            <div class="bg-white border border-slate-300 rounded-lg p-3">
+              <p class="text-[11px] font-semibold text-muted mb-1">Ground Sniffs</p>
+              <p class="text-2xl font-bold text-navy font-serif" id="tally-sniffs">0</p>
+              <div class="flex justify-center gap-1 mt-2 no-print">
+                <button type="button" onclick="adjustTally('sniffs', -1)" class="px-2 py-0.5 bg-slate-200 rounded text-xs font-bold cursor-pointer">-</button>
+                <button type="button" onclick="adjustTally('sniffs', 1)" class="px-2 py-0.5 bg-navy text-white rounded text-xs font-bold cursor-pointer">+</button>
+              </div>
+            </div>
+            <div class="bg-white border border-slate-300 rounded-lg p-3 col-span-2 sm:col-span-1">
+              <p class="text-[11px] font-semibold text-muted mb-1">Freezes / Shifts</p>
+              <p class="text-2xl font-bold text-navy font-serif" id="tally-freezes">0</p>
+              <div class="flex justify-center gap-1 mt-2 no-print">
+                <button type="button" onclick="adjustTally('freezes', -1)" class="px-2 py-0.5 bg-slate-200 rounded text-xs font-bold cursor-pointer">-</button>
+                <button type="button" onclick="adjustTally('freezes', 1)" class="px-2 py-0.5 bg-navy text-white rounded text-xs font-bold cursor-pointer">+</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-muted block mb-1">Reflection: Which single signal appeared earliest before any obvious reaction?</label>
+            <textarea rows="2" data-field="m2_ws_ref" class="field-input"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- MODULE 3 -->
+    <!-- ================================================================== -->
+    <section id="module-3" class="module-section bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+      <div class="bg-navy text-white px-6 py-4 flex items-center justify-between gap-4 cursor-pointer" onclick="toggleModule('module-3')">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-amber">Week 3 • Module 3</p>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold">Learning Theory in Practice</h2>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <label class="no-print inline-flex items-center gap-1.5 text-xs bg-white/10 px-2.5 py-1 rounded-md cursor-pointer" onclick="event.stopPropagation()">
+            <input type="checkbox" data-progress="m3" class="accent-amber w-4 h-4 rounded" />
+            <span>Complete</span>
+          </label>
+          <svg class="chevron w-5 h-5 no-print" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="module-body p-6 sm:p-8 space-y-6">
+        <p class="text-sm sm:text-base">
+          Modern ethical training follows <strong>LIMA</strong> (<em>Least Intrusive, Minimally Aversive</em>). Understanding how dogs form associations and respond to consequences lets you change underlying emotions rather than merely suppressing outward behaviour.
+        </p>
+
+        <!-- MODULE 3 INLINE SVG: Classical vs Operant Flow -->
+        <figure class="diagram-box bg-parchment border border-slate-200 rounded-xl p-4 sm:p-5">
+          <svg viewBox="0 0 760 190" class="w-full h-auto" role="img" aria-label="Classical Conditioning versus Operant Conditioning flow diagram">
+            <!-- Classical Row -->
+            <text x="16" y="26" font-family="Georgia, serif" font-size="13.5" font-weight="bold" fill="#9D2D2C">Classical Conditioning (Emotion / Association — No Behaviour Required)</text>
+            <rect x="16" y="40" width="180" height="44" rx="8" fill="#1B2E3C" />
+            <text x="106" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#fff">Neutral / Scary Trigger</text>
+
+            <text x="218" y="67" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="bold" fill="#475569">→</text>
+
+            <rect x="242" y="40" width="180" height="44" rx="8" fill="#C88A3B" />
+            <text x="332" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#fff">High-Value Reward</text>
+
+            <text x="444" y="67" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="bold" fill="#475569">=</text>
+
+            <rect x="468" y="40" width="265" height="44" rx="8" fill="#4A6B5D" />
+            <text x="600" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#fff">Positive Emotion Change</text>
+
+            <!-- Operant Row -->
+            <text x="16" y="118" font-family="Georgia, serif" font-size="13.5" font-weight="bold" fill="#1B2E3C">Operant Conditioning (Voluntary Behaviour / Consequences)</text>
+            <rect x="16" y="132" width="180" height="44" rx="8" fill="#284256" />
+            <text x="106" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#fff">Antecedent / Cue</text>
+
+            <text x="218" y="159" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="bold" fill="#475569">→</text>
+
+            <rect x="242" y="132" width="180" height="44" rx="8" fill="#9D2D2C" />
+            <text x="332" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#fff">Dog's Behaviour</text>
+
+            <text x="444" y="159" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="bold" fill="#475569">→</text>
+
+            <rect x="468" y="132" width="265" height="44" rx="8" fill="#4A6B5D" />
+            <text x="600" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#fff">Consequence (R+ / Marker + Treat)</text>
+          </svg>
+          <figcaption class="text-xs text-muted mt-2 italic">Figure 3.1: Classical conditioning shifts how a dog feels; operant conditioning shapes what a dog chooses to do.</figcaption>
+        </figure>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+          <div class="bg-parchment/70 p-4 rounded-xl border border-slate-200 card">
+            <h3 class="font-bold text-navy mb-2">Core Concepts</h3>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li><strong>Positive Reinforcement (R+):</strong> Adding something valued immediately after a behaviour so it repeats.</li>
+              <li><strong>Negative Punishment (P-):</strong> Removing attention/access (e.g., stepping back when jumped on).</li>
+              <li><strong>Luring vs. Capturing vs. Shaping:</strong> Guide with food, reward natural offers, or build tiny steps.</li>
+              <li><strong>Schedules:</strong> Continuous reinforcement builds new skills; variable schedules maintain fluency.</li>
+              <li><strong>You cannot reinforce fear:</strong> Comforting a scared dog lowers stress; fear is an involuntary emotion.</li>
+            </ul>
+          </div>
+          <div class="bg-[#FDF6F3] p-4 rounded-xl border border-terracotta/30 card">
+            <h3 class="font-bold text-terracotta mb-2">Common Timing Mistakes &amp; Fixes</h3>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li><strong>Repeating cues:</strong> Saying “sit, sit, sit” teaches the dog to wait for the 3rd cue. Say once and wait.</li>
+              <li><strong>Late marker:</strong> Clicking 3 seconds too late rewards the wrong micro-action. Click <em>during</em> the behaviour.</li>
+              <li><strong>Hand moving before marker:</strong> Reaching for the treat pocket first distracts the dog. Mark first, then move.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Module 3 Fillable Worksheet -->
+        <div class="worksheet-box bg-parchment border border-slate-300 rounded-xl p-4 space-y-3">
+          <h4 class="font-bold text-navy text-sm">Worksheet 3: Loading the Marker (15-Trial Checklist)</h4>
+          <p class="text-xs text-muted">Say <em>“Yes!”</em> (or click) → immediately deliver 1 tiny soft treat. Ask for <strong>no</strong> cues. Tick each clean rep:</p>
+          <div class="grid grid-cols-5 sm:grid-cols-15 gap-1.5" id="marker-trials"></div>
+          <div>
+            <label class="text-xs font-semibold text-muted block mb-1">16th Trial Test: Did the dog’s head snap back toward you when you marked while they looked away?</label>
+            <textarea rows="2" data-field="m3_ws_test" class="field-input"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- MODULE 4 -->
+    <!-- ================================================================== -->
+    <section id="module-4" class="module-section bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+      <div class="bg-navy text-white px-6 py-4 flex items-center justify-between gap-4 cursor-pointer" onclick="toggleModule('module-4')">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-amber">Week 4 • Module 4</p>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold">Stress, Triggers &amp; Thresholds</h2>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <label class="no-print inline-flex items-center gap-1.5 text-xs bg-white/10 px-2.5 py-1 rounded-md cursor-pointer" onclick="event.stopPropagation()">
+            <input type="checkbox" data-progress="m4" class="accent-amber w-4 h-4 rounded" />
+            <span>Complete</span>
+          </label>
+          <svg class="chevron w-5 h-5 no-print" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="module-body p-6 sm:p-8 space-y-6">
+        <p class="text-sm sm:text-base">
+          Most sudden reactions do not happen “out of nowhere.” Small stressors accumulate over <strong>24–48 hours</strong> (<strong>trigger stacking</strong>), while <strong>cortisol</strong> remains elevated long after adrenaline fades. Working <em>under threshold</em> keeps the thinking brain online.
+        </p>
+
+        <!-- MODULE 4 INLINE SVG: Green / Amber / Red Concentric Rings -->
+        <figure class="diagram-box bg-parchment border border-slate-200 rounded-xl p-4 sm:p-5">
+          <svg viewBox="0 0 640 230" class="w-full h-auto" role="img" aria-label="Green, Amber, and Red concentric distance zones around a trigger">
+            <circle cx="190" cy="115" r="102" fill="#4A6B5D" fill-opacity="0.2" stroke="#4A6B5D" stroke-width="2.5" />
+            <circle cx="190" cy="115" r="68" fill="#C88A3B" fill-opacity="0.28" stroke="#C88A3B" stroke-width="2.5" />
+            <circle cx="190" cy="115" r="35" fill="#9D2D2C" fill-opacity="0.4" stroke="#9D2D2C" stroke-width="2.5" />
+            <circle cx="190" cy="115" r="10" fill="#1B2E3C" />
+            <text x="190" y="119" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="bold" fill="#fff">T</text>
+
+            <!-- Labels -->
+            <text x="330" y="65" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" fill="#4A6B5D">Green Zone (Comfort)</text>
+            <text x="330" y="83" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Soft body, checks back in, takes treats readily.</text>
+
+            <text x="330" y="122" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" fill="#a86d24">Amber Zone (Alert / Conflict)</text>
+            <text x="330" y="140" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Staring, pausing, harder treat-taking. Add distance.</text>
+
+            <text x="330" y="179" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" fill="#9D2D2C">Red Zone (Over Threshold)</text>
+            <text x="330" y="197" font-family="system-ui, sans-serif" font-size="11" fill="#334155">Barking, lunging, freezing, refuses food. Decompress.</text>
+          </svg>
+          <figcaption class="text-xs text-muted mt-2 italic">Figure 4.1: Concentric distance zones around a trigger (T). Effective learning happens strictly inside the Green Zone.</figcaption>
+        </figure>
+
+        <!-- Day-in-the-life Trigger Stacking Example -->
+        <div class="bg-parchment border border-slate-200 rounded-xl p-4 text-sm card">
+          <h3 class="font-bold text-navy mb-1">Worked Example: Day-in-the-Life Trigger Stacking</h3>
+          <p class="text-muted">
+            <strong>08:00</strong> Bin lorry reverses loudly → <strong>11:30</strong> Delivery driver knocks twice → <strong>14:00</strong> Off-lead dog rushes up at the gate → <strong>16:30</strong> A calm cyclist passes at a distance that is normally fine → <em>sudden bark &amp; lunge.</em> The cyclist was only the final straw. After a heavy stack, offer a quiet decompression walk on a long line and extra sleep (12–14 hrs/day).
+          </p>
+        </div>
+
+        <!-- Module 4 Fillable Worksheet -->
+        <div class="worksheet-box bg-parchment border border-slate-300 rounded-xl p-4 space-y-3">
+          <h4 class="font-bold text-navy text-sm">Worksheet 4: Green / Amber / Red Distance Zone Mapper</h4>
+          <div>
+            <label class="text-xs font-semibold text-muted block mb-1">Selected Trigger (e.g., passing dog, bicycle, van, grooming tool)</label>
+            <input type="text" data-field="m4_trigger" class="field-input" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-white border border-sage/50 rounded-lg p-3">
+              <p class="text-xs font-bold text-sage mb-1">Green Zone Distance</p>
+              <input type="text" data-field="m4_green_d" class="field-input mb-2" placeholder="e.g., 20m+" />
+              <textarea rows="2" data-field="m4_green_n" class="field-input" placeholder="Body language / food ok?"></textarea>
+            </div>
+            <div class="bg-white border border-amber/50 rounded-lg p-3">
+              <p class="text-xs font-bold text-amber mb-1">Amber Zone Distance</p>
+              <input type="text" data-field="m4_amber_d" class="field-input mb-2" placeholder="e.g., 10–20m" />
+              <textarea rows="2" data-field="m4_amber_n" class="field-input" placeholder="Body language / food ok?"></textarea>
+            </div>
+            <div class="bg-white border border-terracotta/50 rounded-lg p-3">
+              <p class="text-xs font-bold text-terracotta mb-1">Red Zone Distance</p>
+              <input type="text" data-field="m4_red_d" class="field-input mb-2" placeholder="e.g., Under 10m" />
+              <textarea rows="2" data-field="m4_red_n" class="field-input" placeholder="Body language / food ok?"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- MODULE 5 -->
+    <!-- ================================================================== -->
+    <section id="module-5" class="module-section bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+      <div class="bg-navy text-white px-6 py-4 flex items-center justify-between gap-4 cursor-pointer" onclick="toggleModule('module-5')">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-amber">Week 5 • Module 5</p>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold">Social Dynamics &amp; Safe Handling</h2>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <label class="no-print inline-flex items-center gap-1.5 text-xs bg-white/10 px-2.5 py-1 rounded-md cursor-pointer" onclick="event.stopPropagation()">
+            <input type="checkbox" data-progress="m5" class="accent-amber w-4 h-4 rounded" />
+            <span>Complete</span>
+          </label>
+          <svg class="chevron w-5 h-5 no-print" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="module-body p-6 sm:p-8 space-y-6">
+        <p class="text-sm sm:text-base">
+          Predictability and choice build trust far faster than physical restraint. Even polite, friendly dogs often tolerate leaning or head-patting out of courtesy rather than genuine comfort.
+        </p>
+
+        <!-- MODULE 5 INLINE SVG: 3-Second Pet-Pause-Check Consent Loop -->
+        <figure class="diagram-box bg-parchment border border-slate-200 rounded-xl p-4 sm:p-5">
+          <svg viewBox="0 0 760 150" class="w-full h-auto" role="img" aria-label="3-Second Pet-Pause-Check Consent Loop Diagram">
+            <rect x="20" y="45" width="160" height="58" rx="10" fill="#1B2E3C" />
+            <text x="100" y="70" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="#fff">1. Pet (3 sec)</text>
+            <text x="100" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#cbd5e1">Chest / shoulder</text>
+
+            <text x="204" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="bold" fill="#475569">→</text>
+
+            <rect x="228" y="45" width="160" height="58" rx="10" fill="#C88A3B" />
+            <text x="308" y="70" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="#fff">2. Pause</text>
+            <text x="308" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#fff">Pull hand away</text>
+
+            <text x="412" y="80" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="bold" fill="#475569">→</text>
+
+            <rect x="436" y="18" width="295" height="46" rx="8" fill="#4A6B5D" />
+            <text x="583" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="bold" fill="#fff">3a. Consent (“Yes, more”)</text>
+            <text x="583" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#e2e8f0">Leans in, nudges hand, softens</text>
+
+            <rect x="436" y="84" width="295" height="46" rx="8" fill="#9D2D2C" />
+            <text x="583" y="104" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="bold" fill="#fff">3b. Break (“No thanks”)</text>
+            <text x="583" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#fce7f3">Turns away, lip-licks, yawns → Stop</text>
+          </svg>
+          <figcaption class="text-xs text-muted mt-2 italic">Figure 5.1: The 3-second “Pet-Pause-Check” consent loop ensures every interaction stays comfortable.</figcaption>
+        </figure>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+          <div class="bg-parchment/70 p-4 rounded-xl border border-slate-200 card">
+            <h3 class="font-bold text-navy mb-2">Healthy Play vs. Escalation</h3>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li><strong>Healthy:</strong> Role reversals, play bows, self-handicapping, curvy bodies, brief mutual pauses.</li>
+              <li><strong>Unfair / Tense:</strong> Constant pinning, stiff blocking, closed mouth, one dog trying to leave.</li>
+            </ul>
+          </div>
+          <div class="bg-parchment/70 p-4 rounded-xl border border-slate-200 card">
+            <h3 class="font-bold text-navy mb-2">Resource Guarding &amp; Etiquette</h3>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li>Separate high-value chews in multi-dog homes.</li>
+              <li>Never force items from a guarding dog’s mouth—trade up calmly.</li>
+              <li>During grooming or photos: approach side-on, avoid leaning over the head, give frequent sniff breaks.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Module 5 Fillable Worksheet -->
+        <div class="worksheet-box bg-parchment border border-slate-300 rounded-xl p-4 space-y-3">
+          <h4 class="font-bold text-navy text-sm">Worksheet 5: The 3-Second Consent Log</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div><label class="text-xs font-semibold text-muted block mb-1">Quiet Rest (area + response)</label><textarea rows="2" data-field="m5_c1" class="field-input"></textarea></div>
+            <div><label class="text-xs font-semibold text-muted block mb-1">Mildly Excited (area + response)</label><textarea rows="2" data-field="m5_c2" class="field-input"></textarea></div>
+            <div><label class="text-xs font-semibold text-muted block mb-1">Post-Walk (area + response)</label><textarea rows="2" data-field="m5_c3" class="field-input"></textarea></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- MODULE 6 -->
+    <!-- ================================================================== -->
+    <section id="module-6" class="module-section bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+      <div class="bg-navy text-white px-6 py-4 flex items-center justify-between gap-4 cursor-pointer" onclick="toggleModule('module-6')">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-amber">Week 6 • Module 6</p>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold">Observation &amp; Case Study</h2>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <label class="no-print inline-flex items-center gap-1.5 text-xs bg-white/10 px-2.5 py-1 rounded-md cursor-pointer" onclick="event.stopPropagation()">
+            <input type="checkbox" data-progress="m6" class="accent-amber w-4 h-4 rounded" />
+            <span>Complete</span>
+          </label>
+          <svg class="chevron w-5 h-5 no-print" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="module-body p-6 sm:p-8 space-y-6">
+        <p class="text-sm sm:text-base">
+          Great observation starts by resisting <strong>anthropomorphism</strong>—assuming human moral motives like “spite,” “jealousy,” or “guilt.” Describe what a video camera would capture first, then apply the <strong>Manage → Support → Train</strong> framework.
+        </p>
+
+        <!-- MODULE 6 INLINE SVG: Manage -> Support -> Train Pyramid -->
+        <figure class="diagram-box bg-parchment border border-slate-200 rounded-xl p-4 sm:p-5">
+          <svg viewBox="0 0 760 190" class="w-full h-auto" role="img" aria-label="3-Step Behaviour Plan pyramid: Manage, Support, Train">
+            <polygon points="380,18 270,68 490,68" fill="#4A6B5D" />
+            <text x="380" y="54" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="bold" fill="#fff">3. TRAIN</text>
+
+            <polygon points="260,76 500,76 565,124 195,124" fill="#C88A3B" />
+            <text x="380" y="106" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" fill="#fff">2. SUPPORT (Needs, Sleep, Sniffing)</text>
+
+            <polygon points="185,132 575,132 640,180 120,180" fill="#1B2E3C" />
+            <text x="380" y="162" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12.5" font-weight="bold" fill="#fff">1. MANAGE (Environment — Stop Rehearsal)</text>
+          </svg>
+          <figcaption class="text-xs text-muted mt-2 italic">Figure 6.1: Always build from the base up—manage the environment and support needs before asking for new trained behaviours.</figcaption>
+        </figure>
+
+        <!-- Myths vs Camera-Objective Observation Table -->
+        <div>
+          <h3 class="font-serif font-bold text-lg text-navy mb-2">Anthropomorphic Myths vs. Objective Observation</h3>
+          <table class="w-full text-sm border border-slate-300 border-collapse">
+            <thead>
+              <tr class="bg-navy text-white text-left">
+                <th class="p-2.5 border border-navy w-2/5">Myth / Interpretation (Avoid)</th>
+                <th class="p-2.5 border border-navy">Camera-Objective Observation (Use)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="p-2.5">“He looks <strong>guilty</strong> because he knows he ruined the shoe.”</td><td class="p-2.5">Dog flattens ears, tucks tail, and licks lips in response to human voice/posture (<strong>appeasement signals</strong>).</td></tr>
+              <tr class="bg-parchment"><td class="p-2.5">“She’s being <strong>stubborn</strong> on the walk.”</td><td class="p-2.5">Dog pauses with nose locked on grass or stares at an unfamiliar silhouette (sensory load).</td></tr>
+              <tr><td class="p-2.5">“He’s <strong>spiteful</strong> and wants to be dominant.”</td><td class="p-2.5">Dog blocks a doorway or hovers over a chew to protect a high-value resource.</td></tr>
+              <tr class="bg-parchment"><td class="p-2.5">“She’s <strong>jealous</strong> of the visitor.”</td><td class="p-2.5">Dog nudges between people to seek attention or create space during close contact.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Module 6 Capstone Worksheet -->
+        <div class="worksheet-box bg-parchment border border-slate-300 rounded-xl p-4 sm:p-5 space-y-3">
+          <h4 class="font-bold text-navy text-sm">Worksheet 6: Capstone 1-Page Behavioural Profile</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="text-xs font-semibold text-muted block mb-1">Top 3 Reinforcers (food, sniffing, play, space)</label><input type="text" data-field="m6_rein" class="field-input" /></div>
+            <div><label class="text-xs font-semibold text-muted block mb-1">Earliest Stress Signal Spotted</label><input type="text" data-field="m6_stress" class="field-input" /></div>
+            <div><label class="text-xs font-semibold text-muted block mb-1">Main Trigger &amp; Estimated Amber Distance</label><input type="text" data-field="m6_trig" class="field-input" /></div>
+            <div><label class="text-xs font-semibold text-terracotta block mb-1">1 Management Tweak to Try This Week</label><input type="text" data-field="m6_tweak" class="field-input" /></div>
+          </div>
+          <div><label class="text-xs font-semibold text-muted block mb-1">7-Day Follow-Up Observation</label><textarea rows="2" data-field="m6_follow" class="field-input"></textarea></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer with PDF Export Instructions -->
+    <footer class="text-center text-xs text-muted pt-4 pb-8 border-t border-slate-300">
+      <p class="font-semibold text-navy mb-1">How to Export Cleanly to PDF</p>
+      <p>
+        Click <strong>Export / Print to PDF</strong> in the top bar → select <strong>Save as PDF</strong> → choose <strong>A4</strong> paper size → ensure <strong>Background graphics</strong> is checked for crisp diagrams and shaded cards.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    const GUIDE_STORAGE_KEY = 'canine_behaviour_guide_v2';
+    let store = loadStore();
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(GUIDE_STORAGE_KEY);
+        if (!raw) return { progress: {}, fields: {}, tallies: { licks: 0, turns: 0, yawns: 0, sniffs: 0, freezes: 0 }, trials: {} };
+        const parsed = JSON.parse(raw);
+        return {
+          progress: parsed.progress || {},
+          fields: parsed.fields || {},
+          tallies: parsed.tallies || { licks: 0, turns: 0, yawns: 0, sniffs: 0, freezes: 0 },
+          trials: parsed.trials || {}
+        };
+      } catch (e) {
+        return { progress: {}, fields: {}, tallies: { licks: 0, turns: 0, yawns: 0, sniffs: 0, freezes: 0 }, trials: {} };
+      }
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(GUIDE_STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {}
+    }
+
+    function toggleModule(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('module-collapsed');
+    }
+
+    function updateProgressUI() {
+      const boxes = document.querySelectorAll('input[data-progress]');
+      let done = 0;
+      boxes.forEach(cb => {
+        const key = cb.dataset.progress;
+        cb.checked = !!store.progress[key];
+        if (cb.checked) done++;
+      });
+      const pct = Math.round((done / 6) * 100);
+      document.getElementById('progress-label').textContent = `${done} / 6 Modules (${pct}%)`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function adjustTally(key, delta) {
+      const next = Math.max(0, (store.tallies[key] || 0) + delta);
+      store.tallies[key] = next;
+      const el = document.getElementById(`tally-${key}`);
+      if (el) el.textContent = next;
+      saveStore();
+    }
+
+    function renderMarkerTrials() {
+      const wrap = document.getElementById('marker-trials');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      for (let i = 1; i <= 15; i++) {
+        const label = document.createElement('label');
+        label.className = 'flex flex-col items-center justify-center bg-white border border-slate-300 rounded py-1 text-[10px] font-semibold cursor-pointer';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'accent-sage w-3.5 h-3.5 mb-0.5';
+        cb.checked = !!store.trials[i];
+        cb.addEventListener('change', () => {
+          store.trials[i] = cb.checked;
+          saveStore();
+        });
+        label.appendChild(cb);
+        label.appendChild(document.createTextNode(String(i)));
+        wrap.appendChild(label);
+      }
+    }
+
+    // Bind progress checkboxes
+    document.querySelectorAll('input[data-progress]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        store.progress[cb.dataset.progress] = cb.checked;
+        saveStore();
+        updateProgressUI();
+      });
+    });
+
+    // Bind fillable worksheet fields
+    document.querySelectorAll('[data-field]').forEach(el => {
+      const k = el.dataset.field;
+      if (store.fields[k] !== undefined) el.value = store.fields[k];
+      el.addEventListener('input', () => {
+        store.fields[k] = el.value;
+        saveStore();
+      });
+    });
+
+    // Restore tallies
+    Object.keys(store.tallies).forEach(k => {
+      const el = document.getElementById(`tally-${k}`);
+      if (el) el.textContent = store.tallies[k] || 0;
+    });
+
+    // Expand / Collapse All
+    document.getElementById('btn-expand-all').addEventListener('click', () => {
+      document.querySelectorAll('.module-section').forEach(s => s.classList.remove('module-collapsed'));
+    });
+    document.getElementById('btn-collapse-all').addEventListener('click', () => {
+      document.querySelectorAll('.module-section').forEach(s => s.classList.add('module-collapsed'));
+    });
+
+    // Print / Export PDF
+    document.getElementById('btn-print').addEventListener('click', () => {
+      document.querySelectorAll('.module-section').forEach(s => s.classList.remove('module-collapsed'));
+      window.print();
+    });
+
+    updateProgressUI();
+    renderMarkerTrials();
+  </script>
+</body>
+</html>
