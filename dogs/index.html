@@ -290,6 +290,23 @@
             color: var(--navy-muted);
             max-width: 600px;
         }
+        .hero-bullets {
+            list-style: none;
+            padding: 0;
+            margin: 18px 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 1.02rem;
+            color: var(--navy-muted);
+            max-width: 600px;
+        }
+        .hero-bullets li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .hero-bullets strong { color: var(--navy); }
         .hero-buttons {
             display: flex;
             flex-wrap: wrap;
@@ -693,10 +710,11 @@
                         South Queensferry &amp; Dalmeny • Est. 2027
                     </div>
                     <h1>Calm Dog Walking &amp; <span>Trusted Home Pet Sitting</span></h1>
-                    <p class="hero-copy">
-                        Unhurried coastal and woodland dog walks led personally by the owner (strictly max 4 dogs),
-                        and trusted home pet sitting for dogs, cats and small pets across South Queensferry and Dalmeny.
-                    </p>
+                    <ul class="hero-bullets">
+                        <li><span class="check-icon">✓</span> <span><strong>Coastal &amp; woodland walks:</strong> Unhurried dog walks led personally by the owner, strictly limited to a maximum of 4 dogs.</span></li>
+                        <li><span class="check-icon">✓</span> <span><strong>Home pet sitting:</strong> Trusted home care available for dogs, cats, and small pets.</span></li>
+                        <li><span class="check-icon">✓</span> <span><strong>Areas covered:</strong> South Queensferry and Dalmeny.</span></li>
+                    </ul>
                     <div class="hero-buttons">
                         <a href="#enquiry" class="btn btn-primary">Book a Free Meet &amp; Greet</a>
                         <a href="#services" class="btn btn-secondary">View Services &amp; Prices</a>
