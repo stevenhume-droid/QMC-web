@@ -490,6 +490,31 @@
             font-size: 0.92rem;
             color: rgba(255, 255, 255, 0.9);
         }
+        .local-photos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 28px;
+        }
+        @media (max-width: 720px) { .local-photos { grid-template-columns: 1fr; } }
+        .photo-card {
+            margin: 0;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        .photo-card img {
+            width: 100%;
+            aspect-ratio: 5 / 4;
+            object-fit: cover;
+            display: block;
+        }
+        .photo-card figcaption {
+            padding: 12px 16px;
+            font-size: 0.84rem;
+            color: rgba(255, 255, 255, 0.86);
+        }
 
         /* 6. Meet & Greet Form */
         .enquiry-wrap {
@@ -752,10 +777,10 @@
                             <ul class="check-list">
                                 <li><span class="check-icon">✓</span> <span><strong>Buddy Walk (max 2 dogs):</strong> £14 to £16 per walk</span></li>
                                 <li><span class="check-icon">✓</span> <span><strong>Solo Walk (individual):</strong> £18 to £20 per walk</span></li>
+                                <li><span class="check-icon">✓</span> <span><strong>Group outings (3 to 4 dogs) by van:</strong> £16 to £18, launching 2028</span></li>
                                 <li><span class="check-icon">✓</span> <span><strong>Doorstep collection on foot</strong> in South Queensferry &amp; Dalmeny</span></li>
                                 <li><span class="check-icon">✓</span> <span><strong>Paw wash, towel dry &amp; photo update</strong> included after every walk</span></li>
                                 <li><span class="check-icon">✓</span> <span><strong>Strictly max 4 dogs</strong> per outing for calm, attentive care</span></li>
-                                <li><span class="check-icon">✓</span> <span><strong>Coastal &amp; woodland pack outings</strong> by van (£16 to £18) launching 2028</span></li>
                             </ul>
                         </div>
                         <div class="card-foot">
@@ -850,6 +875,19 @@
                             <li>• <strong>Edinburgh Council Code Aligned:</strong> Enforcing a strict 4 dog limit</li>
                         </ul>
                     </div>
+                </div>
+
+                <div class="local-photos">
+                    <figure class="photo-card">
+                        <img src="walk-shore.jpg" width="900" height="720" loading="lazy"
+                            alt="Small black terrier walking along the sandy Firth of Forth shoreline leaving pawprints">
+                        <figcaption>Unhurried shoreline walks with space to sniff and explore</figcaption>
+                    </figure>
+                    <figure class="photo-card">
+                        <img src="walk-queensferry.jpg" width="900" height="720" loading="lazy"
+                            alt="Small black dog on lead walking along South Queensferry High Street with the Forth Bridge in the distance">
+                        <figcaption>On foot through South Queensferry and Dalmeny</figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
